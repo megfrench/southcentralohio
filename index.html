@@ -7,12 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>South Central Ohio | Manufacturing Dispatch, Forums &amp; Regional Hub</title>
     <meta name="description" content="Independent manufacturing news, free shop-floor forums, and regional resources for Ross, Pike, Pickaway, Fayette, and Fairfield counties in Ohio.">
-
-    <!-- Open Graph Metadata -->
-    <meta property="og:title" content="South Central Ohio — Manufacturing Dispatch &amp; Regional Hub">
-    <meta property="og:description" content="Local industrial news, free shop-floor forums, open capacity threads, and regional roundtables across South Central Ohio.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://southcentralohio.com">
+    {% seo %}
 
     <!-- Google Fonts: Inter (UI & Body) + Newsreader (Editorial Headlines) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,6 +66,8 @@
             <div class="flex items-center gap-4 text-paper-200/90">
                 <span id="masthead-date">South Central Ohio</span>
                 <span class="hidden sm:inline">&bull;</span>
+                <a href="/feed.xml" class="hidden sm:inline hover:text-white underline underline-offset-2 transition-colors">RSS</a>
+                <span class="hidden sm:inline">&bull;</span>
                 <a href="#submit" class="hidden sm:inline hover:text-white underline underline-offset-2 transition-colors">Send a News Tip</a>
             </div>
         </div>
@@ -80,7 +77,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20 gap-4">
                 <!-- Publication Masthead Logo (Ohio + Gear Vector Mark) -->
-                <a href="#" class="flex items-center gap-3 focus:outline-none group">
+                <a href="/" class="flex items-center gap-3 focus:outline-none group">
                     <svg class="w-11 h-11 sm:w-12 sm:h-12 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <!-- State of Ohio Outline -->
                         <path
@@ -118,12 +115,13 @@
 
                 <!-- Desktop Navigation -->
                 <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
-                    <a href="#dispatch" class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:text-pine-800 hover:bg-paper-100 transition-colors">Dispatch</a>
-                    <a href="#forums" class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:text-pine-800 hover:bg-paper-100 transition-colors flex items-center gap-1.5">
+                    <a href="#dispatch" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:text-pine-800 hover:bg-paper-100 transition-colors">Dispatch</a>
+                    <a href="/archives/" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:text-pine-800 hover:bg-paper-100 transition-colors">Archives</a>
+                    <a href="#forums" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:text-pine-800 hover:bg-paper-100 transition-colors flex items-center gap-1.5">
                         <span>Shop Forums</span>
                         <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded-md bg-pine-100 text-pine-800">Free</span>
                     </a>
-                    <a href="#hub" class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:text-pine-800 hover:bg-paper-100 transition-colors">Regional Hub</a>
+                    <a href="#hub" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:text-pine-800 hover:bg-paper-100 transition-colors">Regional Hub</a>
                     <a href="#submit" class="ml-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-pine-800 hover:bg-pine-700 text-white shadow-sm transition-colors">
                         Post / Submit Tip
                     </a>
@@ -144,6 +142,7 @@
         <!-- Mobile Menu Dropdown -->
         <div id="mobile-menu" class="hidden lg:hidden bg-paper-50 border-t border-paper-200 px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
             <a href="#dispatch" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-stone-800 hover:bg-paper-100">Manufacturing Dispatch</a>
+            <a href="/archives/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-stone-800 hover:bg-paper-100">Dispatch Archives</a>
             <a href="#forums" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-stone-800 hover:bg-paper-100">Free Shop-Floor Forums</a>
             <a href="#hub" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-stone-800 hover:bg-paper-100">Regional Hub &amp; Events</a>
             <a href="#submit" class="mobile-nav-link block px-4 py-3 mt-2 rounded-xl text-center text-base font-semibold bg-pine-800 text-white">Post / Submit Tip</a>
@@ -153,7 +152,7 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-20">
 
         <!-- =====================================================================
-             SECTION 1: MANUFACTURING NEWS & DISPATCH (EDITORIAL FRONT PAGE)
+             SECTION 1: MANUFACTURING NEWS & DISPATCH (AUTO-POPULATED BY JEKYLL)
              ===================================================================== -->
         <section id="dispatch" class="scroll-mt-24">
             <!-- Section Header + Category Filters -->
@@ -176,65 +175,128 @@
 
             <!-- Main Editorial 12-Column Layout -->
             <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- Left 8 Columns: Featured Lead Story + Article Feed -->
+                <!-- Left 8 Columns: Featured Lead Story + Recent Posts Grid -->
                 <div class="lg:col-span-8 space-y-8">
-                    <!-- Featured Lead Story Card -->
-                    <article id="featured-article-card" class="bg-white rounded-2xl border border-paper-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                        <!-- Editorial Graphic Header (Crisp SVG Pattern, Zero Stock Photos) -->
-                        <div class="bg-pine-900 px-6 sm:px-8 py-6 text-paper-50 relative overflow-hidden">
-                            <svg class="absolute right-0 top-0 h-full w-64 opacity-15 pointer-events-none" viewBox="0 0 200 120" fill="none" aria-hidden="true">
-                                <path d="M20 100 L70 30 L120 75 L180 15" stroke="#FAF9F6" stroke-width="2" />
-                                <circle cx="70" cy="30" r="5" fill="#FAF9F6" />
-                                <circle cx="120" cy="75" r="5" fill="#FAF9F6" />
-                                <circle cx="180" cy="15" r="5" fill="#FAF9F6" />
-                                <path d="M0 110 H200 M0 85 H200 M0 60 H200 M0 35 H200" stroke="#FAF9F6" stroke-width="0.5" stroke-dasharray="3 3" />
-                            </svg>
-                            <div class="relative flex flex-wrap items-center gap-3 text-xs font-semibold">
-                                <span class="px-2.5 py-1 rounded-lg bg-rust-600 text-white uppercase tracking-wider">Featured Dispatch</span>
-                                <span class="text-paper-200">Supply Chain &bull; Ross &amp; Pike Counties</span>
-                                <span class="text-paper-300">5 min read</span>
-                            </div>
-                        </div>
-
-                        <div class="p-6 sm:p-8 space-y-4">
-                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-snug">
-                                <button type="button" data-article-id="lead-automotive-shift" class="open-article-btn text-left hover:text-pine-800 transition-colors">
-                                    Beyond Legacy Auto: How South Central Ohio Shops Are Reclaiming Idle Press and Spindle Hours
-                                </button>
-                            </h2>
-                            <p class="text-stone-600 text-base leading-relaxed">
-                                Across Chillicothe, Piketon, and Circleville, small-to-midsize Tier-2 plants that spent decades anchored to a single automotive OEM are quietly pivoting toward domestic aerospace, unmanned systems, and multi-shop kitting. Here is what plant owners say is actually working—and what is still slowing them down.
-                            </p>
-                            <div class="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-paper-200">
-                                <div class="text-xs text-stone-500">
-                                    By <strong class="text-stone-800">South Central Ohio Editorial Desk</strong> &bull; Updated Dec 2026
+                    {% if site.posts.size > 0 %}
+                        {% assign featured = site.posts.first %}
+                        <!-- Featured Lead Story Card (Always Your Newest Post in _posts/) -->
+                        <article
+                            id="featured-article-card"
+                            data-category="{{ featured.category | default: 'General' | escape }}"
+                            class="dispatch-filterable bg-white rounded-2xl border border-paper-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+                        >
+                            <!-- Editorial Graphic Header -->
+                            <div class="bg-pine-900 px-6 sm:px-8 py-6 text-paper-50 relative overflow-hidden">
+                                <svg class="absolute right-0 top-0 h-full w-64 opacity-15 pointer-events-none" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+                                    <path d="M20 100 L70 30 L120 75 L180 15" stroke="#FAF9F6" stroke-width="2" />
+                                    <circle cx="70" cy="30" r="5" fill="#FAF9F6" />
+                                    <circle cx="120" cy="75" r="5" fill="#FAF9F6" />
+                                    <circle cx="180" cy="15" r="5" fill="#FAF9F6" />
+                                    <path d="M0 110 H200 M0 85 H200 M0 60 H200 M0 35 H200" stroke="#FAF9F6" stroke-width="0.5" stroke-dasharray="3 3" />
+                                </svg>
+                                <div class="relative flex flex-wrap items-center gap-3 text-xs font-semibold">
+                                    <span class="px-2.5 py-1 rounded-lg bg-rust-600 text-white uppercase tracking-wider">Featured Dispatch</span>
+                                    <span class="text-paper-200">
+                                        {{ featured.category | default: "Dispatch" }}{% if featured.county %} &bull; {{ featured.county }}{% endif %}
+                                    </span>
+                                    {% if featured.read_time %}
+                                    <span class="text-paper-300">{{ featured.read_time }}</span>
+                                    {% endif %}
                                 </div>
-                                <button type="button" data-article-id="lead-automotive-shift" class="open-article-btn inline-flex items-center gap-1.5 text-sm font-semibold text-pine-800 hover:text-rust-600 transition-colors py-1">
-                                    <span>Read Full Story</span>
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                                    </svg>
-                                </button>
                             </div>
+
+                            <div class="p-6 sm:p-8 space-y-4">
+                                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-snug">
+                                    <a href="{{ featured.url }}" class="hover:text-pine-800 transition-colors">
+                                        {{ featured.title }}
+                                    </a>
+                                </h2>
+                                {% if featured.summary %}
+                                <p class="text-stone-600 text-base leading-relaxed">
+                                    {{ featured.summary }}
+                                </p>
+                                {% else %}
+                                <p class="text-stone-600 text-base leading-relaxed">
+                                    {{ featured.excerpt | strip_html | truncatewords: 40 }}
+                                </p>
+                                {% endif %}
+                                <div class="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-paper-200">
+                                    <div class="text-xs text-stone-500">
+                                        By <strong class="text-stone-800">{{ featured.author | default: "South Central Ohio Editorial Desk" }}</strong> &bull; {{ featured.date | date: "%b %-d, %Y" }}
+                                    </div>
+                                    <a href="{{ featured.url }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-pine-800 hover:text-rust-600 transition-colors py-1">
+                                        <span>Read Full Story</span>
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Secondary Articles Grid (Next 4 Most Recent Posts in _posts/) -->
+                        {% if site.posts.size > 1 %}
+                        <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {% for post in site.posts offset:1 limit:4 %}
+                            <article
+                                data-category="{{ post.category | default: 'General' | escape }}"
+                                class="dispatch-filterable bg-white rounded-2xl border border-paper-200 p-6 shadow-sm hover:shadow-md hover:border-paper-300 transition-all flex flex-col justify-between"
+                            >
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+                                        <span class="text-rust-600 uppercase tracking-wider">{{ post.category | default: "Dispatch" }}</span>
+                                        {% if post.read_time %}
+                                        <span class="text-stone-400">{{ post.read_time }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <h3 class="font-serif text-xl font-bold text-stone-900 leading-snug">
+                                        <a href="{{ post.url }}" class="hover:text-pine-800 transition-colors">
+                                            {{ post.title }}
+                                        </a>
+                                    </h3>
+                                    <p class="text-sm text-stone-600 leading-relaxed">
+                                        {% if post.summary %}
+                                            {{ post.summary }}
+                                        {% else %}
+                                            {{ post.excerpt | strip_html | truncatewords: 28 }}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                                <div class="mt-5 pt-3 border-t border-paper-200 flex items-center justify-between text-xs">
+                                    <span class="text-stone-500">
+                                        {% if post.county %}{{ post.county }} &bull; {% endif %}{{ post.date | date: "%b %Y" }}
+                                    </span>
+                                    <a href="{{ post.url }}" class="font-semibold text-pine-800 hover:text-rust-600 transition-colors">Read &rarr;</a>
+                                </div>
+                            </article>
+                            {% endfor %}
                         </div>
-                    </article>
+                        {% endif %}
 
-                    <!-- Secondary Articles Grid (Dynamically Filtered) -->
-                    <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Populated by JavaScript -->
-                    </div>
+                        <!-- Empty State When Filter Matches 0 Posts -->
+                        <div id="news-empty-state" class="hidden bg-white rounded-2xl border border-paper-200 p-8 text-center space-y-2">
+                            <p class="text-sm text-stone-600">No front-page dispatches in this category yet.</p>
+                            <a href="/archives/" class="inline-flex text-xs font-semibold text-pine-800 hover:text-rust-600 underline">Check the full archives &rarr;</a>
+                        </div>
+                    {% else %}
+                        <!-- Fallback if _posts/ has no posts yet -->
+                        <div class="bg-white rounded-2xl border border-paper-200 p-8 text-center space-y-3">
+                            <p class="font-serif text-2xl font-bold text-stone-900">First Corridor Dispatches Publishing Soon</p>
+                            <p class="text-sm text-stone-600 max-w-md mx-auto">Add your first Markdown file into the <code class="px-1.5 py-0.5 rounded bg-paper-100 text-xs">_posts/</code> folder and it will automatically headline right here.</p>
+                        </div>
+                    {% endif %}
 
-                    <!-- Dispatch Archives Bar -->
+                    <!-- Dispatch Archives Bar (Direct Link to /archives/) -->
                     <div class="bg-paper-50 rounded-2xl border border-paper-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="text-sm text-stone-600">
-                            Looking for earlier dispatches or grant breakdowns?
+                            Looking for earlier dispatches, grant breakdowns, or the full story index?
                         </div>
-                        <button type="button" class="open-archive-btn inline-flex items-center gap-1.5 text-sm font-semibold text-pine-800 hover:text-rust-600 transition-colors shrink-0">
+                        <a href="/archives/" class="inline-flex items-center gap-1.5 text-sm font-semibold text-pine-800 hover:text-rust-600 transition-colors shrink-0">
                             <span>Browse Full Archives</span>
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                             </svg>
-                        </button>
+                        </a>
                     </div>
                 </div>
 
@@ -406,23 +468,50 @@
                         </div>
                     </div>
 
-                    <!-- Useful Regional Organizations & Links -->
+                    <!-- Useful Regional Organizations & Links (Clean 2x2 Grid) -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="bg-white rounded-2xl border border-paper-200 p-5 space-y-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-pine-800">Economic Development</span>
-                            <h4 class="font-bold text-stone-900">OhioSE &amp; JobsOhio Grants</h4>
-                            <p class="text-sm text-stone-600 leading-relaxed">Regional project support, site readiness, and small business capital reimbursement programs serving Appalachian Ohio counties.</p>
+                        <div class="bg-white rounded-2xl border border-paper-200 p-5 flex flex-col justify-between space-y-3">
+                            <div class="space-y-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-pine-800">Economic Development</span>
+                                <h4 class="font-bold text-stone-900">OhioSE &amp; JobsOhio Grants</h4>
+                                <p class="text-sm text-stone-600 leading-relaxed">Regional project support, site readiness, and small business capital reimbursement programs serving southeastern and Appalachian Ohio counties.</p>
+                            </div>
+                            <div class="pt-2 border-t border-paper-200 flex flex-wrap gap-3 text-xs font-semibold">
+                                <a href="https://www.ohiose.com/" target="_blank" rel="noopener noreferrer" class="text-pine-800 hover:text-rust-600 underline underline-offset-2 transition-colors">
+                                    Visit OhioSE &nearr;
+                                </a>
+                                <a href="https://www.ohiose.com/about" target="_blank" rel="noopener noreferrer" class="text-stone-600 hover:text-pine-800 underline underline-offset-2 transition-colors">
+                                    About &amp; Incentives &nearr;
+                                </a>
+                            </div>
                         </div>
-                        <div class="bg-white rounded-2xl border border-paper-200 p-5 space-y-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-pine-800">Workforce &amp; Sector Partners</span>
-                            <h4 class="font-bold text-stone-900">BESTOhio &amp; Local Chambers</h4>
-                            <p class="text-sm text-stone-600 leading-relaxed">Industry Sector Partnerships, technical training pipelines, and local chamber manufacturer roundtables across the corridor.</p>
+
+                        <div class="bg-white rounded-2xl border border-paper-200 p-5 flex flex-col justify-between space-y-3">
+                            <div class="space-y-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-pine-800">Workforce &amp; Sector Partners</span>
+                                <h4 class="font-bold text-stone-900">Defense Training &amp; Innovation</h4>
+                                <p class="text-sm text-stone-600 leading-relaxed">Connecting local shop floors with accelerated defense trades training and Ohio's aerospace and additive manufacturing ecosystem.</p>
+                            </div>
+                            <ul class="pt-2 border-t border-paper-200 space-y-1.5 text-xs font-semibold">
+                                <li>
+                                    <a href="https://atdm.org/" target="_blank" rel="noopener noreferrer" class="text-pine-800 hover:text-rust-600 underline underline-offset-2 transition-colors">
+                                        Accelerated Training in Defense Manufacturing (ATDM) &nearr;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.youngstownhub.us/" target="_blank" rel="noopener noreferrer" class="text-pine-800 hover:text-rust-600 underline underline-offset-2 transition-colors">
+                                        Youngstown Innovation Hub &nearr;
+                                    </a>
+                                </li>
+                            </ul>
                         </div>
+
                         <div class="bg-white rounded-2xl border border-paper-200 p-5 space-y-2">
                             <span class="text-[11px] font-bold uppercase tracking-wider text-rust-600">Shared Capacity</span>
                             <h4 class="font-bold text-stone-900">Local Shop Directory</h4>
                             <p class="text-sm text-stone-600 leading-relaxed">Building a free, vetted index of regional molding presses, CNC spindles, fabrication bays, and open warehouse docks.</p>
                         </div>
+
                         <div class="bg-white rounded-2xl border border-paper-200 p-5 space-y-2">
                             <span class="text-[11px] font-bold uppercase tracking-wider text-rust-600">Sourcing &amp; Kitting</span>
                             <h4 class="font-bold text-stone-900">Multi-Shop Coordination</h4>
@@ -436,7 +525,7 @@
                     <div class="space-y-5">
                         <div class="flex items-center justify-between border-b border-paper-200 pb-3">
                             <h3 class="font-serif text-xl font-bold text-stone-900">Regional Calendar</h3>
-                            <span class="text-xs font-semibold text-pine-800 bg-pine-50 px-2.5 py-1 rounded-lg">Q1 2027</span>
+                            <span class="text-xs font-semibold text-pine-800 bg-pine-50 px-2.5 py-1 rounded-lg">2027</span>
                         </div>
 
                         <div class="space-y-4">
@@ -453,23 +542,23 @@
 
                             <div class="flex gap-4 items-start">
                                 <div class="w-14 shrink-0 rounded-xl bg-paper-100 border border-paper-200 text-center py-2">
-                                    <span class="block text-[10px] font-bold uppercase text-pine-800">JAN</span>
-                                    <span class="block text-lg font-bold text-stone-900 leading-none mt-0.5">26</span>
+                                    <span class="block text-[10px] font-bold uppercase text-pine-800">MAR</span>
+                                    <span class="block text-lg font-bold text-stone-900 leading-none mt-0.5">Q2</span>
                                 </div>
                                 <div>
-                                    <h4 class="text-sm font-bold text-stone-900">Ohio Unmanned Systems &amp; Additive Supply Chain Briefing</h4>
-                                    <p class="text-xs text-stone-600 mt-0.5">Statewide / Youngstown Innovation Hub &bull; Connecting regional molding &amp; CNC floors to new sUAS demand.</p>
+                                    <h4 class="text-sm font-bold text-stone-900">Q2 Manufacturer Roundtable</h4>
+                                    <p class="text-xs text-stone-600 mt-0.5">South Central Ohio Corridor &bull; Follow-up peer roundtable covering regional sourcing, workforce, and shared capacity.</p>
                                 </div>
                             </div>
 
                             <div class="flex gap-4 items-start">
                                 <div class="w-14 shrink-0 rounded-xl bg-paper-100 border border-paper-200 text-center py-2">
-                                    <span class="block text-[10px] font-bold uppercase text-stone-600">FEB</span>
+                                    <span class="block text-[10px] font-bold uppercase text-rust-600">MAY</span>
                                     <span class="block text-lg font-bold text-stone-900 leading-none mt-0.5">TBD</span>
                                 </div>
                                 <div>
-                                    <h4 class="text-sm font-bold text-stone-900">Open Shop Walk: Pike &amp; Ross Capacity Tour</h4>
-                                    <p class="text-xs text-stone-600 mt-0.5">US-23 Corridor &bull; Informal peer plant walkthroughs for local owners and engineers.</p>
+                                    <h4 class="text-sm font-bold text-stone-900">Spring Factory Fling</h4>
+                                    <p class="text-xs text-stone-600 mt-0.5">South Central Ohio &bull; Regional manufacturing meetup, shop-floor showcase, and corridor networking — details coming soon.</p>
                                 </div>
                             </div>
                         </div>
@@ -615,8 +704,9 @@
 
                 <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
                     <a href="#dispatch" class="px-3.5 py-2 rounded-xl bg-white border border-paper-300 hover:border-pine-700 text-stone-700 transition-colors">Dispatch</a>
-                    <button type="button" class="open-archive-btn px-3.5 py-2 rounded-xl bg-white border border-paper-300 hover:border-pine-700 text-stone-700 transition-colors">Archives</button>
+                    <a href="/archives/" class="px-3.5 py-2 rounded-xl bg-white border border-paper-300 hover:border-pine-700 text-stone-700 transition-colors">Archives</a>
                     <a href="#forums" class="px-3.5 py-2 rounded-xl bg-white border border-paper-300 hover:border-pine-700 text-stone-700 transition-colors">Forums</a>
+                    <a href="/feed.xml" class="px-3.5 py-2 rounded-xl bg-white border border-paper-300 hover:border-pine-700 text-stone-700 transition-colors">RSS Feed</a>
                     <a href="https://meganfrench.tech" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white border border-paper-300 hover:border-pine-700 text-pine-800 transition-colors">Meg &amp; Greg Group &nearr;</a>
                 </div>
             </div>
@@ -629,59 +719,7 @@
     </footer>
 
     <!-- =====================================================================
-         MODAL 1: FULL ARTICLE READER
-         ===================================================================== -->
-    <div id="article-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-article-title">
-        <div class="bg-paper-50 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-paper-300">
-            <div class="sticky top-0 bg-paper-50/95 backdrop-blur px-6 py-4 border-b border-paper-200 flex items-center justify-between gap-4">
-                <span id="modal-article-meta" class="text-xs font-bold uppercase tracking-wider text-rust-600">Dispatch</span>
-                <button id="close-article-modal" type="button" aria-label="Close article" class="p-2 rounded-xl text-stone-500 hover:bg-paper-200 hover:text-stone-900 transition-colors">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-            <div class="p-6 sm:p-8 space-y-5">
-                <h2 id="modal-article-title" class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-snug"></h2>
-                <p id="modal-article-byline" class="text-xs text-stone-500 border-b border-paper-200 pb-4"></p>
-                <div id="modal-article-body" class="space-y-4 text-stone-700 text-base leading-relaxed"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         MODAL 1B: SEARCHABLE DISPATCH ARCHIVES
-         ===================================================================== -->
-    <div id="archive-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="archive-modal-title">
-        <div class="bg-paper-50 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-paper-300">
-            <div class="sticky top-0 bg-paper-50/95 backdrop-blur px-6 py-4 border-b border-paper-200 flex items-center justify-between gap-4">
-                <div>
-                    <p class="text-[11px] font-bold uppercase tracking-widest text-rust-600">Complete Index</p>
-                    <h2 id="archive-modal-title" class="font-serif text-xl font-bold text-stone-900">Dispatch Archives</h2>
-                </div>
-                <button id="close-archive-modal" type="button" aria-label="Close archives" class="p-2 rounded-xl text-stone-500 hover:bg-paper-200 hover:text-stone-900 transition-colors">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-            <div class="p-6 space-y-4">
-                <div class="relative">
-                    <label for="archive-search" class="sr-only">Search archived articles</label>
-                    <input id="archive-search" type="text" placeholder="Search past dispatches by title, county, or topic..." class="w-full rounded-xl border border-paper-300 bg-white pl-9 pr-4 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-pine-700 focus:outline-none">
-                    <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-                    </svg>
-                </div>
-                <div id="archive-list" class="divide-y divide-paper-200 bg-white rounded-xl border border-paper-200">
-                    <!-- Populated by JavaScript -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         MODAL 2: FORUM THREAD READER & REPLY COMPOSER
+         MODAL 1: FORUM THREAD READER & REPLY COMPOSER
          ===================================================================== -->
     <div id="thread-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-thread-title">
         <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-paper-300">
@@ -725,7 +763,7 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 3: START A NEW FORUM DISCUSSION
+         MODAL 2: START A NEW FORUM DISCUSSION
          ===================================================================== -->
     <div id="new-thread-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="new-thread-heading">
         <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-paper-300">
@@ -786,190 +824,14 @@
     </div>
 
     <!-- =====================================================================
-         APPLICATION LOGIC (ARTICLES, FORUMS, HUB, & FORMS)
+         APPLICATION LOGIC (JEKYLL FILTERS, FORUMS, HUB & FORMS)
          ===================================================================== -->
     <script>
         (function () {
             'use strict';
 
             // -----------------------------------------------------------------
-            // 1. Editorial Data (Featured + Secondary Articles)
-            // -----------------------------------------------------------------
-            const articlesData = {
-                'lead-automotive-shift': {
-                    id: 'lead-automotive-shift',
-                    category: 'Supply Chain',
-                    county: 'Ross & Pike Counties',
-                    readTime: '5 min read',
-                    date: 'Dec 2026',
-                    author: 'South Central Ohio Editorial Desk',
-                    title: 'Beyond Legacy Auto: How South Central Ohio Shops Are Reclaiming Idle Press and Spindle Hours',
-                    summary: 'Across Chillicothe, Piketon, and Circleville, small-to-midsize Tier-2 plants are diversifying past single-customer automotive reliance into domestic aerospace, kitting, and multi-shop production.',
-                    paragraphs: [
-                        'For more than three decades, a steady automotive release schedule was the heartbeat of manufacturing along the US-23 corridor. When one major platform slowed down or retooled, half the parking lots between Circleville and Waverly felt it within sixty days.',
-                        'Over the past twelve months, however, plant owners across Ross and Pike counties have started having a much different conversation. Rather than waiting on legacy purchase orders to bounce back, ISO-certified molders and family-owned machine shops are looking at how their existing presses, unused warehouse bays, and loading docks can serve domestic reshoring and emerging unmanned-systems programs.',
-                        'The biggest obstacle rarely turns out to be equipment quality—South Central Ohio floors already meet demanding automotive tolerances. The real hurdle is visibility and administrative friction. Most 15-to-50 person shops do not have a full-time business development desk tracking new prime contractor RFQs or navigating simplified federal purchasing.',
-                        'That is where regional collaboration is starting to pay off. By pairing neighboring molding, machining, and kitting capabilities together, local shops can compete for consolidated packages that none of them would chase alone—keeping payroll and machine hours right here in the five-county corridor.'
-                    ]
-                },
-                'jobsohio-reimbursement': {
-                    id: 'jobsohio-reimbursement',
-                    category: 'Policy & Grants',
-                    county: '5-County Corridor',
-                    readTime: '4 min read',
-                    date: 'Dec 2026',
-                    author: 'Regional Policy Desk',
-                    title: 'What Small Manufacturers Actually Need to Know About JobsOhio Small Business Grants',
-                    summary: 'Why state economic development grants fund equipment and build-outs rather than monthly rent—and how local shops structure expansion timelines to qualify.',
-                    paragraphs: [
-                        'Every winter, small manufacturers hear about state grants up to $50,000 and assume they can drop an application in for general operating overhead. In practice, regional development officers look for very specific boxes to be checked before capital is approved.',
-                        'First, most state small-business manufacturing grants operate on a reimbursement basis tied to hard capital investments—such as racking, inspection stations, packaging equipment, bay build-outs, or machinery upgrades—paired with clear local hiring commitments.',
-                        'Second, shops that come to the table with a phased plan—showing how existing commercial revenue covers rent and day-to-day overhead while grant dollars accelerate equipment and floor build-out—move through review significantly faster.',
-                        'Before ordering equipment, always meet with your county economic development office or OhioSE representative first; spending money before an agreement is signed usually disqualifies those expenses.'
-                    ]
-                },
-                'shared-bay-economics': {
-                    id: 'shared-bay-economics',
-                    category: 'Shop Floor',
-                    county: 'Pike & Ross Counties',
-                    readTime: '3 min read',
-                    date: 'Dec 2026',
-                    author: 'Shop Floor Beat',
-                    title: 'The "Shop-Within-a-Shop" Model: Turning Unused Warehouse Bays and Idle Docks Into Steady Revenue',
-                    summary: 'With commercial industrial leases climbing, legacy plants with spare square footage are finding creative ways to sublease clean kitting and staging wings.',
-                    paragraphs: [
-                        'Walk through half the established industrial buildings in South Central Ohio and you will notice the same pattern: an active production wing humming on one side, and thousands of square feet of warehouse space—complete with spare dock doors—sitting quiet on the other.',
-                        'Subleasing a cleanly demarcated wing to a complementary kitting, packaging, or light-assembly operation turns dead overhead into steady rent while creating an instant local customer right across the aisle.',
-                        'Plant owners considering the setup should review two details early: check the master lease subletting clause with the building landlord, and keep physical inventory, signage, and shipping logs cleanly separated so both companies sail through customer quality audits.'
-                    ]
-                },
-                'us23-freight-advantage': {
-                    id: 'us23-freight-advantage',
-                    category: 'Supply Chain',
-                    county: 'Pickaway & Fayette',
-                    readTime: '4 min read',
-                    date: 'Nov 2026',
-                    author: 'Corridor Logistics Note',
-                    title: 'Why Buyers Are Looking 45 Minutes South of Columbus for Faster Turnarounds',
-                    summary: 'Lower land costs, direct access to Rickenbacker intermodal lanes, and less urban congestion are putting Pickaway, Fayette, and Ross shops back on national sourcing maps.',
-                    paragraphs: [
-                        'As industrial space around Central Ohio grows tighter and more expensive, purchasing managers are expanding their sourcing radius south down US-23 and west along US-35.',
-                        'Shops across Pickaway, Fayette, Fairfield, Ross, and Pike counties sit within an easy haul of Rickenbacker International Airport, I-71, and major Midwest assembly plants—offering multi-generational manufacturing know-how without big-city lead times.',
-                        'Keeping that advantage visible requires local shops to keep their capability sheets current, list real open capacity, and respond quickly when buyers test the waters with small-batch trial runs.'
-                    ]
-                },
-                'iso-audit-prep': {
-                    id: 'iso-audit-prep',
-                    category: 'Shop Floor',
-                    county: 'Fairfield & Ross',
-                    readTime: '3 min read',
-                    date: 'Nov 2026',
-                    author: 'Quality & Operations',
-                    title: 'Five Fast Fixes That Make a Small Ohio Machine Shop Look Ready During a Buyer Site Walk',
-                    summary: 'You do not need a spotless Fortune 500 lobby to win prime work—just clear material traceability, tidy calibration logs, and honest lead-time math.',
-                    paragraphs: [
-                        'Experienced OEM engineers do not expect a working machine shop or molding floor to look like a hospital. What makes them confident—or nervous—within ten minutes of walking through the side door comes down to basic discipline.',
-                        'Keep quarantine areas unmistakably labeled, make sure gage calibration stickers are current, post clear work instructions at active presses, and have a one-page equipment list ready to hand over before they leave.',
-                        'Above all, never overpromise a two-week turnaround if material lead time is three weeks. Buyers will forgive an honest schedule; they rarely give a second chance after a surprise late shipment.'
-                    ]
-                }
-            };
-
-            const secondaryArticleIds = [
-                'jobsohio-reimbursement',
-                'shared-bay-economics',
-                'us23-freight-advantage',
-                'iso-audit-prep'
-            ];
-
-            // -----------------------------------------------------------------
-            // 2. Initial Free Forum Threads (In-Memory Community State)
-            // -----------------------------------------------------------------
-            let forumThreads = [
-                {
-                    id: 'thread-1',
-                    category: 'Open Capacity',
-                    title: 'Open 125–400 ton ISO 9001 injection molding hours available in Pike County (Q1)',
-                    author: 'Traci — Piketon Plant',
-                    county: 'Pike County',
-                    timestamp: '2 hours ago',
-                    votes: 9,
-                    voted: false,
-                    body: 'We have open press time across several 125 to 400 ton injection molding machines heading into Q1, plus spare warehouse staging space with multiple loading docks. Happy to quote commercial or domestic reshoring runs, or partner on kitting assemblies.',
-                    replies: [
-                        {
-                            author: 'Megan — Ross County',
-                            county: 'Ross County',
-                            time: '1 hour ago',
-                            text: 'Great seeing this posted here—if anyone in the forum is quoting an enclosure or multi-part assembly that needs molded components paired with machined brackets, reach out so we can keep the whole package inside the corridor.'
-                        }
-                    ]
-                },
-                {
-                    id: 'thread-2',
-                    category: 'Grants & Quality',
-                    title: 'Anyone recommend a practical ISO 9001 registrar who actually understands small rural shops?',
-                    author: 'Mark H.',
-                    county: 'Fairfield County',
-                    timestamp: 'Yesterday',
-                    votes: 14,
-                    voted: false,
-                    body: 'Our current registrar got bought out and suddenly wants to bill us big-city travel fees and extra audit days for a 19-person CNC shop. Who are folks around Lancaster, Circleville, or Chillicothe using that keeps it reasonable and no-nonsense?',
-                    replies: [
-                        {
-                            author: 'Steve — Quality Mgr',
-                            county: 'Pickaway County',
-                            time: '18 hours ago',
-                            text: 'We switched two years ago after the exact same merger headache. Look for an ANAB-accredited registrar with an auditor based in Columbus or Dayton so you are not paying airfare and two hotel nights.'
-                        },
-                        {
-                            author: 'R. Vance',
-                            county: 'Ross County',
-                            time: '12 hours ago',
-                            text: 'Seconding the local-auditor point. Ask upfront in the quote where the assigned lead auditor drives in from—that saved us nearly $1,800 last surveillance cycle.'
-                        }
-                    ]
-                },
-                {
-                    id: 'thread-3',
-                    category: 'Equipment & Tooling',
-                    title: 'Surplus heavy-duty pallet racking & two steel workbenches near Chillicothe',
-                    author: 'K. Miller',
-                    county: 'Ross County',
-                    timestamp: '2 days ago',
-                    votes: 6,
-                    voted: false,
-                    body: 'Clearing out a side bay before January inventory. We have 4 sections of teardrop pallet racking (96" beams) and two heavy welded benches we do not need anymore. Rather see a local shop grab them than haul them to auction.',
-                    replies: [
-                        {
-                            author: 'Josh — Washington C.H.',
-                            county: 'Fayette County',
-                            time: '1 day ago',
-                            text: 'What upright height are the racking frames? We have a flatbed running down US-35 next Tuesday and could use two bays.'
-                        }
-                    ]
-                },
-                {
-                    id: 'thread-4',
-                    category: 'Shop Talk',
-                    title: 'Local powder coating or anodizing shops with realistic under-2-week turnarounds?',
-                    author: 'B. Jenkins',
-                    county: 'Fayette County',
-                    timestamp: '4 days ago',
-                    votes: 11,
-                    voted: false,
-                    body: 'We keep getting burned on finishing lead times pushing out our final delivery dates. Anyone have a dependable powder coater or anodizer within an hour of US-35 / US-23 that actually answers the phone?',
-                    replies: []
-                }
-            ];
-
-            let activeNewsFilter = 'all';
-            let activeForumCategory = 'all';
-            let activeForumSearch = '';
-            let currentOpenThreadId = null;
-
-            // -----------------------------------------------------------------
-            // 3. Utility: Escape HTML to Prevent XSS in User-Created Forum Posts
+            // 1. Utility: Escape HTML to Prevent XSS in User-Created Forum Posts
             // -----------------------------------------------------------------
             function escapeHTML(str) {
                 const div = document.createElement('div');
@@ -978,54 +840,65 @@
             }
 
             // -----------------------------------------------------------------
-            // 4. Render Articles Grid & Article Reader Modal
+            // 2. Masthead Date & Footer Year
             // -----------------------------------------------------------------
-            const articlesGrid = document.getElementById('articles-grid');
-
-            function renderArticles() {
-                if (!articlesGrid) return;
-                const filteredIds = secondaryArticleIds.filter(function (id) {
-                    const art = articlesData[id];
-                    return activeNewsFilter === 'all' || art.category === activeNewsFilter;
+            const mastheadDateEl = document.getElementById('masthead-date');
+            if (mastheadDateEl) {
+                const now = new Date();
+                mastheadDateEl.textContent = now.toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
                 });
-
-                if (filteredIds.length === 0) {
-                    articlesGrid.innerHTML = '<div class="md:col-span-2 bg-white rounded-2xl border border-paper-200 p-8 text-center text-sm text-stone-500">No dispatches in this category yet. Have a local story tip? Submit it below.</div>';
-                    return;
-                }
-
-                articlesGrid.innerHTML = filteredIds.map(function (id) {
-                    const art = articlesData[id];
-                    return (
-                        '<article class="bg-white rounded-2xl border border-paper-200 p-6 shadow-sm hover:shadow-md hover:border-paper-300 transition-all flex flex-col justify-between">' +
-                            '<div class="space-y-3">' +
-                                '<div class="flex items-center justify-between gap-2 text-xs font-semibold">' +
-                                    '<span class="text-rust-600 uppercase tracking-wider">' + escapeHTML(art.category) + '</span>' +
-                                    '<span class="text-stone-400">' + escapeHTML(art.readTime) + '</span>' +
-                                '</div>' +
-                                '<h3 class="font-serif text-xl font-bold text-stone-900 leading-snug">' +
-                                    '<button type="button" data-article-id="' + art.id + '" class="open-article-btn text-left hover:text-pine-800 transition-colors">' +
-                                        escapeHTML(art.title) +
-                                    '</button>' +
-                                '</h3>' +
-                                '<p class="text-sm text-stone-600 leading-relaxed">' + escapeHTML(art.summary) + '</p>' +
-                            '</div>' +
-                            '<div class="mt-5 pt-3 border-t border-paper-200 flex items-center justify-between text-xs">' +
-                                '<span class="text-stone-500">' + escapeHTML(art.county) + ' &bull; ' + escapeHTML(art.date) + '</span>' +
-                                '<button type="button" data-article-id="' + art.id + '" class="open-article-btn font-semibold text-pine-800 hover:text-rust-600 transition-colors">Read &rarr;</button>' +
-                            '</div>' +
-                        '</article>'
-                    );
-                }).join('');
             }
 
-            // News Filter Button Listeners
+            const footerYearEl = document.getElementById('footer-year');
+            if (footerYearEl) {
+                footerYearEl.textContent = String(new Date().getFullYear());
+            }
+
+            // -----------------------------------------------------------------
+            // 3. Mobile Navigation Menu Toggle
+            // -----------------------------------------------------------------
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+
+            function setMobileMenu(isOpen) {
+                if (!mobileMenu || !mobileMenuBtn) return;
+                mobileMenu.classList.toggle('hidden', !isOpen);
+                mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+                if (iconOpen) iconOpen.classList.toggle('hidden', isOpen);
+                if (iconClose) iconClose.classList.toggle('hidden', !isOpen);
+            }
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function () {
+                    const willOpen = mobileMenu.classList.contains('hidden');
+                    setMobileMenu(willOpen);
+                });
+
+                document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        setMobileMenu(false);
+                    });
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 4. Category Filtering for Jekyll-Rendered Dispatch Cards
+            // -----------------------------------------------------------------
             const newsFilterBtns = document.querySelectorAll('.news-filter-btn');
+            const dispatchCards = document.querySelectorAll('.dispatch-filterable');
+            const newsEmptyState = document.getElementById('news-empty-state');
+
             newsFilterBtns.forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    activeNewsFilter = btn.getAttribute('data-news-filter');
+                    const selected = btn.getAttribute('data-news-filter');
+
                     newsFilterBtns.forEach(function (b) {
-                        const isSelected = b.getAttribute('data-news-filter') === activeNewsFilter;
+                        const isSelected = b.getAttribute('data-news-filter') === selected;
                         b.classList.toggle('bg-stone-900', isSelected);
                         b.classList.toggle('text-white', isSelected);
                         b.classList.toggle('bg-white', !isSelected);
@@ -1033,249 +906,219 @@
                         b.classList.toggle('border-paper-300', !isSelected);
                         b.classList.toggle('text-stone-700', !isSelected);
                     });
-                    renderArticles();
+
+                    let visibleCount = 0;
+                    dispatchCards.forEach(function (card) {
+                        const cardCat = (card.getAttribute('data-category') || '').toLowerCase();
+                        const show = selected === 'all' || cardCat === selected.toLowerCase();
+                        card.classList.toggle('hidden', !show);
+                        if (show) visibleCount += 1;
+                    });
+
+                    if (newsEmptyState) {
+                        newsEmptyState.classList.toggle('hidden', visibleCount > 0);
+                    }
                 });
             });
-
-            // Article Modal Controls
-            const articleModal = document.getElementById('article-modal');
-            const closeArticleBtn = document.getElementById('close-article-modal');
-
-            function openArticleModal(articleId) {
-                const art = articlesData[articleId];
-                if (!art || !articleModal) return;
-
-                document.getElementById('modal-article-meta').textContent = art.category + ' • ' + art.county;
-                document.getElementById('modal-article-title').textContent = art.title;
-                document.getElementById('modal-article-byline').textContent = 'By ' + art.author + ' • ' + art.date + ' • ' + art.readTime;
-                document.getElementById('modal-article-body').innerHTML = art.paragraphs
-                    .map(function (p) { return '<p>' + escapeHTML(p) + '</p>'; })
-                    .join('');
-
-                articleModal.classList.remove('hidden');
-                document.body.classList.add('overflow-hidden');
-            }
-
-            function closeArticleModal() {
-                if (!articleModal) return;
-                articleModal.classList.add('hidden');
-                document.body.classList.remove('overflow-hidden');
-            }
-
-            document.addEventListener('click', function (e) {
-                const btn = e.target.closest('.open-article-btn');
-                if (btn) {
-                    openArticleModal(btn.getAttribute('data-article-id'));
-                }
-            });
-
-            if (closeArticleBtn) closeArticleBtn.addEventListener('click', closeArticleModal);
-            if (articleModal) {
-                articleModal.addEventListener('click', function (e) {
-                    if (e.target === articleModal) closeArticleModal();
-                });
-            }
-
-            // Archive Modal Controls & Searchable Index
-            const archiveModal = document.getElementById('archive-modal');
-            const closeArchiveBtn = document.getElementById('close-archive-modal');
-            const archiveSearchInput = document.getElementById('archive-search');
-            const archiveListEl = document.getElementById('archive-list');
-
-            function renderArchives(query) {
-                if (!archiveListEl) return;
-                const q = (query || '').trim().toLowerCase();
-                const allArticles = Object.values(articlesData).filter(function (art) {
-                    return !q ||
-                        art.title.toLowerCase().includes(q) ||
-                        art.category.toLowerCase().includes(q) ||
-                        art.county.toLowerCase().includes(q) ||
-                        art.summary.toLowerCase().includes(q);
-                });
-
-                if (allArticles.length === 0) {
-                    archiveListEl.innerHTML = '<div class="p-6 text-center text-sm text-stone-500">No archived dispatches match that search.</div>';
-                    return;
-                }
-
-                archiveListEl.innerHTML = allArticles.map(function (art) {
-                    return (
-                        '<div class="p-4 hover:bg-paper-50 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-                            '<div class="space-y-1">' +
-                                '<div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">' +
-                                    '<span class="text-rust-600 uppercase tracking-wider">' + escapeHTML(art.category) + '</span>' +
-                                    '<span class="text-stone-400">&bull;</span>' +
-                                    '<span class="text-stone-500">' + escapeHTML(art.date) + ' &bull; ' + escapeHTML(art.county) + '</span>' +
-                                '</div>' +
-                                '<button type="button" data-article-id="' + art.id + '" class="archive-open-article text-left font-serif text-base font-bold text-stone-900 hover:text-pine-800 transition-colors">' +
-                                    escapeHTML(art.title) +
-                                '</button>' +
-                            '</div>' +
-                            '<button type="button" data-article-id="' + art.id + '" class="archive-open-article shrink-0 text-xs font-semibold text-pine-800 hover:text-rust-600 transition-colors">Read &rarr;</button>' +
-                        '</div>'
-                    );
-                }).join('');
-            }
-
-            function openArchiveModal() {
-                if (!archiveModal) return;
-                if (archiveSearchInput) archiveSearchInput.value = '';
-                renderArchives('');
-                archiveModal.classList.remove('hidden');
-                document.body.classList.add('overflow-hidden');
-            }
-
-            function closeArchiveModal() {
-                if (!archiveModal) return;
-                archiveModal.classList.add('hidden');
-                document.body.classList.remove('overflow-hidden');
-            }
-
-            document.addEventListener('click', function (e) {
-                if (e.target.closest('.open-archive-btn')) {
-                    openArchiveModal();
-                    return;
-                }
-                const archArtBtn = e.target.closest('.archive-open-article');
-                if (archArtBtn) {
-                    const id = archArtBtn.getAttribute('data-article-id');
-                    closeArchiveModal();
-                    openArticleModal(id);
-                }
-            });
-
-            if (archiveSearchInput) {
-                archiveSearchInput.addEventListener('input', function () {
-                    renderArchives(archiveSearchInput.value);
-                });
-            }
-            if (closeArchiveBtn) closeArchiveBtn.addEventListener('click', closeArchiveModal);
-            if (archiveModal) {
-                archiveModal.addEventListener('click', function (e) {
-                    if (e.target === archiveModal) closeArchiveModal();
-                });
-            }
 
             // -----------------------------------------------------------------
-            // 5. Render Free Forums, Upvoting, Thread Modal & New Posts
+            // 5. Free Shop-Floor Forums (Starter Threads, Search, Replies & New Topics)
             // -----------------------------------------------------------------
+            let forumThreads = [
+                {
+                    id: 'thread-1',
+                    category: 'Open Capacity',
+                    title: 'Open 125–400 ton ISO 9001 injection molding hours available in Pike County (Q1)',
+                    author: 'Megan — Ross County',
+                    county: 'Pike County',
+                    timestamp: 'Dec 2026',
+                    votes: 1,
+                    voted: false,
+                    body: 'Sharing an open capacity note for a vetted ISO 9001 molding partner in Pike County heading into Q1: open press time across 125 to 400 ton injection molding machines, plus spare multi-dock warehouse staging space. Drop a reply if you are quoting commercial, reshoring, or kitting assemblies and want an intro.',
+                    replies: []
+                },
+                {
+                    id: 'thread-2',
+                    category: 'Shop Talk',
+                    title: 'GE Aerospace coming to Washington C.H. — what are local shops hearing?',
+                    author: 'Megan — Ross County',
+                    county: 'Fayette County',
+                    timestamp: 'Dec 2026',
+                    votes: 1,
+                    voted: false,
+                    body: 'With GE Aerospace announcing a $350M manufacturing facility in Washington Court House for advanced aircraft and uncrewed propulsion assembly, I am curious how nearby machine shops, fabricators, and molders along US-35 and US-23 are preparing. Are folks looking at quality certifications, tooling capacity, or local Tier-2/Tier-3 opportunities yet?',
+                    replies: []
+                },
+                {
+                    id: 'thread-3',
+                    category: 'Shop Talk',
+                    title: 'Anduril AI Grand Prix at Arsenal-1 — anyone follow the finals in Pickaway County?',
+                    author: 'Megan — Ross County',
+                    county: 'Pickaway County',
+                    timestamp: 'Dec 2026',
+                    votes: 1,
+                    voted: false,
+                    body: "Anduril just wrapped its inaugural AI Grand Prix right up the road at Arsenal-1 in Pickaway County, with autonomous drones racing on code alone and teams flying in from all over. Between Arsenal-1 and Ohio's broader unmanned systems push, are any shops in our five-county corridor starting to see drone or autonomous-systems RFQ activity yet?",
+                    replies: []
+                }
+            ];
+
+            let activeForumCategory = 'all';
+            let activeThreadId = null;
+
             const forumListEl = document.getElementById('forum-thread-list');
+            const forumSearchInput = document.getElementById('forum-search');
+            const forumCatBtns = document.querySelectorAll('.forum-cat-btn');
 
             function renderForums() {
                 if (!forumListEl) return;
+                const query = forumSearchInput ? forumSearchInput.value.trim().toLowerCase() : '';
 
-                const query = activeForumSearch.trim().toLowerCase();
-                const visibleThreads = forumThreads.filter(function (thread) {
+                const filtered = forumThreads.filter(function (thread) {
                     const catMatch = activeForumCategory === 'all' || thread.category === activeForumCategory;
-                    const searchMatch = !query ||
-                        thread.title.toLowerCase().includes(query) ||
-                        thread.body.toLowerCase().includes(query) ||
-                        thread.county.toLowerCase().includes(query);
-                    return catMatch && searchMatch;
+                    const textMatch = !query ||
+                        thread.title.toLowerCase().indexOf(query) !== -1 ||
+                        thread.body.toLowerCase().indexOf(query) !== -1 ||
+                        thread.county.toLowerCase().indexOf(query) !== -1 ||
+                        thread.author.toLowerCase().indexOf(query) !== -1;
+                    return catMatch && textMatch;
                 });
 
-                if (visibleThreads.length === 0) {
-                    forumListEl.innerHTML = '<div class="p-10 text-center text-sm text-stone-500">No matching discussions found. Click <strong>Start a Discussion</strong> to kick off a new thread.</div>';
+                if (filtered.length === 0) {
+                    forumListEl.innerHTML =
+                        '<div class="p-10 text-center space-y-2">' +
+                        '  <p class="font-serif text-lg font-bold text-stone-800">No discussions match that filter yet.</p>' +
+                        '  <p class="text-xs text-stone-500">Try another category or click "Start a Discussion" to kick off the first thread.</p>' +
+                        '</div>';
                     return;
                 }
 
-                forumListEl.innerHTML = visibleThreads.map(function (thread) {
-                    const voteClasses = thread.voted
+                forumListEl.innerHTML = filtered.map(function (thread) {
+                    const replyCount = thread.replies.length;
+                    const replyLabel = replyCount === 1 ? '1 reply' : replyCount + ' replies';
+                    const voteBtnStyle = thread.voted
                         ? 'bg-pine-800 text-white border-pine-800'
-                        : 'bg-paper-50 text-stone-700 border-paper-300 hover:border-pine-700';
+                        : 'bg-paper-50 text-stone-700 border-paper-300 hover:border-pine-700 hover:text-pine-800';
 
                     return (
-                        '<div class="px-6 sm:px-8 py-5 hover:bg-paper-50/70 transition-colors flex items-start gap-4">' +
-                            '<button type="button" data-vote-id="' + thread.id + '" aria-label="Mark helpful" class="vote-btn shrink-0 w-12 py-2 rounded-xl border flex flex-col items-center justify-center transition-colors ' + voteClasses + '">' +
-                                '<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">' +
-                                    '<path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />' +
-                                '</svg>' +
-                                '<span class="text-xs font-bold leading-none mt-0.5">' + thread.votes + '</span>' +
-                            '</button>' +
-
-                            '<div class="flex-1 min-w-0">' +
-                                '<div class="flex flex-wrap items-center gap-2 text-xs">' +
-                                    '<span class="px-2 py-0.5 rounded-md bg-pine-50 text-pine-800 font-semibold border border-pine-100">' + escapeHTML(thread.category) + '</span>' +
-                                    '<span class="text-stone-500 font-medium">' + escapeHTML(thread.county) + '</span>' +
-                                    '<span class="text-stone-400">&bull;</span>' +
-                                    '<span class="text-stone-500">' + escapeHTML(thread.timestamp) + '</span>' +
-                                '</div>' +
-                                '<h3 class="mt-1.5 text-base sm:text-lg font-bold text-stone-900 leading-snug">' +
-                                    '<button type="button" data-thread-id="' + thread.id + '" class="open-thread-btn text-left hover:text-pine-800 transition-colors">' +
-                                        escapeHTML(thread.title) +
-                                    '</button>' +
-                                '</h3>' +
-                                '<p class="mt-1 text-sm text-stone-600 line-clamp-2">' + escapeHTML(thread.body) + '</p>' +
-                                '<div class="mt-2.5 flex flex-wrap items-center gap-4 text-xs text-stone-500">' +
-                                    '<span>Posted by <strong class="text-stone-700">' + escapeHTML(thread.author) + '</strong></span>' +
-                                    '<button type="button" data-thread-id="' + thread.id + '" class="open-thread-btn font-semibold text-pine-800 hover:text-rust-600 transition-colors">' +
-                                        thread.replies.length + (thread.replies.length === 1 ? ' reply' : ' replies') + ' &bull; Join thread &rarr;' +
-                                    '</button>' +
-                                '</div>' +
-                            '</div>' +
+                        '<div class="px-6 sm:px-8 py-5 hover:bg-paper-50/75 transition-colors flex items-start gap-4">' +
+                        '  <button type="button" data-vote-id="' + escapeHTML(thread.id) + '" aria-label="Upvote thread" class="forum-vote-btn shrink-0 w-12 py-2 rounded-xl border text-center transition-colors ' + voteBtnStyle + '">' +
+                        '    <span class="block text-xs leading-none">&#9650;</span>' +
+                        '    <span class="block text-xs font-bold mt-1">' + thread.votes + '</span>' +
+                        '  </button>' +
+                        '  <div class="flex-1 min-w-0 cursor-pointer forum-open-trigger" data-thread-id="' + escapeHTML(thread.id) + '">' +
+                        '    <div class="flex flex-wrap items-center gap-2 text-xs mb-1">' +
+                        '      <span class="px-2 py-0.5 rounded-md bg-pine-50 text-pine-800 font-semibold border border-pine-100">' + escapeHTML(thread.category) + '</span>' +
+                        '      <span class="text-stone-500">' + escapeHTML(thread.county) + '</span>' +
+                        '      <span class="text-stone-300">&bull;</span>' +
+                        '      <span class="text-stone-500">' + escapeHTML(thread.timestamp) + '</span>' +
+                        '    </div>' +
+                        '    <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 hover:text-pine-800 transition-colors leading-snug">' +
+                               escapeHTML(thread.title) +
+                        '    </h3>' +
+                        '    <p class="text-sm text-stone-600 mt-1 line-clamp-2">' + escapeHTML(thread.body) + '</p>' +
+                        '    <div class="mt-2.5 flex flex-wrap items-center gap-3 text-xs text-stone-500">' +
+                        '      <span>Posted by <strong class="text-stone-700">' + escapeHTML(thread.author) + '</strong></span>' +
+                        '      <span>&bull;</span>' +
+                        '      <span class="font-semibold text-pine-800">' + replyLabel + '</span>' +
+                        '    </div>' +
+                        '  </div>' +
                         '</div>'
                     );
                 }).join('');
             }
 
-            // Forum Category & Search Listeners
-            const forumCatBtns = document.querySelectorAll('.forum-cat-btn');
+            // Forum category tab clicks
             forumCatBtns.forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    activeForumCategory = btn.getAttribute('data-forum-cat');
+                    activeForumCategory = btn.getAttribute('data-forum-cat') || 'all';
                     forumCatBtns.forEach(function (b) {
-                        const isActive = b.getAttribute('data-forum-cat') === activeForumCategory;
-                        b.classList.toggle('bg-pine-800', isActive);
-                        b.classList.toggle('text-white', isActive);
-                        b.classList.toggle('bg-paper-100', !isActive);
-                        b.classList.toggle('text-stone-700', !isActive);
+                        const isSelected = b.getAttribute('data-forum-cat') === activeForumCategory;
+                        b.classList.toggle('bg-pine-800', isSelected);
+                        b.classList.toggle('text-white', isSelected);
+                        b.classList.toggle('bg-paper-100', !isSelected);
+                        b.classList.toggle('text-stone-700', !isSelected);
                     });
                     renderForums();
                 });
             });
 
-            const forumSearchInput = document.getElementById('forum-search');
             if (forumSearchInput) {
-                forumSearchInput.addEventListener('input', function () {
-                    activeForumSearch = forumSearchInput.value;
-                    renderForums();
+                forumSearchInput.addEventListener('input', renderForums);
+            }
+
+            // Delegate upvote & thread open clicks
+            if (forumListEl) {
+                forumListEl.addEventListener('click', function (e) {
+                    const voteBtn = e.target.closest('.forum-vote-btn');
+                    if (voteBtn) {
+                        const id = voteBtn.getAttribute('data-vote-id');
+                        const target = forumThreads.find(function (t) { return t.id === id; });
+                        if (target) {
+                            target.voted = !target.voted;
+                            target.votes += target.voted ? 1 : -1;
+                            renderForums();
+                        }
+                        return;
+                    }
+
+                    const openTrigger = e.target.closest('.forum-open-trigger');
+                    if (openTrigger) {
+                        openThreadModal(openTrigger.getAttribute('data-thread-id'));
+                    }
                 });
             }
 
-            // Forum Click Delegation (Upvotes & Opening Threads)
+            // -----------------------------------------------------------------
+            // 6. Forum Thread Reader & Reply Modal
+            // -----------------------------------------------------------------
             const threadModal = document.getElementById('thread-modal');
-            const closeThreadBtn = document.getElementById('close-thread-modal');
+            const closeThreadModalBtn = document.getElementById('close-thread-modal');
+            const modalThreadCat = document.getElementById('modal-thread-cat');
+            const modalThreadTitle = document.getElementById('modal-thread-title');
+            const modalThreadAuthor = document.getElementById('modal-thread-author');
+            const modalThreadBody = document.getElementById('modal-thread-body');
+            const modalReplyCount = document.getElementById('modal-reply-count');
+            const modalRepliesList = document.getElementById('modal-replies-list');
+            const replyForm = document.getElementById('reply-form');
 
-            function renderThreadModalContent(thread) {
-                document.getElementById('modal-thread-cat').textContent = thread.category + ' • ' + thread.county;
-                document.getElementById('modal-thread-title').textContent = thread.title;
-                document.getElementById('modal-thread-author').textContent = 'Posted by ' + thread.author + ' • ' + thread.timestamp;
-                document.getElementById('modal-thread-body').textContent = thread.body;
-                document.getElementById('modal-reply-count').textContent = String(thread.replies.length);
+            function renderThreadReplies(thread) {
+                if (!modalRepliesList || !modalReplyCount) return;
+                modalReplyCount.textContent = String(thread.replies.length);
 
-                const repliesContainer = document.getElementById('modal-replies-list');
                 if (thread.replies.length === 0) {
-                    repliesContainer.innerHTML = '<p class="text-sm text-stone-500 italic">No replies yet — be the first neighbor to chime in below.</p>';
-                } else {
-                    repliesContainer.innerHTML = thread.replies.map(function (r) {
-                        return (
-                            '<div class="rounded-xl bg-paper-50 border border-paper-200 p-4 space-y-1.5">' +
-                                '<div class="flex items-center justify-between text-xs text-stone-500">' +
-                                    '<span><strong class="text-stone-800">' + escapeHTML(r.author) + '</strong>' + (r.county ? ' &bull; ' + escapeHTML(r.county) : '') + '</span>' +
-                                    '<span>' + escapeHTML(r.time) + '</span>' +
-                                '</div>' +
-                                '<p class="text-sm text-stone-700 leading-relaxed">' + escapeHTML(r.text) + '</p>' +
-                            '</div>'
-                        );
-                    }).join('');
+                    modalRepliesList.innerHTML =
+                        '<p class="text-sm text-stone-500 italic bg-paper-50 rounded-xl p-4 border border-paper-200">No replies yet — be the first neighbor to chime in below.</p>';
+                    return;
                 }
+
+                modalRepliesList.innerHTML = thread.replies.map(function (r) {
+                    const countyNote = r.county ? ' &bull; ' + escapeHTML(r.county) : '';
+                    return (
+                        '<div class="rounded-xl bg-paper-50 border border-paper-200 p-4 space-y-1.5">' +
+                        '  <div class="flex items-center justify-between gap-2 text-xs text-stone-500">' +
+                        '    <span><strong class="text-stone-800">' + escapeHTML(r.author) + '</strong>' + countyNote + '</span>' +
+                        '    <span>' + escapeHTML(r.timestamp) + '</span>' +
+                        '  </div>' +
+                        '  <p class="text-sm text-stone-700 leading-relaxed">' + escapeHTML(r.body) + '</p>' +
+                        '</div>'
+                    );
+                }).join('');
             }
 
             function openThreadModal(threadId) {
                 const thread = forumThreads.find(function (t) { return t.id === threadId; });
                 if (!thread || !threadModal) return;
-                currentOpenThreadId = threadId;
-                renderThreadModalContent(thread);
+
+                activeThreadId = thread.id;
+                if (modalThreadCat) modalThreadCat.textContent = thread.category;
+                if (modalThreadTitle) modalThreadTitle.textContent = thread.title;
+                if (modalThreadAuthor) {
+                    modalThreadAuthor.textContent = 'Posted by ' + thread.author + ' • ' + thread.county + ' • ' + thread.timestamp;
+                }
+                if (modalThreadBody) modalThreadBody.textContent = thread.body;
+
+                renderThreadReplies(thread);
                 threadModal.classList.remove('hidden');
                 document.body.classList.add('overflow-hidden');
             }
@@ -1284,69 +1127,62 @@
                 if (!threadModal) return;
                 threadModal.classList.add('hidden');
                 document.body.classList.remove('overflow-hidden');
-                currentOpenThreadId = null;
+                activeThreadId = null;
             }
 
-            if (forumListEl) {
-                forumListEl.addEventListener('click', function (e) {
-                    const voteBtn = e.target.closest('.vote-btn');
-                    if (voteBtn) {
-                        const id = voteBtn.getAttribute('data-vote-id');
-                        const thread = forumThreads.find(function (t) { return t.id === id; });
-                        if (thread) {
-                            thread.voted = !thread.voted;
-                            thread.votes += thread.voted ? 1 : -1;
-                            renderForums();
-                        }
-                        return;
-                    }
-
-                    const openBtn = e.target.closest('.open-thread-btn');
-                    if (openBtn) {
-                        openThreadModal(openBtn.getAttribute('data-thread-id'));
-                    }
-                });
+            if (closeThreadModalBtn) {
+                closeThreadModalBtn.addEventListener('click', closeThreadModal);
             }
-
-            if (closeThreadBtn) closeThreadBtn.addEventListener('click', closeThreadModal);
             if (threadModal) {
                 threadModal.addEventListener('click', function (e) {
                     if (e.target === threadModal) closeThreadModal();
                 });
             }
 
-            // Reply Form Submission
-            const replyForm = document.getElementById('reply-form');
             if (replyForm) {
                 replyForm.addEventListener('submit', function (e) {
                     e.preventDefault();
-                    const thread = forumThreads.find(function (t) { return t.id === currentOpenThreadId; });
+                    if (!activeThreadId) return;
+                    const thread = forumThreads.find(function (t) { return t.id === activeThreadId; });
                     if (!thread) return;
 
-                    const author = document.getElementById('reply-author').value.trim();
-                    const county = document.getElementById('reply-county').value.trim();
-                    const body = document.getElementById('reply-body').value.trim();
-                    if (!author || !body) return;
+                    const authorEl = document.getElementById('reply-author');
+                    const countyEl = document.getElementById('reply-county');
+                    const bodyEl = document.getElementById('reply-body');
+
+                    const authorVal = authorEl ? authorEl.value.trim() : '';
+                    const countyVal = countyEl ? countyEl.value.trim() : '';
+                    const bodyVal = bodyEl ? bodyEl.value.trim() : '';
+
+                    if (!authorVal || !bodyVal) return;
 
                     thread.replies.push({
-                        author: author,
-                        county: county,
-                        time: 'Just now',
-                        text: body
+                        author: authorVal,
+                        county: countyVal,
+                        timestamp: 'Just now',
+                        body: bodyVal
                     });
 
                     replyForm.reset();
-                    renderThreadModalContent(thread);
+                    renderThreadReplies(thread);
                     renderForums();
                 });
             }
 
-            // New Thread Modal Controls
+            // -----------------------------------------------------------------
+            // 7. Start a New Discussion Modal
+            // -----------------------------------------------------------------
             const newThreadModal = document.getElementById('new-thread-modal');
             const openNewThreadBtn = document.getElementById('open-new-thread-btn');
             const closeNewThreadBtn = document.getElementById('close-new-thread-modal');
             const cancelNewThreadBtn = document.getElementById('cancel-new-thread');
             const newThreadForm = document.getElementById('new-thread-form');
+
+            function openNewThreadModal() {
+                if (!newThreadModal) return;
+                newThreadModal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            }
 
             function closeNewThreadModal() {
                 if (!newThreadModal) return;
@@ -1354,12 +1190,7 @@
                 document.body.classList.remove('overflow-hidden');
             }
 
-            if (openNewThreadBtn) {
-                openNewThreadBtn.addEventListener('click', function () {
-                    newThreadModal.classList.remove('hidden');
-                    document.body.classList.add('overflow-hidden');
-                });
-            }
+            if (openNewThreadBtn) openNewThreadBtn.addEventListener('click', openNewThreadModal);
             if (closeNewThreadBtn) closeNewThreadBtn.addEventListener('click', closeNewThreadModal);
             if (cancelNewThreadBtn) cancelNewThreadBtn.addEventListener('click', closeNewThreadModal);
             if (newThreadModal) {
@@ -1371,23 +1202,30 @@
             if (newThreadForm) {
                 newThreadForm.addEventListener('submit', function (e) {
                     e.preventDefault();
-                    const author = document.getElementById('new-thread-author').value.trim();
-                    const county = document.getElementById('new-thread-county').value;
-                    const cat = document.getElementById('new-thread-cat').value;
-                    const title = document.getElementById('new-thread-title').value.trim();
-                    const body = document.getElementById('new-thread-body').value.trim();
-                    if (!author || !title || !body) return;
+                    const authorEl = document.getElementById('new-thread-author');
+                    const countyEl = document.getElementById('new-thread-county');
+                    const catEl = document.getElementById('new-thread-cat');
+                    const titleEl = document.getElementById('new-thread-title');
+                    const bodyEl = document.getElementById('new-thread-body');
+
+                    const authorVal = authorEl ? authorEl.value.trim() : '';
+                    const countyVal = countyEl ? countyEl.value : 'Ross County';
+                    const catVal = catEl ? catEl.value : 'Shop Talk';
+                    const titleVal = titleEl ? titleEl.value.trim() : '';
+                    const bodyVal = bodyEl ? bodyEl.value.trim() : '';
+
+                    if (!authorVal || !titleVal || !bodyVal) return;
 
                     forumThreads.unshift({
                         id: 'thread-' + Date.now(),
-                        category: cat,
-                        title: title,
-                        author: author,
-                        county: county,
+                        category: catVal,
+                        title: titleVal,
+                        author: authorVal,
+                        county: countyVal,
                         timestamp: 'Just now',
                         votes: 1,
                         voted: true,
-                        body: body,
+                        body: bodyVal,
                         replies: []
                     });
 
@@ -1397,10 +1235,18 @@
                 });
             }
 
+            // Close active modals on Escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeThreadModal();
+                    closeNewThreadModal();
+                }
+            });
+
             // -----------------------------------------------------------------
-            // 6. Regional Hub Five-County Switcher
+            // 8. Five-County Corridor Quick Switcher
             // -----------------------------------------------------------------
-            const countySnapshots = {
+            const countyData = {
                 ross: {
                     title: 'Ross County',
                     highways: 'US-23 • US-35 • US-50',
@@ -1408,103 +1254,90 @@
                     focus: 'Key Strengths: Precision machining, heavy trucking & automotive suppliers, regional staging.'
                 },
                 pike: {
-                    title: 'Pike County (Waverly & Piketon)',
-                    highways: 'US-23 • SR-32',
-                    desc: 'Home to ISO 9001 plastic injection molding capacity, open industrial warehouse bays, and multi-dock space ready for light assembly and kitting expansion.',
-                    focus: 'Key Strengths: 125–400 ton molding presses, available dock doors, nuclear & industrial site infrastructure.'
+                    title: 'Pike County',
+                    highways: 'US-23 • SR-32 • SR-104',
+                    desc: 'Home to ISO 9001 injection molding presses, multi-dock industrial floor space, and legacy technical trades talent along the southern US-23 corridor.',
+                    focus: 'Key Strengths: Plastic injection molding (125–400T), warehouse consolidation, kitting bays.'
                 },
                 pickaway: {
-                    title: 'Pickaway County (Circleville & Ashville)',
-                    highways: 'US-23 • US-22',
-                    desc: 'Direct southern gateway into Columbus logistics lanes, Rickenbacker intermodal freight, and I-270 distribution hubs without metro congestion.',
-                    focus: 'Key Strengths: High-speed freight links, packaging & plastics, intermodal distribution.'
+                    title: 'Pickaway County',
+                    highways: 'US-23 • US-22 • Rickenbacker Access',
+                    desc: 'Northern gateway bridging rural South Central Ohio with Columbus metro freight, Rickenbacker air cargo, and emerging autonomous-systems production.',
+                    focus: 'Key Strengths: Next-gen defense/autonomous manufacturing, distribution, rapid freight reach.'
                 },
                 fayette: {
-                    title: 'Fayette County (Washington Court House)',
-                    highways: 'US-35 • I-71',
-                    desc: 'Strategic western junction tying South Central Ohio shop floors directly to Dayton aerospace corridors, I-71, and southwestern Ohio buyers.',
-                    focus: 'Key Strengths: Automotive & metal stamping heritage, I-71/US-35 freight reach.'
+                    title: 'Fayette County',
+                    highways: 'I-71 • US-35 • US-22',
+                    desc: 'Rapidly expanding industrial hub anchored by direct I-71 interstate access and major aerospace and battery-corridor investments around Washington Court House.',
+                    focus: 'Key Strengths: Aerospace propulsion assembly, EV/industrial supply chain, interstate logistics.'
                 },
                 fairfield: {
-                    title: 'Fairfield County (Lancaster & Baltimore)',
-                    highways: 'US-33 • US-22',
-                    desc: 'Strong precision machining, glass, fabrication, and specialty industrial manufacturing base extending northeast along the US-33 corridor.',
-                    focus: 'Key Strengths: Specialty glass, custom metal fabrication, precision tooling & machining.'
+                    title: 'Fairfield County',
+                    highways: 'US-33 • SR-37 • SR-188',
+                    desc: 'Skilled industrial manufacturing base spanning Lancaster and the US-33 corridor, combining specialty glass, precision tooling, and custom metalworking.',
+                    focus: 'Key Strengths: Precision tooling, metal fabrication, engineered industrial components.'
                 }
             };
 
             const countyTabs = document.querySelectorAll('.county-tab-btn');
+            const snapTitle = document.getElementById('county-snap-title');
+            const snapHighways = document.getElementById('county-snap-highways');
+            const snapDesc = document.getElementById('county-snap-desc');
+            const snapFocus = document.getElementById('county-snap-focus');
+
             countyTabs.forEach(function (tab) {
                 tab.addEventListener('click', function () {
                     const key = tab.getAttribute('data-county');
-                    const data = countySnapshots[key];
-                    if (!data) return;
+                    const info = countyData[key];
+                    if (!info) return;
 
                     countyTabs.forEach(function (t) {
-                        const isActive = t.getAttribute('data-county') === key;
-                        t.classList.toggle('bg-pine-800', isActive);
-                        t.classList.toggle('text-white', isActive);
-                        t.classList.toggle('bg-paper-100', !isActive);
-                        t.classList.toggle('text-stone-700', !isActive);
+                        const isSelected = t.getAttribute('data-county') === key;
+                        t.classList.toggle('bg-pine-800', isSelected);
+                        t.classList.toggle('text-white', isSelected);
+                        t.classList.toggle('bg-paper-100', !isSelected);
+                        t.classList.toggle('text-stone-700', !isSelected);
                     });
 
-                    document.getElementById('county-snap-title').textContent = data.title;
-                    document.getElementById('county-snap-highways').textContent = data.highways;
-                    document.getElementById('county-snap-desc').textContent = data.desc;
-                    document.getElementById('county-snap-focus').textContent = data.focus;
+                    if (snapTitle) snapTitle.textContent = info.title;
+                    if (snapHighways) snapHighways.textContent = info.highways;
+                    if (snapDesc) snapDesc.textContent = info.desc;
+                    if (snapFocus) snapFocus.textContent = info.focus;
                 });
             });
 
             // -----------------------------------------------------------------
-            // 7. Mobile Navigation, Clipboard, Date & AJAX Form Submissions
+            // 9. One-Click Email Copy Button
             // -----------------------------------------------------------------
-            const mobileBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const iconOpen = document.getElementById('icon-open');
-            const iconClose = document.getElementById('icon-close');
-
-            function toggleMobileMenu(open) {
-                if (!mobileMenu || !mobileBtn) return;
-                mobileMenu.classList.toggle('hidden', !open);
-                mobileBtn.setAttribute('aria-expanded', String(open));
-                if (iconOpen && iconClose) {
-                    iconOpen.classList.toggle('hidden', open);
-                    iconClose.classList.toggle('hidden', !open);
-                }
-            }
-
-            if (mobileBtn) {
-                mobileBtn.addEventListener('click', function () {
-                    toggleMobileMenu(mobileMenu.classList.contains('hidden'));
-                });
-            }
-            document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
-                link.addEventListener('click', function () { toggleMobileMenu(false); });
-            });
-
-            // Copy Email Utility (iFrame-safe)
             const copyEmailBtn = document.getElementById('copy-email-btn');
             const copyEmailLabel = document.getElementById('copy-email-label');
-            if (copyEmailBtn) {
+
+            if (copyEmailBtn && copyEmailLabel) {
                 copyEmailBtn.addEventListener('click', function () {
-                    try {
-                        const el = document.createElement('textarea');
-                        el.value = 'inquiries@megandgreg.us';
-                        el.style.position = 'fixed';
-                        el.style.opacity = '0';
-                        document.body.appendChild(el);
-                        el.select();
-                        document.execCommand('copy');
-                        document.body.removeChild(el);
-                        copyEmailLabel.textContent = 'Copied!';
-                        setTimeout(function () { copyEmailLabel.textContent = 'Copy'; }, 2000);
-                    } catch (err) {
-                        copyEmailLabel.textContent = 'Copy';
+                    const emailAddress = 'inquiries@megandgreg.us';
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(emailAddress).then(function () {
+                            copyEmailLabel.textContent = 'Copied!';
+                            setTimeout(function () {
+                                copyEmailLabel.textContent = 'Copy';
+                            }, 2000);
+                        }).catch(function () {
+                            copyEmailLabel.textContent = emailAddress;
+                        });
+                    } else {
+                        copyEmailLabel.textContent = emailAddress;
                     }
                 });
             }
 
-            // Initialize Formspree AJAX SDK for both static forms
+            // -----------------------------------------------------------------
+            // 10. Initial Forum Render
+            // -----------------------------------------------------------------
+            renderForums();
+
+            // -----------------------------------------------------------------
+            // 11. Formspree AJAX SDK Initialization (xyejbqle)
+            // -----------------------------------------------------------------
             window.formspree = window.formspree || function () {
                 (window.formspree.q = window.formspree.q || []).push(arguments);
             };
@@ -1516,42 +1349,8 @@
                 formElement: '#hub-submission-form',
                 formId: 'xyejbqle'
             });
-
-            // Live Masthead Date & Footer Year
-            try {
-                const now = new Date();
-                const dateEl = document.getElementById('masthead-date');
-                if (dateEl) {
-                    dateEl.textContent = now.toLocaleDateString('en-US', {
-                        weekday: 'long',
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric'
-                    });
-                }
-                const yearEl = document.getElementById('footer-year');
-                if (yearEl) yearEl.textContent = String(now.getFullYear());
-            } catch (err) {
-                // Keep static fallback date
-            }
-
-            // Close Modals on Escape Key
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') {
-                    closeArticleModal();
-                    closeArchiveModal();
-                    closeThreadModal();
-                    closeNewThreadModal();
-                }
-            });
-
-            // Initial Render of Articles & Free Forum Threads
-            renderArticles();
-            renderForums();
         })();
     </script>
-
-    <!-- Formspree AJAX SDK (CDN) -->
     <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>
