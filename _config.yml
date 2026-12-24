@@ -1,0 +1,12 @@
+title: South Central Ohio
+description: Independent manufacturing news, free shop-floor forums, and regional resources for Ross, Pike, Pickaway, Fayette, and Fairfield counties.
+url: "https://southcentralohio.com"
+baseurl: ""
+
+# Makes every post live at southcentralohio.com/posts/your-post-name/
+permalink: /posts/:title/
+
+# Built-in GitHub Pages plugins (no setup needed)
+plugins:
+  - jekyll-feed      # Automatically generates southcentralohio.com/feed.xml (RSS)
+  - jekyll-seo-tag   # Automatically generates clean LinkedIn/Google preview tags
