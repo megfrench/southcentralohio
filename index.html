@@ -317,7 +317,7 @@
                             Zero fluff, no spam—just one concise weekly email for operators, engineers, and buyers across South Central Ohio.
                         </p>
 
-                        <form id="newsletter-form" action="https://formspree.io/f/xyejbqle" method="POST" class="space-y-3">
+                        <form id="newsletter-form" action="https://formspree.io/f/mjyrpqqn" method="POST" class="space-y-3">
                             <div data-fs-success class="empty:hidden rounded-xl border border-pine-200 bg-pine-50 p-3 text-xs font-medium text-pine-900" role="status" aria-live="polite"></div>
                             <div data-fs-error class="empty:hidden rounded-xl border border-rust-100 bg-rust-50 p-3 text-xs font-medium text-rust-700" role="alert" aria-live="polite"></div>
 
@@ -697,90 +697,136 @@
                     <p class="text-sm text-stone-600">
                         An independent manufacturing news dispatch, free forum, and regional hub serving Ross, Pike, Pickaway, Fayette, and Fairfield counties.
                     </p>
-                    <p class="text-xs text-stone-500">
-                        Published &amp; maintained by <strong class="text-stone-700">Meg and Greg Group LLC</strong> (Ross County, Ohio).
-                    </p>
+                    <div class="pt-1 flex items-center gap-3">
+                        <a href="https://meganfrench.tech" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center rounded-xl bg-white border border-paper-200 p-1.5 shadow-sm hover:border-pine-700 transition-colors" aria-label="Meg and Greg Group LLC website">
+                            <img
+                                src="/assets/meg-and-greg-logo.png"
+                                alt="Meg and Greg Group LLC logo"
+                                class="h-11 w-auto object-contain"
+                                loading="lazy"
+                            >
+                        </a>
+                        <p class="text-xs text-stone-500 leading-snug">
+                            Published &amp; maintained by <strong class="text-stone-700">Meg and Greg Group LLC</strong> (Ross County, Ohio).
+                        </p>
+                    </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
-                    <a href="#dispatch" class="px-3.5 py-2 rounded-xl bg-white border border-paper-300 hover:border-pine-700 text-stone-700 transition-colors">Dispatch</a>
-                    <a href="/archives/" class="px-3.5 py-2 rounded-xl bg-white border border-paper-300 hover:border-pine-700 text-stone-700 transition-colors">Archives</a>
-                    <a href="#forums" class="px-3.5 py-2 rounded-xl bg-white border border-paper-300 hover:border-pine-700 text-stone-700 transition-colors">Forums</a>
-                    <a href="/feed.xml" class="px-3.5 py-2 rounded-xl bg-white border border-paper-300 hover:border-pine-700 text-stone-700 transition-colors">RSS Feed</a>
-                    <a href="https://meganfrench.tech" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white border border-paper-300 hover:border-pine-700 text-pine-800 transition-colors">Meg &amp; Greg Group &nearr;</a>
+                <!-- Footer Page & Resource Links -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 text-sm">
+                    <div class="space-y-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-stone-900">Sections</p>
+                        <ul class="space-y-1.5">
+                            <li><a href="#dispatch" class="hover:text-pine-800 transition-colors">Dispatch</a></li>
+                            <li><a href="/archives/" class="hover:text-pine-800 transition-colors">Archives</a></li>
+                            <li><a href="#forums" class="hover:text-pine-800 transition-colors">Shop Forums</a></li>
+                            <li><a href="#hub" class="hover:text-pine-800 transition-colors">Regional Hub</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-stone-900">Resources</p>
+                        <ul class="space-y-1.5">
+                            <li><a href="https://www.ohiose.com/" target="_blank" rel="noopener noreferrer" class="hover:text-pine-800 transition-colors">OhioSE &nearr;</a></li>
+                            <li><a href="https://atdm.org/" target="_blank" rel="noopener noreferrer" class="hover:text-pine-800 transition-colors">ATDM &nearr;</a></li>
+                            <li><a href="https://www.youngstownhub.us/" target="_blank" rel="noopener noreferrer" class="hover:text-pine-800 transition-colors">Youngstown Hub &nearr;</a></li>
+                            <li><a href="/feed.xml" class="hover:text-pine-800 transition-colors">RSS Feed</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2 col-span-2 sm:col-span-1">
+                        <p class="text-xs font-bold uppercase tracking-wider text-stone-900">Connect</p>
+                        <ul class="space-y-1.5">
+                            <li><a href="#submit" class="hover:text-pine-800 transition-colors">Send a News Tip</a></li>
+                            <li><a href="mailto:inquiries@megandgreg.us" class="hover:text-pine-800 transition-colors">inquiries@megandgreg.us</a></li>
+                            <li><a href="https://meganfrench.tech" target="_blank" rel="noopener noreferrer" class="font-semibold text-pine-800 hover:text-rust-600 transition-colors">Meg &amp; Greg Group &nearr;</a></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
-            <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
-                <p>&copy; <span id="footer-year">2026</span> SouthCentralOhio.com &bull; Meg and Greg Group LLC</p>
-                <p>Built for the shops, machinists, and plant teams of South Central Ohio.</p>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+                <p>&copy; <span id="footer-year">2026</span> SouthCentralOhio.com &bull; Independent Regional Manufacturing Hub</p>
+                <p>Ross &bull; Pike &bull; Pickaway &bull; Fayette &bull; Fairfield Counties</p>
             </div>
         </div>
     </footer>
 
     <!-- =====================================================================
-         MODAL 1: FORUM THREAD READER & REPLY COMPOSER
+         MODAL 1: FORUM THREAD READER & REPLY COMPOSER (HIDDEN UNTIL CLICKED)
          ===================================================================== -->
-    <div id="thread-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-thread-title">
-        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-paper-300">
-            <div class="sticky top-0 bg-paper-50 px-6 py-4 border-b border-paper-200 flex items-center justify-between gap-4">
-                <span id="modal-thread-cat" class="px-2.5 py-1 rounded-lg bg-pine-100 text-pine-800 text-xs font-bold">Topic</span>
-                <button id="close-thread-modal" type="button" aria-label="Close thread" class="p-2 rounded-xl text-stone-500 hover:bg-paper-200 hover:text-stone-900 transition-colors">
+    <div id="thread-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto flex items-start justify-center" role="dialog" aria-modal="true" aria-labelledby="modal-thread-title">
+        <div class="bg-white rounded-3xl border border-paper-200 max-w-2xl w-full my-8 shadow-2xl overflow-hidden">
+            <div class="bg-paper-50 px-6 py-4 border-b border-paper-200 flex items-center justify-between gap-4">
+                <span id="modal-thread-cat" class="px-2.5 py-1 rounded-lg bg-pine-50 text-pine-800 border border-pine-100 text-xs font-bold uppercase tracking-wider">Shop Talk</span>
+                <button id="close-thread-modal" type="button" aria-label="Close discussion" class="p-2 rounded-xl text-stone-500 hover:text-stone-900 hover:bg-paper-200 transition-colors">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
 
-            <div class="p-6 space-y-6">
-                <!-- Original Post -->
-                <div class="space-y-2 pb-5 border-b border-paper-200">
-                    <h3 id="modal-thread-title" class="font-serif text-2xl font-bold text-stone-900"></h3>
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="space-y-2 border-b border-paper-200 pb-5">
+                    <h3 id="modal-thread-title" class="font-serif text-2xl font-bold text-stone-900 leading-snug"></h3>
                     <p id="modal-thread-author" class="text-xs text-stone-500"></p>
                     <p id="modal-thread-body" class="text-sm sm:text-base text-stone-700 leading-relaxed pt-2"></p>
                 </div>
 
                 <!-- Replies List -->
                 <div class="space-y-3">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">Community Replies (<span id="modal-reply-count">0</span>)</h4>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-600">
+                        Replies (<span id="modal-reply-count">0</span>)
+                    </h4>
                     <div id="modal-replies-list" class="space-y-3"></div>
                 </div>
 
-                <!-- Add a Reply Form -->
-                <form id="reply-form" class="bg-paper-50 rounded-xl border border-paper-200 p-4 space-y-3">
-                    <p class="text-xs font-bold uppercase tracking-wider text-pine-800">Post a Reply</p>
+                <!-- Add Reply Form -->
+                <form id="reply-form" class="pt-4 border-t border-paper-200 space-y-3">
+                    <p class="text-xs font-bold uppercase tracking-wider text-pine-800">Join the Conversation</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <input id="reply-author" type="text" required placeholder="Your Name or Shop" class="w-full rounded-xl border border-paper-300 bg-white px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
-                        <input id="reply-county" type="text" placeholder="County (e.g., Ross County)" class="w-full rounded-xl border border-paper-300 bg-white px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                        <div>
+                            <label for="reply-author" class="sr-only">Your Name or Shop</label>
+                            <input id="reply-author" type="text" required placeholder="Your Name / Shop" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="reply-county" class="sr-only">County</label>
+                            <input id="reply-county" type="text" placeholder="County (e.g., Ross County)" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                        </div>
                     </div>
-                    <textarea id="reply-body" rows="3" required placeholder="Share your experience, tip, or contact note..." class="w-full rounded-xl border border-paper-300 bg-white px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none"></textarea>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-pine-800 hover:bg-pine-700 text-white transition-colors">
-                        Post Reply
-                    </button>
+                    <div>
+                        <label for="reply-body" class="sr-only">Your Reply</label>
+                        <textarea id="reply-body" rows="3" required placeholder="Share a note, lead, or follow-up question..." class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none"></textarea>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-pine-800 hover:bg-pine-700 text-white transition-colors">
+                            Post Reply
+                        </button>
+                    </div>
                 </form>
             </div>
         </div>
     </div>
 
     <!-- =====================================================================
-         MODAL 2: START A NEW FORUM DISCUSSION
+         MODAL 2: START A NEW DISCUSSION COMPOSER (HIDDEN UNTIL CLICKED)
          ===================================================================== -->
-    <div id="new-thread-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="new-thread-heading">
-        <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-paper-300">
-            <div class="bg-paper-50 px-6 py-4 border-b border-paper-200 flex items-center justify-between">
-                <h3 id="new-thread-heading" class="font-serif text-xl font-bold text-stone-900">Start a Shop-Floor Discussion</h3>
-                <button id="close-new-thread-modal" type="button" aria-label="Close modal" class="p-2 rounded-xl text-stone-500 hover:bg-paper-200 hover:text-stone-900 transition-colors">
+    <div id="new-thread-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto flex items-start justify-center" role="dialog" aria-modal="true" aria-labelledby="new-thread-modal-title">
+        <div class="bg-white rounded-3xl border border-paper-200 max-w-xl w-full my-8 shadow-2xl overflow-hidden">
+            <div class="bg-paper-50 px-6 py-4 border-b border-paper-200 flex items-center justify-between gap-4">
+                <h3 id="new-thread-modal-title" class="font-serif text-xl font-bold text-stone-900">Start a Shop-Floor Discussion</h3>
+                <button id="close-new-thread-modal" type="button" aria-label="Close new thread form" class="p-2 rounded-xl text-stone-500 hover:text-stone-900 hover:bg-paper-200 transition-colors">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
 
-            <form id="new-thread-form" class="p-6 space-y-4">
+            <form id="new-thread-form" class="p-6 sm:p-7 space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="new-thread-author" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Your Name / Shop</label>
-                        <input id="new-thread-author" type="text" required placeholder="e.g., Dave — Scioto Machining" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                        <input id="new-thread-author" type="text" required placeholder="e.g., Jordan — Chillicothe Tool" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
                     </div>
                     <div>
                         <label for="new-thread-county" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">County</label>
@@ -790,7 +836,7 @@
                             <option value="Pickaway County">Pickaway County</option>
                             <option value="Fayette County">Fayette County</option>
                             <option value="Fairfield County">Fairfield County</option>
-                            <option value="Neighboring Ohio">Neighboring Ohio</option>
+                            <option value="Regional / Ohio">Regional / Ohio</option>
                         </select>
                     </div>
                 </div>
@@ -1336,14 +1382,14 @@
             renderForums();
 
             // -----------------------------------------------------------------
-            // 11. Formspree AJAX SDK Initialization (xyejbqle)
+            // 11. Formspree AJAX SDK Initialization (mjyrpqqn & xyejbqle)
             // -----------------------------------------------------------------
             window.formspree = window.formspree || function () {
                 (window.formspree.q = window.formspree.q || []).push(arguments);
             };
             window.formspree('initForm', {
                 formElement: '#newsletter-form',
-                formId: 'xyejbqle'
+                formId: 'mjyrpqqn'
             });
             window.formspree('initForm', {
                 formElement: '#hub-submission-form',
