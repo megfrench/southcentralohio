@@ -60,4 +60,1824 @@
          ===================================================================== -->
     <div class="bg-pine-900 text-paper-100 text-xs border-b border-pine-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex
+            <div class="flex items-center gap-2 font-medium tracking-wide">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>ROSS &bull; PIKE &bull; PICKAWAY &bull; FAYETTE &bull; FAIRFIELD COUNTIES</span>
+            </div>
+            <div class="flex items-center gap-4 text-paper-200/90">
+                <span id="masthead-date">South Central Ohio</span>
+                <span class="hidden sm:inline">&bull;</span>
+                <a href="/feed.xml" class="hidden sm:inline hover:text-white underline underline-offset-2 transition-colors">RSS</a>
+                <span class="hidden sm:inline">&bull;</span>
+                <a href="#submit" class="hidden sm:inline hover:text-white underline underline-offset-2 transition-colors">Send a News Tip</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-paper-50/95 backdrop-blur-md border-b border-paper-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                <!-- Publication Masthead Logo (Ohio + Gear Vector Mark) -->
+                <a href="/" class="flex items-center gap-3 focus:outline-none group">
+                    <svg class="w-11 h-11 sm:w-12 sm:h-12 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- State of Ohio Outline -->
+                        <path
+                            d="M11 13 L24 13 L26 15 C30 17 35 16 40 13 C45 11 49 9 53 7 L53 24 C53 28 50 32 47 36 C44 40 42 45 39 50 C37 53 35 55 32 54 C29 53 27 50 23 50 C19 50 15 50 11 47 Z"
+                            fill="#EFF6F2"
+                            stroke="#1B4332"
+                            stroke-width="2.4"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="group-hover:fill-pine-100/70 transition-colors"
+                        />
+                        <!-- 8-Tooth Industrial Gear Outline Placed in South Central Ohio -->
+                        <g transform="translate(31, 34)">
+                            <g class="transition-transform duration-500 ease-out group-hover:rotate-45" style="transform-origin: 0px 0px;">
+                                <path
+                                    d="M7.4 -1.6 L10.5 -1.5 L10.5 1.5 L7.4 1.6 L6.4 4.1 L8.5 6.4 L6.4 8.5 L4.1 6.4 L1.6 7.4 L1.5 10.5 L-1.5 10.5 L-1.6 7.4 L-4.1 6.4 L-6.4 8.5 L-8.5 6.4 L-6.4 4.1 L-7.4 1.6 L-10.5 1.5 L-10.5 -1.5 L-7.4 -1.6 L-6.4 -4.1 L-8.5 -6.4 L-6.4 -8.5 L-4.1 -6.4 L-1.6 -7.4 L-1.5 -10.5 L1.5 -10.5 L1.6 -7.4 L4.1 -6.4 L6.4 -8.5 L8.5 -6.4 L6.4 -4.1 Z"
+                                    fill="#FCFBF8"
+                                    stroke="#B5442A"
+                                    stroke-width="2"
+                                    stroke-linejoin="round"
+                                />
+                                <circle cx="0" cy="0" r="3.2" fill="#EFF6F2" stroke="#B5442A" stroke-width="2" />
+                            </g>
+                        </g>
+                    </svg>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 group-hover:text-pine-800 transition-colors leading-none">
+                            South Central Ohio
+                        </span>
+                        <span class="text-[11px] sm:text-xs font-medium tracking-widest uppercase text-stone-500 mt-1">
+                            Manufacturing Dispatch &amp; Community Hub
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+                    <a href="#dispatch" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:text-pine-800 hover:bg-paper-100 transition-colors">Dispatch</a>
+                    <a href="/archives/" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:text-pine-800 hover:bg-paper-100 transition-colors">Archives</a>
+                    <a href="#forums" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:text-pine-800 hover:bg-paper-100 transition-colors flex items-center gap-1.5">
+                        <span>Shop Forums</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded-md bg-pine-100 text-pine-800">Free</span>
+                    </a>
+                    <a href="#hub" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:text-pine-800 hover:bg-paper-100 transition-colors">Regional Hub</a>
+                    <a href="#submit" class="ml-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-pine-800 hover:bg-pine-700 text-white shadow-sm transition-colors">
+                        Post / Submit Tip
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Toggle -->
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden p-3 rounded-xl text-stone-700 hover:bg-paper-200/70 transition-colors">
+                    <svg id="icon-open" class="w-6 h-6 block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-paper-50 border-t border-paper-200 px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
+            <a href="#dispatch" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-stone-800 hover:bg-paper-100">Manufacturing Dispatch</a>
+            <a href="/archives/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-stone-800 hover:bg-paper-100">Dispatch Archives</a>
+            <a href="#forums" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-stone-800 hover:bg-paper-100">Free Shop-Floor Forums</a>
+            <a href="#hub" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-stone-800 hover:bg-paper-100">Regional Hub &amp; Events</a>
+            <a href="#submit" class="mobile-nav-link block px-4 py-3 mt-2 rounded-xl text-center text-base font-semibold bg-pine-800 text-white">Post / Submit Tip</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-20">
+
+        <!-- =====================================================================
+             SECTION 1: MANUFACTURING NEWS & DISPATCH (AUTO-POPULATED BY JEKYLL)
+             ===================================================================== -->
+        <section id="dispatch" class="scroll-mt-24">
+            <!-- Section Header + Category Filters -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b-2 border-stone-900">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-rust-600">The Regional Dispatch</p>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1">
+                        Stories From the US-23 &amp; US-35 Industrial Corridor
+                    </h1>
+                </div>
+
+                <!-- News Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="news-filters" role="group" aria-label="Filter articles by topic">
+                    <button type="button" data-news-filter="all" class="news-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-900 text-white transition-colors">All Stories</button>
+                    <button type="button" data-news-filter="Supply Chain" class="news-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-paper-300 text-stone-700 hover:border-stone-500 transition-colors">Supply Chain</button>
+                    <button type="button" data-news-filter="Shop Floor" class="news-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-paper-300 text-stone-700 hover:border-stone-500 transition-colors">Shop Floor</button>
+                    <button type="button" data-news-filter="Policy & Grants" class="news-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-paper-300 text-stone-700 hover:border-stone-500 transition-colors">Policy &amp; Grants</button>
+                </div>
+            </div>
+
+            <!-- Main Editorial 12-Column Layout -->
+            <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left 8 Columns: Featured Lead Story + Recent Posts Grid -->
+                <div class="lg:col-span-8 space-y-8">
+                    {% if site.posts.size > 0 %}
+                        {% assign featured = site.posts.first %}
+                        <!-- Featured Lead Story Card (Always Your Newest Post in _posts/) -->
+                        <article
+                            id="featured-article-card"
+                            data-category="{{ featured.category | default: 'General' | escape }}"
+                            class="dispatch-filterable bg-white rounded-2xl border border-paper-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+                        >
+                            <!-- Editorial Graphic Header -->
+                            <div class="bg-pine-900 px-6 sm:px-8 py-6 text-paper-50 relative overflow-hidden">
+                                <svg class="absolute right-0 top-0 h-full w-64 opacity-15 pointer-events-none" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+                                    <path d="M20 100 L70 30 L120 75 L180 15" stroke="#FAF9F6" stroke-width="2" />
+                                    <circle cx="70" cy="30" r="5" fill="#FAF9F6" />
+                                    <circle cx="120" cy="75" r="5" fill="#FAF9F6" />
+                                    <circle cx="180" cy="15" r="5" fill="#FAF9F6" />
+                                    <path d="M0 110 H200 M0 85 H200 M0 60 H200 M0 35 H200" stroke="#FAF9F6" stroke-width="0.5" stroke-dasharray="3 3" />
+                                </svg>
+                                <div class="relative flex flex-wrap items-center gap-3 text-xs font-semibold">
+                                    <span class="px-2.5 py-1 rounded-lg bg-rust-600 text-white uppercase tracking-wider">Featured Dispatch</span>
+                                    <span class="text-paper-200">
+                                        {{ featured.category | default: "Dispatch" }}{% if featured.county %} &bull; {{ featured.county }}{% endif %}
+                                    </span>
+                                    {% if featured.read_time %}
+                                    <span class="text-paper-300">{{ featured.read_time }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="p-6 sm:p-8 space-y-4">
+                                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-snug">
+                                    <a href="{{ featured.url }}" class="hover:text-pine-800 transition-colors">
+                                        {{ featured.title }}
+                                    </a>
+                                </h2>
+                                {% if featured.summary %}
+                                <p class="text-stone-600 text-base leading-relaxed">
+                                    {{ featured.summary }}
+                                </p>
+                                {% else %}
+                                <p class="text-stone-600 text-base leading-relaxed">
+                                    {{ featured.excerpt | strip_html | truncatewords: 40 }}
+                                </p>
+                                {% endif %}
+                                <div class="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-paper-200">
+                                    <div class="text-xs text-stone-500">
+                                        By <strong class="text-stone-800">{{ featured.author | default: "South Central Ohio Editorial Desk" }}</strong> &bull; {{ featured.date | date: "%b %-d, %Y" }}
+                                    </div>
+                                    <a href="{{ featured.url }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-pine-800 hover:text-rust-600 transition-colors py-1">
+                                        <span>Read Full Story</span>
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Secondary Articles Grid (Next 4 Most Recent Posts in _posts/) -->
+                        {% if site.posts.size > 1 %}
+                        <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {% for post in site.posts offset:1 limit:4 %}
+                            <article
+                                data-category="{{ post.category | default: 'General' | escape }}"
+                                class="dispatch-filterable bg-white rounded-2xl border border-paper-200 p-6 shadow-sm hover:shadow-md hover:border-paper-300 transition-all flex flex-col justify-between"
+                            >
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+                                        <span class="text-rust-600 uppercase tracking-wider">{{ post.category | default: "Dispatch" }}</span>
+                                        {% if post.read_time %}
+                                        <span class="text-stone-400">{{ post.read_time }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <h3 class="font-serif text-xl font-bold text-stone-900 leading-snug">
+                                        <a href="{{ post.url }}" class="hover:text-pine-800 transition-colors">
+                                            {{ post.title }}
+                                        </a>
+                                    </h3>
+                                    <p class="text-sm text-stone-600 leading-relaxed">
+                                        {% if post.summary %}
+                                            {{ post.summary }}
+                                        {% else %}
+                                            {{ post.excerpt | strip_html | truncatewords: 28 }}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                                <div class="mt-5 pt-3 border-t border-paper-200 flex items-center justify-between text-xs">
+                                    <span class="text-stone-500">
+                                        {% if post.county %}{{ post.county }} &bull; {% endif %}{{ post.date | date: "%b %Y" }}
+                                    </span>
+                                    <a href="{{ post.url }}" class="font-semibold text-pine-800 hover:text-rust-600 transition-colors">Read &rarr;</a>
+                                </div>
+                            </article>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <!-- Empty State When Filter Matches 0 Posts -->
+                        <div id="news-empty-state" class="hidden bg-white rounded-2xl border border-paper-200 p-8 text-center space-y-2">
+                            <p class="text-sm text-stone-600">No front-page dispatches in this category yet.</p>
+                            <a href="/archives/" class="inline-flex text-xs font-semibold text-pine-800 hover:text-rust-600 underline">Check the full archives &rarr;</a>
+                        </div>
+                    {% else %}
+                        <!-- Fallback if _posts/ has no posts yet -->
+                        <div class="bg-white rounded-2xl border border-paper-200 p-8 text-center space-y-3">
+                            <p class="font-serif text-2xl font-bold text-stone-900">First Corridor Dispatches Publishing Soon</p>
+                            <p class="text-sm text-stone-600 max-w-md mx-auto">Add your first Markdown file into the <code class="px-1.5 py-0.5 rounded bg-paper-100 text-xs">_posts/</code> folder and it will automatically headline right here.</p>
+                        </div>
+                    {% endif %}
+
+                    <!-- Dispatch Archives Bar (Direct Link to /archives/) -->
+                    <div class="bg-paper-50 rounded-2xl border border-paper-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-sm text-stone-600">
+                            Looking for earlier dispatches, grant breakdowns, or the full story index?
+                        </div>
+                        <a href="/archives/" class="inline-flex items-center gap-1.5 text-sm font-semibold text-pine-800 hover:text-rust-600 transition-colors shrink-0">
+                            <span>Browse Full Archives</span>
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right 4 Columns: Corridor Briefs, Newsletter & Local Note -->
+                <aside class="lg:col-span-4 space-y-6">
+                    <!-- Weekly Newsletter Signup -->
+                    <div class="bg-white rounded-2xl border border-paper-200 p-6 shadow-sm space-y-4">
+                        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pine-800">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                            </svg>
+                            <span>The Friday Shop Floor Brief</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-stone-900 leading-snug">
+                            Local manufacturing news, open grant windows, and forum highlights.
+                        </h3>
+                        <p class="text-sm text-stone-600">
+                            Zero fluff, no spam—just one concise weekly email for operators, engineers, and buyers across South Central Ohio.
+                        </p>
+
+                        <form id="newsletter-form" action="https://formspree.io/f/mjyrpqqn" method="POST" class="space-y-3">
+                            <div data-fs-success class="empty:hidden rounded-xl border border-pine-200 bg-pine-50 p-3 text-xs font-medium text-pine-900" role="status" aria-live="polite"></div>
+                            <div data-fs-error class="empty:hidden rounded-xl border border-rust-100 bg-rust-50 p-3 text-xs font-medium text-rust-700" role="alert" aria-live="polite"></div>
+
+                            <input type="hidden" name="_subject" value="Newsletter Signup — SouthCentralOhio.com">
+                            <input type="hidden" name="form_source" value="Friday Shop Floor Brief Newsletter">
+                            <div>
+                                <label for="newsletter-email" class="sr-only">Email address</label>
+                                <input id="newsletter-email" name="email" type="email" required data-fs-field placeholder="you@yourshop.com" class="w-full rounded-xl border border-paper-300 bg-paper-50 px-4 py-3 text-sm text-stone-900 placeholder:text-stone-400 focus:border-pine-700 focus:ring-2 focus:ring-pine-700/15 focus:outline-none">
+                                <span data-fs-error="email" class="empty:hidden block mt-1 text-xs font-medium text-rust-600"></span>
+                            </div>
+                            <button id="newsletter-btn" type="submit" data-fs-submit-btn class="w-full px-4 py-3 rounded-xl text-sm font-semibold bg-pine-800 hover:bg-pine-700 disabled:opacity-60 text-white transition-colors">
+                                Subscribe Free
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Corridor Quick Wire -->
+                    <div class="bg-paper-50 rounded-2xl border border-paper-200 p-6 space-y-4">
+                        <div class="flex items-center justify-between border-b border-paper-200 pb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-widest text-stone-800">Corridor Wire</h3>
+                            <span class="text-xs text-stone-500">Quick Notes</span>
+                        </div>
+                        <ul class="space-y-4 text-sm">
+                            <li class="border-b border-paper-200 pb-3.5">
+                                <span class="text-[11px] font-bold uppercase text-rust-600">Pike County</span>
+                                <p class="text-stone-800 font-medium mt-0.5 leading-snug">Multi-dock industrial warehouse space and ISO 9001 molding bays seeing renewed interest from regional kitting teams.</p>
+                            </li>
+                            <li class="border-b border-paper-200 pb-3.5">
+                                <span class="text-[11px] font-bold uppercase text-pine-800">Grants &amp; Capital</span>
+                                <p class="text-stone-800 font-medium mt-0.5 leading-snug">Reminder: JobsOhio Small Business Grants prioritize equipment and facility build-outs via reimbursement—plan cash flow ahead.</p>
+                            </li>
+                            <li>
+                                <span class="text-[11px] font-bold uppercase text-stone-500">Regional Calendar</span>
+                                <p class="text-stone-800 font-medium mt-0.5 leading-snug">Q1 South Central Ohio Manufacturer Roundtable planning underway in Chillicothe. <a href="#submit" class="text-pine-800 underline font-semibold">Suggest a topic</a>.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Subtle Publisher Attribution Box -->
+                    <div class="rounded-2xl bg-pine-50 border border-pine-100 p-5 text-xs text-pine-900 space-y-2">
+                        <p class="font-bold uppercase tracking-wider text-pine-800">About This Publication</p>
+                        <p class="leading-relaxed text-pine-900/85">
+                            <strong>SouthCentralOhio.com</strong> is a free regional news and community hub published by <strong>Meg &amp; Greg Group LLC</strong> in Ross County, Ohio—built to give rural Midwest shops a shared voice and practical peer network.
+                        </p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 2: FREE SHOP-FLOOR FORUMS (INTERACTIVE COMMUNITY BOARD)
+             ===================================================================== -->
+        <section id="forums" class="scroll-mt-24 pt-4">
+            <div class="bg-white rounded-3xl border border-paper-200 shadow-sm overflow-hidden">
+                <!-- Forum Top Header -->
+                <div class="bg-paper-50 px-6 sm:px-8 py-6 sm:py-7 border-b border-paper-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <p class="text-xs font-bold uppercase tracking-widest text-pine-800">Community Discussion</p>
+                            <span class="px-2 py-0.5 rounded-md bg-pine-100 text-pine-800 text-[11px] font-bold">100% Free &amp; Open</span>
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1">
+                            The Shop-Floor Forums
+                        </h2>
+                        <p class="text-sm text-stone-600 mt-1 max-w-2xl">
+                            Ask a technical question, post overflow machine capacity, trade surplus tooling, or swap real notes on audits and suppliers with neighboring Ohio plants.
+                        </p>
+                    </div>
+                    <button id="open-new-thread-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-rust-600 hover:bg-rust-700 text-white shadow-sm transition-colors shrink-0">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        <span>Start a Discussion</span>
+                    </button>
+                </div>
+
+                <!-- Forum Controls: Category Tabs & Live Search -->
+                <div class="px-6 sm:px-8 py-4 border-b border-paper-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white">
+                    <div class="flex flex-wrap gap-2" id="forum-categories" role="group" aria-label="Filter forum topics">
+                        <button type="button" data-forum-cat="all" class="forum-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-pine-800 text-white transition-colors">All Threads</button>
+                        <button type="button" data-forum-cat="Open Capacity" class="forum-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-paper-100 text-stone-700 hover:bg-paper-200 transition-colors">Open Capacity</button>
+                        <button type="button" data-forum-cat="Equipment & Tooling" class="forum-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-paper-100 text-stone-700 hover:bg-paper-200 transition-colors">Equipment &amp; Tooling</button>
+                        <button type="button" data-forum-cat="Grants & Quality" class="forum-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-paper-100 text-stone-700 hover:bg-paper-200 transition-colors">Grants &amp; Quality</button>
+                        <button type="button" data-forum-cat="Shop Talk" class="forum-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-paper-100 text-stone-700 hover:bg-paper-200 transition-colors">Shop Talk</button>
+                    </div>
+
+                    <div class="relative w-full lg:w-64">
+                        <label for="forum-search" class="sr-only">Search forum threads</label>
+                        <input id="forum-search" type="text" placeholder="Search threads..." class="w-full rounded-xl border border-paper-300 bg-paper-50 pl-9 pr-4 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-pine-700 focus:outline-none">
+                        <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Thread List Container -->
+                <div id="forum-thread-list" class="divide-y divide-paper-200">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <!-- Forum Footer Note -->
+                <div class="bg-paper-50 px-6 sm:px-8 py-4 border-t border-paper-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-stone-500">
+                    <span>Click any thread to read replies and join the conversation.</span>
+                    <span class="font-medium text-stone-600">Community Rule #1: Helpful shop talk only — no cold-spam pitches.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 3: REGIONAL HUB — COUNTIES, EVENTS & RESOURCES
+             ===================================================================== -->
+        <section id="hub" class="scroll-mt-24 space-y-8">
+            <div class="pb-4 border-b-2 border-stone-900 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-rust-600">Regional Hub</p>
+                    <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">
+                        Five-County Corridor Resources &amp; Upcoming Dates
+                    </h2>
+                </div>
+                <p class="text-sm text-stone-600">Practical local links, events, and corridor snapshots in one bookmark.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left 7 Columns: Practical Corridor Directory & Partner Resources -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Five-County Interactive Quick Bar -->
+                    <div class="bg-white rounded-2xl border border-paper-200 p-6 shadow-sm space-y-4">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-stone-800">Explore by County</h3>
+                        <div class="flex flex-wrap gap-2" id="county-tabs">
+                            <button type="button" data-county="ross" class="county-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-pine-800 text-white transition-colors">Ross</button>
+                            <button type="button" data-county="pike" class="county-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-paper-100 text-stone-700 hover:bg-paper-200 transition-colors">Pike</button>
+                            <button type="button" data-county="pickaway" class="county-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-paper-100 text-stone-700 hover:bg-paper-200 transition-colors">Pickaway</button>
+                            <button type="button" data-county="fayette" class="county-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-paper-100 text-stone-700 hover:bg-paper-200 transition-colors">Fayette</button>
+                            <button type="button" data-county="fairfield" class="county-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-paper-100 text-stone-700 hover:bg-paper-200 transition-colors">Fairfield</button>
+                        </div>
+
+                        <div id="county-snapshot-box" class="rounded-xl bg-paper-50 border border-paper-200 p-5 space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 id="county-snap-title" class="font-serif text-xl font-bold text-stone-900">Ross County</h4>
+                                <span id="county-snap-highways" class="px-2.5 py-1 rounded-lg bg-white border border-paper-300 text-xs font-mono font-semibold text-pine-800">US-23 &bull; US-35 &bull; US-50</span>
+                            </div>
+                            <p id="county-snap-desc" class="text-sm text-stone-600 leading-relaxed">
+                                Central anchor of the corridor with deep automotive Tier-1/Tier-2 roots, machine shops, fabrication floors, and direct east-west and north-south freight highways.
+                            </p>
+                            <p id="county-snap-focus" class="text-xs font-semibold text-stone-700 pt-1">
+                                Key Strengths: Precision machining, heavy trucking &amp; automotive suppliers, regional staging.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Useful Regional Organizations & Links (Clean 2x2 Grid) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl border border-paper-200 p-5 flex flex-col justify-between space-y-3">
+                            <div class="space-y-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-pine-800">Economic Development</span>
+                                <h4 class="font-bold text-stone-900">OhioSE &amp; JobsOhio Grants</h4>
+                                <p class="text-sm text-stone-600 leading-relaxed">Regional project support, site readiness, and small business capital reimbursement programs serving southeastern and Appalachian Ohio counties.</p>
+                            </div>
+                            <div class="pt-2 border-t border-paper-200 flex flex-wrap gap-3 text-xs font-semibold">
+                                <a href="https://www.ohiose.com/" target="_blank" rel="noopener noreferrer" class="text-pine-800 hover:text-rust-600 underline underline-offset-2 transition-colors">
+                                    Visit OhioSE &nearr;
+                                </a>
+                                <a href="https://www.ohiose.com/about" target="_blank" rel="noopener noreferrer" class="text-stone-600 hover:text-pine-800 underline underline-offset-2 transition-colors">
+                                    About &amp; Incentives &nearr;
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-paper-200 p-5 flex flex-col justify-between space-y-3">
+                            <div class="space-y-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-pine-800">Workforce &amp; Sector Partners</span>
+                                <h4 class="font-bold text-stone-900">Defense Training &amp; Innovation</h4>
+                                <p class="text-sm text-stone-600 leading-relaxed">Connecting local shop floors with accelerated defense trades training and Ohio's aerospace and additive manufacturing ecosystem.</p>
+                            </div>
+                            <ul class="pt-2 border-t border-paper-200 space-y-1.5 text-xs font-semibold">
+                                <li>
+                                    <a href="https://atdm.org/" target="_blank" rel="noopener noreferrer" class="text-pine-800 hover:text-rust-600 underline underline-offset-2 transition-colors">
+                                        Accelerated Training in Defense Manufacturing (ATDM) &nearr;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.youngstownhub.us/" target="_blank" rel="noopener noreferrer" class="text-pine-800 hover:text-rust-600 underline underline-offset-2 transition-colors">
+                                        Youngstown Innovation Hub &nearr;
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-paper-200 p-5 space-y-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-rust-600">Shared Capacity</span>
+                            <h4 class="font-bold text-stone-900">Local Shop Directory</h4>
+                            <p class="text-sm text-stone-600 leading-relaxed">Building a free, vetted index of regional molding presses, CNC spindles, fabrication bays, and open warehouse docks.</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-paper-200 p-5 space-y-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-rust-600">Sourcing &amp; Kitting</span>
+                            <h4 class="font-bold text-stone-900">Multi-Shop Coordination</h4>
+                            <p class="text-sm text-stone-600 leading-relaxed">Need help coordinating a multi-vendor run or federal RFQ? Connect directly with <a href="https://meganfrench.tech" target="_blank" rel="noopener noreferrer" class="text-pine-800 font-semibold underline">Meg &amp; Greg Group LLC</a>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 5 Columns: Regional Calendar & Bulletin Board -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-paper-200 p-6 shadow-sm flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between border-b border-paper-200 pb-3">
+                            <h3 class="font-serif text-xl font-bold text-stone-900">Regional Calendar</h3>
+                            <span class="text-xs font-semibold text-pine-800 bg-pine-50 px-2.5 py-1 rounded-lg">2027</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex gap-4 items-start">
+                                <div class="w-14 shrink-0 rounded-xl bg-paper-100 border border-paper-200 text-center py-2">
+                                    <span class="block text-[10px] font-bold uppercase text-rust-600">JAN</span>
+                                    <span class="block text-lg font-bold text-stone-900 leading-none mt-0.5">Q1</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-stone-900">South Central Ohio Manufacturer Roundtable</h4>
+                                    <p class="text-xs text-stone-600 mt-0.5">Chillicothe / Ross County &bull; Peer discussion on supply-chain diversification and shared freight.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 items-start">
+                                <div class="w-14 shrink-0 rounded-xl bg-paper-100 border border-paper-200 text-center py-2">
+                                    <span class="block text-[10px] font-bold uppercase text-pine-800">MAR</span>
+                                    <span class="block text-lg font-bold text-stone-900 leading-none mt-0.5">Q2</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-stone-900">Q2 Manufacturer Roundtable</h4>
+                                    <p class="text-xs text-stone-600 mt-0.5">South Central Ohio Corridor &bull; Follow-up peer roundtable covering regional sourcing, workforce, and shared capacity.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 items-start">
+                                <div class="w-14 shrink-0 rounded-xl bg-paper-100 border border-paper-200 text-center py-2">
+                                    <span class="block text-[10px] font-bold uppercase text-rust-600">MAY</span>
+                                    <span class="block text-lg font-bold text-stone-900 leading-none mt-0.5">TBD</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-stone-900">Spring Factory Fling</h4>
+                                    <p class="text-xs text-stone-600 mt-0.5">South Central Ohio &bull; Regional manufacturing meetup, shop-floor showcase, and corridor networking — details coming soon.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-paper-200 flex items-center justify-between text-xs">
+                        <span class="text-stone-500">Hosting a job fair or plant open house?</span>
+                        <a href="#submit" class="font-semibold text-pine-800 hover:text-rust-600 underline">Add your event &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 4: SUBMIT A NEWS TIP, EVENT, OR SHOP LISTING
+             ===================================================================== -->
+        <section id="submit" class="scroll-mt-24">
+            <div class="bg-pine-900 text-paper-50 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-lg">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-5 space-y-4">
+                        <p class="text-xs font-bold uppercase tracking-widest text-emerald-300">Contribute to the Hub</p>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
+                            Send a News Tip, Event, or Free Shop Listing.
+                        </h2>
+                        <p class="text-sm sm:text-base text-paper-200/90 leading-relaxed">
+                            Know a local shop expanding its floor, adding a new press, hiring machinists, or running into a regional supply bottleneck? Drop a note to the editorial desk.
+                        </p>
+                        <div class="pt-4 border-t border-pine-800 space-y-2 text-sm">
+                            <p class="text-paper-300">Prefer email? Reach the desk directly:</p>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <a href="mailto:inquiries@megandgreg.us" class="font-semibold text-white hover:text-emerald-300 underline underline-offset-2 break-all">
+                                    inquiries@megandgreg.us
+                                </a>
+                                <button id="copy-email-btn" type="button" class="px-3 py-1.5 rounded-lg bg-pine-800 hover:bg-pine-700 border border-pine-700 text-xs font-semibold text-paper-100 transition-colors">
+                                    <span id="copy-email-label">Copy</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-paper-50 text-stone-900 rounded-2xl p-6 sm:p-8 shadow-sm">
+                        <form id="hub-submission-form" action="https://formspree.io/f/xyejbqle" method="POST" class="space-y-4">
+                            <div data-fs-success class="empty:hidden rounded-xl border border-pine-200 bg-pine-50 p-4 text-sm font-medium text-pine-900" role="status" aria-live="polite"></div>
+                            <div data-fs-error class="empty:hidden rounded-xl border border-rust-100 bg-rust-50 p-4 text-sm font-medium text-rust-700" role="alert" aria-live="polite"></div>
+
+                            <input type="hidden" name="_subject" value="Editorial / Hub Submission — SouthCentralOhio.com">
+
+                            <div>
+                                <label for="submission-type" class="block text-sm font-semibold text-stone-800 mb-1.5">What are you sharing?</label>
+                                <select id="submission-type" name="submission_type" required data-fs-field class="w-full rounded-xl border border-paper-300 bg-white px-4 py-3 text-sm text-stone-900 focus:border-pine-700 focus:ring-2 focus:ring-pine-700/15 focus:outline-none">
+                                    <option value="News Tip / Story Idea">News Tip or Local Shop Story Idea</option>
+                                    <option value="List My Shop in Regional Hub">List My Shop in the Free Corridor Index</option>
+                                    <option value="Submit Regional Event">Submit a Roundtable, Job Fair, or Event</option>
+                                    <option value="Buyer / Capacity Question">Buyer / Regional Capacity Question</option>
+                                </select>
+                                <span data-fs-error="submission_type" class="empty:hidden block mt-1 text-xs font-medium text-rust-600"></span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sub-name" class="block text-sm font-semibold text-stone-800 mb-1.5">Your Name</label>
+                                    <input id="sub-name" name="name" type="text" required data-fs-field placeholder="Alex Miller" class="w-full rounded-xl border border-paper-300 bg-white px-4 py-3 text-sm text-stone-900 focus:border-pine-700 focus:outline-none">
+                                    <span data-fs-error="name" class="empty:hidden block mt-1 text-xs font-medium text-rust-600"></span>
+                                </div>
+                                <div>
+                                    <label for="sub-email" class="block text-sm font-semibold text-stone-800 mb-1.5">Email</label>
+                                    <input id="sub-email" name="email" type="email" required data-fs-field placeholder="alex@company.com" class="w-full rounded-xl border border-paper-300 bg-white px-4 py-3 text-sm text-stone-900 focus:border-pine-700 focus:outline-none">
+                                    <span data-fs-error="email" class="empty:hidden block mt-1 text-xs font-medium text-rust-600"></span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sub-org" class="block text-sm font-semibold text-stone-800 mb-1.5">Shop / Organization (Optional)</label>
+                                    <input id="sub-org" name="organization" type="text" data-fs-field placeholder="e.g., Scioto Valley Tool" class="w-full rounded-xl border border-paper-300 bg-white px-4 py-3 text-sm text-stone-900 focus:border-pine-700 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="sub-county" class="block text-sm font-semibold text-stone-800 mb-1.5">County</label>
+                                    <select id="sub-county" name="county" data-fs-field class="w-full rounded-xl border border-paper-300 bg-white px-4 py-3 text-sm text-stone-900 focus:border-pine-700 focus:outline-none">
+                                        <option value="Ross County">Ross County</option>
+                                        <option value="Pike County">Pike County</option>
+                                        <option value="Pickaway County">Pickaway County</option>
+                                        <option value="Fayette County">Fayette County</option>
+                                        <option value="Fairfield County">Fairfield County</option>
+                                        <option value="Outside Corridor / Buyer">Outside Corridor / Buyer</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sub-notes" class="block text-sm font-semibold text-stone-800 mb-1.5">Details</label>
+                                <textarea id="sub-notes" name="details" rows="3" required data-fs-field placeholder="Share your story tip, event date, or shop capabilities..." class="w-full rounded-xl border border-paper-300 bg-white px-4 py-3 text-sm text-stone-900 focus:border-pine-700 focus:outline-none"></textarea>
+                                <span data-fs-error="details" class="empty:hidden block mt-1 text-xs font-medium text-rust-600"></span>
+                            </div>
+
+                            <button id="tip-submit-btn" type="submit" data-fs-submit-btn class="w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm font-semibold bg-rust-600 hover:bg-rust-700 disabled:opacity-60 text-white shadow-sm transition-colors">
+                                <span id="tip-submit-text">Send to Editorial Desk</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         EDITORIAL COLOPHON FOOTER
+         ===================================================================== -->
+    <footer class="mt-16 border-t border-paper-300 bg-paper-50 text-stone-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-paper-200">
+                <div class="space-y-1.5 max-w-xl">
+                    <div class="flex items-center gap-2.5">
+                        <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path
+                                d="M11 13 L24 13 L26 15 C30 17 35 16 40 13 C45 11 49 9 53 7 L53 24 C53 28 50 32 47 36 C44 40 42 45 39 50 C37 53 35 55 32 54 C29 53 27 50 23 50 C19 50 15 50 11 47 Z"
+                                fill="#EFF6F2"
+                                stroke="#1B4332"
+                                stroke-width="2.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                            <g transform="translate(31, 34)">
+                                <path
+                                    d="M7.4 -1.6 L10.5 -1.5 L10.5 1.5 L7.4 1.6 L6.4 4.1 L8.5 6.4 L6.4 8.5 L4.1 6.4 L1.6 7.4 L1.5 10.5 L-1.5 10.5 L-1.6 7.4 L-4.1 6.4 L-6.4 8.5 L-8.5 6.4 L-6.4 4.1 L-7.4 1.6 L-10.5 1.5 L-10.5 -1.5 L-7.4 -1.6 L-6.4 -4.1 L-8.5 -6.4 L-6.4 -8.5 L-4.1 -6.4 L-1.6 -7.4 L-1.5 -10.5 L1.5 -10.5 L1.6 -7.4 L4.1 -6.4 L6.4 -8.5 L8.5 -6.4 L6.4 -4.1 Z"
+                                    fill="#FCFBF8"
+                                    stroke="#B5442A"
+                                    stroke-width="2.2"
+                                    stroke-linejoin="round"
+                                />
+                                <circle cx="0" cy="0" r="3.2" fill="#EFF6F2" stroke="#B5442A" stroke-width="2.2" />
+                            </g>
+                        </svg>
+                        <p class="font-serif text-xl font-bold text-stone-900">South Central Ohio</p>
+                    </div>
+                    <p class="text-sm text-stone-600">
+                        An independent manufacturing news dispatch, free forum, and regional hub serving Ross, Pike, Pickaway, Fayette, and Fairfield counties.
+                    </p>
+                    <div class="pt-1 flex items-center gap-3">
+                        <a href="https://meganfrench.tech" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center rounded-xl bg-white border border-paper-200 p-1.5 shadow-sm hover:border-pine-700 transition-colors" aria-label="Meg and Greg Group LLC website">
+                            <img
+                                src="/Assets/meg-greg-group.png"
+                                onerror="this.onerror=null;this.src='https://placehold.co/120x44/EFF6F2/1B4332?text=M%26G';"
+                                alt="Meg and Greg Group LLC logo"
+                                class="h-11 w-auto object-contain"
+                                loading="lazy"
+                            >
+                        </a>
+                        <p class="text-xs text-stone-500 leading-snug">
+                            Published &amp; maintained by <strong class="text-stone-700">Meg and Greg Group LLC</strong> (Ross County, Ohio).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Footer Page & Resource Links -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 text-sm">
+                    <div class="space-y-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-stone-900">Sections</p>
+                        <ul class="space-y-1.5">
+                            <li><a href="#dispatch" class="hover:text-pine-800 transition-colors">Dispatch</a></li>
+                            <li><a href="/archives/" class="hover:text-pine-800 transition-colors">Archives</a></li>
+                            <li><a href="#forums" class="hover:text-pine-800 transition-colors">Shop Forums</a></li>
+                            <li><a href="#hub" class="hover:text-pine-800 transition-colors">Regional Hub</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-stone-900">Resources</p>
+                        <ul class="space-y-1.5">
+                            <li><a href="https://www.ohiose.com/" target="_blank" rel="noopener noreferrer" class="hover:text-pine-800 transition-colors">OhioSE &nearr;</a></li>
+                            <li><a href="https://atdm.org/" target="_blank" rel="noopener noreferrer" class="hover:text-pine-800 transition-colors">ATDM &nearr;</a></li>
+                            <li><a href="https://www.youngstownhub.us/" target="_blank" rel="noopener noreferrer" class="hover:text-pine-800 transition-colors">Youngstown Hub &nearr;</a></li>
+                            <li><a href="/feed.xml" class="hover:text-pine-800 transition-colors">RSS Feed</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2 col-span-2 sm:col-span-1">
+                        <p class="text-xs font-bold uppercase tracking-wider text-stone-900">Connect</p>
+                        <ul class="space-y-1.5">
+                            <li><a href="#submit" class="hover:text-pine-800 transition-colors">Send a News Tip</a></li>
+                            <li><a href="mailto:inquiries@megandgreg.us" class="hover:text-pine-800 transition-colors">inquiries@megandgreg.us</a></li>
+                            <li><a href="https://meganfrench.tech" target="_blank" rel="noopener noreferrer" class="font-semibold text-pine-800 hover:text-rust-600 transition-colors">Meg &amp; Greg Group &nearr;</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+                <p>&copy; <span id="footer-year">2026</span> SouthCentralOhio.com &bull; Independent Regional Manufacturing Hub</p>
+                <p>Ross &bull; Pike &bull; Pickaway &bull; Fayette &bull; Fairfield Counties</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL 1: FORUM THREAD READER & REPLY COMPOSER (HIDDEN UNTIL CLICKED)
+         ===================================================================== -->
+    <div id="thread-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto flex items-start justify-center" role="dialog" aria-modal="true" aria-labelledby="modal-thread-title">
+        <div class="bg-white rounded-3xl border border-paper-200 max-w-2xl w-full my-8 shadow-2xl overflow-hidden">
+            <div class="bg-paper-50 px-6 py-4 border-b border-paper-200 flex items-center justify-between gap-4">
+                <span id="modal-thread-cat" class="px-2.5 py-1 rounded-lg bg-pine-50 text-pine-800 border border-pine-100 text-xs font-bold uppercase tracking-wider">Shop Talk</span>
+                <button id="close-thread-modal" type="button" aria-label="Close discussion" class="p-2 rounded-xl text-stone-500 hover:text-stone-900 hover:bg-paper-200 transition-colors">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="space-y-2 border-b border-paper-200 pb-5">
+                    <h3 id="modal-thread-title" class="font-serif text-2xl font-bold text-stone-900 leading-snug"></h3>
+                    <div id="modal-thread-author" class="flex flex-wrap items-center gap-2 text-xs text-stone-500"></div>
+                    <p id="modal-thread-body" class="text-sm sm:text-base text-stone-700 leading-relaxed pt-2 whitespace-pre-line"></p>
+                </div>
+
+                <!-- Replies List -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-600">
+                        Replies (<span id="modal-reply-count">0</span>)
+                    </h4>
+                    <div id="modal-replies-list" class="space-y-3"></div>
+                </div>
+
+                <!-- Add Reply Form -->
+                <form id="reply-form" class="pt-4 border-t border-paper-200 space-y-3">
+                    <p class="text-xs font-bold uppercase tracking-wider text-pine-800">Join the Conversation</p>
+                    <div id="reply-status" class="hidden rounded-xl p-3 text-xs font-medium" role="status" aria-live="polite"></div>
+
+                    <!-- Anti-Spam Honeypot (Hidden From Human Visitors) -->
+                    <div class="hidden" aria-hidden="true">
+                        <label for="reply-hp">Leave this field blank</label>
+                        <input id="reply-hp" type="text" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="reply-author" class="sr-only">Your Name or Shop</label>
+                            <input id="reply-author" type="text" required minlength="2" maxlength="100" placeholder="Your Name / Shop" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="reply-county" class="sr-only">County</label>
+                            <input id="reply-county" type="text" maxlength="60" placeholder="County (e.g., Ross County)" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Optional Verified Leader Passkey -->
+                    <div class="rounded-xl bg-pine-50/70 border border-pine-100 p-3 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label for="reply-passkey" class="text-[11px] font-bold uppercase tracking-wider text-pine-800">
+                                Leader Passkey <span class="font-normal normal-case text-stone-500">(Optional &mdash; Verified Shop Leadership)</span>
+                            </label>
+                            <button id="reply-clear-key-btn" type="button" class="hidden text-[11px] font-semibold text-rust-600 hover:text-rust-700 underline">
+                                Clear saved key
+                            </button>
+                        </div>
+                        <input id="reply-passkey" type="password" autocomplete="off" placeholder="Leave blank to post as guest" class="w-full rounded-lg border border-pine-200 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-pine-700 focus:outline-none">
+                        <p id="reply-guest-hint" class="hidden text-[11px] text-pine-800 font-medium">
+                            Your verified name, title, and county will auto-fill when you post.
+                        </p>
+                        <label class="inline-flex items-center gap-2 text-xs text-stone-600 cursor-pointer select-none">
+                            <input id="reply-remember-key" type="checkbox" class="rounded border-paper-300 text-pine-800 focus:ring-pine-700">
+                            <span>Remember passkey on this device</span>
+                        </label>
+                    </div>
+
+                    <div>
+                        <label for="reply-body" class="sr-only">Your Reply</label>
+                        <textarea id="reply-body" rows="3" required minlength="2" maxlength="2500" placeholder="Share a note, lead, or follow-up question..." class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none"></textarea>
+                    </div>
+                    <div class="flex justify-end">
+                        <button id="reply-submit-btn" type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-pine-800 hover:bg-pine-700 disabled:opacity-60 text-white transition-colors">
+                            Post Reply
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: START A NEW DISCUSSION COMPOSER (HIDDEN UNTIL CLICKED)
+         ===================================================================== -->
+    <div id="new-thread-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto flex items-start justify-center" role="dialog" aria-modal="true" aria-labelledby="new-thread-modal-title">
+        <div class="bg-white rounded-3xl border border-paper-200 max-w-xl w-full my-8 shadow-2xl overflow-hidden">
+            <div class="bg-paper-50 px-6 py-4 border-b border-paper-200 flex items-center justify-between gap-4">
+                <h3 id="new-thread-modal-title" class="font-serif text-xl font-bold text-stone-900">Start a Shop-Floor Discussion</h3>
+                <button id="close-new-thread-modal" type="button" aria-label="Close new thread form" class="p-2 rounded-xl text-stone-500 hover:text-stone-900 hover:bg-paper-200 transition-colors">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="new-thread-form" class="p-6 sm:p-7 space-y-4">
+                <div id="new-thread-status" class="hidden rounded-xl p-3 text-xs font-medium" role="alert" aria-live="polite"></div>
+
+                <!-- Anti-Spam Honeypot (Hidden From Human Visitors) -->
+                <div class="hidden" aria-hidden="true">
+                    <label for="new-thread-hp">Leave this field blank</label>
+                    <input id="new-thread-hp" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="new-thread-author" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Your Name / Shop</label>
+                        <input id="new-thread-author" type="text" required minlength="2" maxlength="100" placeholder="e.g., Jordan — Chillicothe Tool" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="new-thread-county" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">County</label>
+                        <select id="new-thread-county" class="w-full rounded-xl border border-paper-300 bg-white px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                            <option value="Ross County">Ross County</option>
+                            <option value="Pike County">Pike County</option>
+                            <option value="Pickaway County">Pickaway County</option>
+                            <option value="Fayette County">Fayette County</option>
+                            <option value="Fairfield County">Fairfield County</option>
+                            <option value="Regional / Ohio">Regional / Ohio</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Optional Verified Leader Passkey -->
+                <div class="rounded-xl bg-pine-50/70 border border-pine-100 p-3.5 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="new-thread-passkey" class="text-[11px] font-bold uppercase tracking-wider text-pine-800">
+                            Leader Passkey <span class="font-normal normal-case text-stone-500">(Optional &mdash; Verified Shop Leadership)</span>
+                        </label>
+                        <button id="new-thread-clear-key-btn" type="button" class="hidden text-[11px] font-semibold text-rust-600 hover:text-rust-700 underline">
+                            Clear saved key
+                        </button>
+                    </div>
+                    <input id="new-thread-passkey" type="password" autocomplete="off" placeholder="Leave blank to post as guest" class="w-full rounded-lg border border-pine-200 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-pine-700 focus:outline-none">
+                    <p id="new-thread-guest-hint" class="hidden text-[11px] text-pine-800 font-medium">
+                        Your verified name, title, and county will auto-fill when you publish.
+                    </p>
+                    <label class="inline-flex items-center gap-2 text-xs text-stone-600 cursor-pointer select-none">
+                        <input id="new-thread-remember-key" type="checkbox" class="rounded border-paper-300 text-pine-800 focus:ring-pine-700">
+                        <span>Remember passkey on this device</span>
+                    </label>
+                </div>
+
+                <div>
+                    <label for="new-thread-cat" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Category</label>
+                    <select id="new-thread-cat" class="w-full rounded-xl border border-paper-300 bg-white px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                        <option value="Open Capacity">Open Capacity</option>
+                        <option value="Equipment & Tooling">Equipment &amp; Tooling</option>
+                        <option value="Grants & Quality">Grants &amp; Quality</option>
+                        <option value="Shop Talk">Shop Talk</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="new-thread-title" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Thread Title</label>
+                    <input id="new-thread-title" type="text" required minlength="3" maxlength="200" placeholder="e.g., Looking for local powder coating lead times near Chillicothe" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                </div>
+
+                <div>
+                    <label for="new-thread-body" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Details</label>
+                    <textarea id="new-thread-body" rows="4" required minlength="5" maxlength="4000" placeholder="Give enough detail so neighboring shops can jump in with real answers..." class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button id="cancel-new-thread" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-600 hover:bg-paper-100 transition-colors">Cancel</button>
+                    <button id="new-thread-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-rust-600 hover:bg-rust-700 disabled:opacity-60 text-white transition-colors">Publish Thread</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         APPLICATION LOGIC (JEKYLL FILTERS, LIVE SUPABASE FORUMS, HUB & FORMS)
+         ===================================================================== -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        (function () {
+            'use strict';
+
+            // -----------------------------------------------------------------
+            // 1. Utility: Escape HTML to Prevent XSS in User-Created Forum Posts
+            // -----------------------------------------------------------------
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str == null ? '' : String(str);
+                return div.innerHTML;
+            }
+
+            /**
+             * Renders the Verified Leadership pill badge for passkey-authenticated posts and replies.
+             */
+            function renderVerifiedBadge(isVerified, leaderTitle) {
+                if (!isVerified) return '';
+                const titleSuffix = leaderTitle ? ' &bull; ' + escapeHTML(leaderTitle) : '';
+                return (
+                    '<span class="inline-flex items-center gap-1 rounded-full bg-pine-50 border border-pine-200 px-2 py-0.5 text-[11px] font-semibold text-pine-800">' +
+                    '  <svg class="w-3 h-3 shrink-0 text-pine-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">' +
+                    '    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />' +
+                    '  </svg>' +
+                    '  <span>Verified Leadership' + titleSuffix + '</span>' +
+                    '</span>'
+                );
+            }
+
+            // -----------------------------------------------------------------
+            // 2. Masthead Date & Footer Year
+            // -----------------------------------------------------------------
+            const mastheadDateEl = document.getElementById('masthead-date');
+            if (mastheadDateEl) {
+                const now = new Date();
+                mastheadDateEl.textContent = now.toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+            }
+
+            const footerYearEl = document.getElementById('footer-year');
+            if (footerYearEl) {
+                footerYearEl.textContent = String(new Date().getFullYear());
+            }
+
+            // -----------------------------------------------------------------
+            // 3. Mobile Navigation Menu Toggle
+            // -----------------------------------------------------------------
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+
+            function setMobileMenu(isOpen) {
+                if (!mobileMenu || !mobileMenuBtn) return;
+                mobileMenu.classList.toggle('hidden', !isOpen);
+                mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+                if (iconOpen) iconOpen.classList.toggle('hidden', isOpen);
+                if (iconClose) iconClose.classList.toggle('hidden', !isOpen);
+            }
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function () {
+                    const willOpen = mobileMenu.classList.contains('hidden');
+                    setMobileMenu(willOpen);
+                });
+
+                document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        setMobileMenu(false);
+                    });
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 4. Category Filtering for Jekyll-Rendered Dispatch Cards
+            // -----------------------------------------------------------------
+            const newsFilterBtns = document.querySelectorAll('.news-filter-btn');
+            const dispatchCards = document.querySelectorAll('.dispatch-filterable');
+            const newsEmptyState = document.getElementById('news-empty-state');
+
+            newsFilterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const selected = btn.getAttribute('data-news-filter');
+
+                    newsFilterBtns.forEach(function (b) {
+                        const isSelected = b.getAttribute('data-news-filter') === selected;
+                        b.classList.toggle('bg-stone-900', isSelected);
+                        b.classList.toggle('text-white', isSelected);
+                        b.classList.toggle('bg-white', !isSelected);
+                        b.classList.toggle('border', !isSelected);
+                        b.classList.toggle('border-paper-300', !isSelected);
+                        b.classList.toggle('text-stone-700', !isSelected);
+                    });
+
+                    let visibleCount = 0;
+                    dispatchCards.forEach(function (card) {
+                        const cardCat = (card.getAttribute('data-category') || '').toLowerCase();
+                        const show = selected === 'all' || cardCat === selected.toLowerCase();
+                        card.classList.toggle('hidden', !show);
+                        if (show) visibleCount += 1;
+                    });
+
+                    if (newsEmptyState) {
+                        newsEmptyState.classList.toggle('hidden', visibleCount > 0);
+                    }
+                });
+            });
+
+            // -----------------------------------------------------------------
+            // 5. Live Multi-User Shop-Floor Forums (Powered by Supabase)
+            // -----------------------------------------------------------------
+            const SUPABASE_URL = 'https://paofbkzsuipwdphryqrh.supabase.co';
+            const SUPABASE_KEY = 'sb_publishable_s8bqIKOcQTuKPOFlKs1vCA_IjGdBCq5';
+
+            let supabaseClient = null;
+            try {
+                if (window.supabase && typeof window.supabase.createClient === 'function') {
+                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+                        auth: {
+                            persistSession: false,
+                            autoRefreshToken: false,
+                            detectSessionInUrl: false
+                        }
+                    });
+                }
+            } catch (err) {
+                supabaseClient = null;
+            }
+
+            const VOTED_STORAGE_KEY = 'sco_voted_thread_ids_v1';
+            const LEADER_PASSKEY_STORAGE_KEY = 'sco_leader_passkey_v1';
+
+            function loadVotedThreadIds() {
+                try {
+                    const raw = window.localStorage ? window.localStorage.getItem(VOTED_STORAGE_KEY) : null;
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    return new Set(Array.isArray(parsed) ? parsed : []);
+                } catch (err) {
+                    return new Set();
+                }
+            }
+
+            function saveVotedThreadIds(idSet) {
+                try {
+                    if (window.localStorage) {
+                        window.localStorage.setItem(VOTED_STORAGE_KEY, JSON.stringify(Array.from(idSet)));
+                    }
+                } catch (err) {
+                    // Ignore storage restrictions in sandboxed or private browsers
+                }
+            }
+
+            function loadSavedPasskey() {
+                try {
+                    return window.localStorage ? (window.localStorage.getItem(LEADER_PASSKEY_STORAGE_KEY) || '') : '';
+                } catch (err) {
+                    return '';
+                }
+            }
+
+            function saveLeaderPasskey(key) {
+                try {
+                    if (window.localStorage) {
+                        if (key) {
+                            window.localStorage.setItem(LEADER_PASSKEY_STORAGE_KEY, key);
+                        } else {
+                            window.localStorage.removeItem(LEADER_PASSKEY_STORAGE_KEY);
+                        }
+                    }
+                } catch (err) {
+                    // Ignore storage restrictions in sandboxed or private browsers
+                }
+            }
+
+            function formatForumTime(isoString) {
+                if (!isoString) return 'Just now';
+                const date = new Date(isoString);
+                if (Number.isNaN(date.getTime())) return 'Recent';
+
+                const diffSec = Math.floor((Date.now() - date.getTime()) / 1000);
+                if (diffSec < 60) return 'Just now';
+                if (diffSec < 3600) return Math.floor(diffSec / 60) + 'm ago';
+                if (diffSec < 86400) return Math.floor(diffSec / 3600) + 'h ago';
+                if (diffSec < 604800) return Math.floor(diffSec / 86400) + 'd ago';
+
+                return date.toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+            }
+
+            function showInlineStatus(el, message, isError) {
+                if (!el) return;
+                el.textContent = message;
+                el.classList.remove(
+                    'hidden',
+                    'bg-pine-50',
+                    'text-pine-900',
+                    'border',
+                    'border-pine-200',
+                    'bg-rust-50',
+                    'text-rust-700',
+                    'border-rust-100'
+                );
+                if (isError) {
+                    el.classList.add('bg-rust-50', 'text-rust-700', 'border', 'border-rust-100');
+                } else {
+                    el.classList.add('bg-pine-50', 'text-pine-900', 'border', 'border-pine-200');
+                }
+            }
+
+            function hideInlineStatus(el) {
+                if (!el) return;
+                el.classList.add('hidden');
+                el.textContent = '';
+            }
+
+            const votedThreadIds = loadVotedThreadIds();
+            let forumThreads = [];
+            let forumsLoading = true;
+            let forumsError = null;
+            let activeForumCategory = 'all';
+            let activeThreadId = null;
+
+            const forumListEl = document.getElementById('forum-thread-list');
+            const forumSearchInput = document.getElementById('forum-search');
+            const forumCatBtns = document.querySelectorAll('.forum-cat-btn');
+
+            // Leader passkey controls shared across Reply & New Thread modals
+            const replyAuthorEl = document.getElementById('reply-author');
+            const replyPasskeyEl = document.getElementById('reply-passkey');
+            const replyRememberEl = document.getElementById('reply-remember-key');
+            const replyClearKeyBtn = document.getElementById('reply-clear-key-btn');
+            const replyGuestHintEl = document.getElementById('reply-guest-hint');
+
+            const newThreadAuthorEl = document.getElementById('new-thread-author');
+            const newThreadPasskeyEl = document.getElementById('new-thread-passkey');
+            const newThreadRememberEl = document.getElementById('new-thread-remember-key');
+            const newThreadClearKeyBtn = document.getElementById('new-thread-clear-key-btn');
+            const newThreadGuestHintEl = document.getElementById('new-thread-guest-hint');
+
+            /**
+             * Drops the required name prompt whenever a passkey is entered,
+             * since Supabase fills in the leader's official profile server-side.
+             */
+            function updatePasskeyFormState(passkeyInput, authorInput, hintEl) {
+                const hasKey = Boolean(passkeyInput && passkeyInput.value.trim() !== '');
+                if (authorInput) {
+                    authorInput.required = !hasKey;
+                }
+                if (hintEl) {
+                    hintEl.classList.toggle('hidden', !hasKey);
+                }
+            }
+
+            function syncSavedPasskeyUI() {
+                const savedKey = loadSavedPasskey();
+                const hasSaved = savedKey !== '';
+
+                if (replyPasskeyEl) replyPasskeyEl.value = savedKey;
+                if (newThreadPasskeyEl) newThreadPasskeyEl.value = savedKey;
+                if (replyRememberEl) replyRememberEl.checked = hasSaved;
+                if (newThreadRememberEl) newThreadRememberEl.checked = hasSaved;
+                if (replyClearKeyBtn) replyClearKeyBtn.classList.toggle('hidden', !hasSaved);
+                if (newThreadClearKeyBtn) newThreadClearKeyBtn.classList.toggle('hidden', !hasSaved);
+
+                updatePasskeyFormState(replyPasskeyEl, replyAuthorEl, replyGuestHintEl);
+                updatePasskeyFormState(newThreadPasskeyEl, newThreadAuthorEl, newThreadGuestHintEl);
+            }
+
+            if (replyPasskeyEl) {
+                replyPasskeyEl.addEventListener('input', function () {
+                    updatePasskeyFormState(replyPasskeyEl, replyAuthorEl, replyGuestHintEl);
+                });
+            }
+
+            if (newThreadPasskeyEl) {
+                newThreadPasskeyEl.addEventListener('input', function () {
+                    updatePasskeyFormState(newThreadPasskeyEl, newThreadAuthorEl, newThreadGuestHintEl);
+                });
+            }
+
+            function handleClearSavedPasskey() {
+                saveLeaderPasskey('');
+                syncSavedPasskeyUI();
+            }
+
+            if (replyClearKeyBtn) replyClearKeyBtn.addEventListener('click', handleClearSavedPasskey);
+            if (newThreadClearKeyBtn) newThreadClearKeyBtn.addEventListener('click', handleClearSavedPasskey);
+
+            /**
+             * Fetches live threads and nested replies from Supabase (Ohio us-east-2).
+             */
+            async function loadForums() {
+                forumsLoading = true;
+                forumsError = null;
+                renderForums();
+
+                if (!supabaseClient) {
+                    forumsLoading = false;
+                    forumsError = 'Unable to connect to the forum service right now. Please refresh to try again.';
+                    renderForums();
+                    return;
+                }
+
+                try {
+                    const response = await supabaseClient
+                        .from('forum_threads')
+                        .select('id, category, title, author, county, body, votes, is_verified, leader_title, created_at, forum_replies ( id, thread_id, author, county, body, is_verified, leader_title, created_at )')
+                        .order('created_at', { ascending: false });
+
+                    if (response.error) {
+                        throw response.error;
+                    }
+
+                    const rows = Array.isArray(response.data) ? response.data : [];
+                    forumThreads = rows.map(function (row) {
+                        const rawReplies = Array.isArray(row.forum_replies) ? row.forum_replies : [];
+                        const sortedReplies = rawReplies
+                            .slice()
+                            .sort(function (a, b) {
+                                return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+                            })
+                            .map(function (r) {
+                                return {
+                                    id: r.id,
+                                    author: r.author,
+                                    county: r.county || '',
+                                    body: r.body,
+                                    is_verified: Boolean(r.is_verified),
+                                    leader_title: r.leader_title || '',
+                                    created_at: r.created_at,
+                                    timestamp: formatForumTime(r.created_at)
+                                };
+                            });
+
+                        return {
+                            id: row.id,
+                            category: row.category,
+                            title: row.title,
+                            author: row.author,
+                            county: row.county,
+                            body: row.body,
+                            votes: typeof row.votes === 'number' ? row.votes : 1,
+                            voted: votedThreadIds.has(row.id),
+                            is_verified: Boolean(row.is_verified),
+                            leader_title: row.leader_title || '',
+                            created_at: row.created_at,
+                            timestamp: formatForumTime(row.created_at),
+                            replies: sortedReplies
+                        };
+                    });
+
+                    forumsLoading = false;
+                    renderForums();
+                } catch (err) {
+                    forumsLoading = false;
+                    forumsError = 'Could not load shop-floor discussions right now. Check your connection and try again.';
+                    renderForums();
+                }
+            }
+
+            function renderForums() {
+                if (!forumListEl) return;
+
+                if (forumsLoading) {
+                    forumListEl.innerHTML =
+                        '<div class="p-10 text-center space-y-2">' +
+                        '  <p class="text-sm font-semibold text-stone-600">Loading live shop-floor discussions...</p>' +
+                        '</div>';
+                    return;
+                }
+
+                if (forumsError) {
+                    forumListEl.innerHTML =
+                        '<div class="p-10 text-center space-y-3">' +
+                        '  <p class="font-serif text-lg font-bold text-stone-800">' + escapeHTML(forumsError) + '</p>' +
+                        '  <button type="button" id="retry-forums-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-pine-800 hover:bg-pine-700 text-white transition-colors">Retry Connection</button>' +
+                        '</div>';
+                    const retryBtn = document.getElementById('retry-forums-btn');
+                    if (retryBtn) {
+                        retryBtn.addEventListener('click', loadForums);
+                    }
+                    return;
+                }
+
+                const query = forumSearchInput ? forumSearchInput.value.trim().toLowerCase() : '';
+
+                const filtered = forumThreads.filter(function (thread) {
+                    const catMatch = activeForumCategory === 'all' || thread.category === activeForumCategory;
+                    const textMatch = !query ||
+                        thread.title.toLowerCase().indexOf(query) !== -1 ||
+                        thread.body.toLowerCase().indexOf(query) !== -1 ||
+                        thread.county.toLowerCase().indexOf(query) !== -1 ||
+                        thread.author.toLowerCase().indexOf(query) !== -1 ||
+                        thread.leader_title.toLowerCase().indexOf(query) !== -1;
+                    return catMatch && textMatch;
+                });
+
+                if (filtered.length === 0) {
+                    forumListEl.innerHTML =
+                        '<div class="p-10 text-center space-y-2">' +
+                        '  <p class="font-serif text-lg font-bold text-stone-800">No discussions match that filter yet.</p>' +
+                        '  <p class="text-xs text-stone-500">Try another category or click "Start a Discussion" to kick off the first thread.</p>' +
+                        '</div>';
+                    return;
+                }
+
+                forumListEl.innerHTML = filtered.map(function (thread) {
+                    const replyCount = thread.replies.length;
+                    const replyLabel = replyCount === 1 ? '1 reply' : replyCount + ' replies';
+                    const voteBtnStyle = thread.voted
+                        ? 'bg-pine-800 text-white border-pine-800 cursor-default'
+                        : 'bg-paper-50 text-stone-700 border-paper-300 hover:border-pine-700 hover:text-pine-800';
+                    const voteTitle = thread.voted ? 'Upvoted' : 'Upvote this discussion';
+                    const badgeHtml = renderVerifiedBadge(thread.is_verified, thread.leader_title);
+
+                    return (
+                        '<div class="px-6 sm:px-8 py-5 hover:bg-paper-50/75 transition-colors flex items-start gap-4">' +
+                        '  <button type="button" data-vote-id="' + escapeHTML(thread.id) + '" title="' + voteTitle + '" aria-label="' + voteTitle + '" class="forum-vote-btn shrink-0 w-12 py-2 rounded-xl border text-center transition-colors ' + voteBtnStyle + '">' +
+                        '    <span class="block text-xs leading-none">&#9650;</span>' +
+                        '    <span class="block text-xs font-bold mt-1">' + thread.votes + '</span>' +
+                        '  </button>' +
+                        '  <div class="flex-1 min-w-0 cursor-pointer forum-open-trigger" data-thread-id="' + escapeHTML(thread.id) + '">' +
+                        '    <div class="flex flex-wrap items-center gap-2 text-xs mb-1">' +
+                        '      <span class="px-2 py-0.5 rounded-md bg-pine-50 text-pine-800 font-semibold border border-pine-100">' + escapeHTML(thread.category) + '</span>' +
+                        '      <span class="text-stone-500">' + escapeHTML(thread.county) + '</span>' +
+                        '      <span class="text-stone-300">&bull;</span>' +
+                        '      <span class="text-stone-500">' + escapeHTML(thread.timestamp) + '</span>' +
+                        '    </div>' +
+                        '    <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 hover:text-pine-800 transition-colors leading-snug">' +
+                               escapeHTML(thread.title) +
+                        '    </h3>' +
+                        '    <p class="text-sm text-stone-600 mt-1 line-clamp-2">' + escapeHTML(thread.body) + '</p>' +
+                        '    <div class="mt-2.5 flex flex-wrap items-center gap-2.5 text-xs text-stone-500">' +
+                        '      <span>Posted by <strong class="text-stone-700">' + escapeHTML(thread.author) + '</strong></span>' +
+                               badgeHtml +
+                        '      <span>&bull;</span>' +
+                        '      <span class="font-semibold text-pine-800">' + replyLabel + '</span>' +
+                        '    </div>' +
+                        '  </div>' +
+                        '</div>'
+                    );
+                }).join('');
+            }
+
+            // Forum category tab clicks
+            forumCatBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    activeForumCategory = btn.getAttribute('data-forum-cat') || 'all';
+                    forumCatBtns.forEach(function (b) {
+                        const isSelected = b.getAttribute('data-forum-cat') === activeForumCategory;
+                        b.classList.toggle('bg-pine-800', isSelected);
+                        b.classList.toggle('text-white', isSelected);
+                        b.classList.toggle('bg-paper-100', !isSelected);
+                        b.classList.toggle('text-stone-700', !isSelected);
+                    });
+                    renderForums();
+                });
+            });
+
+            if (forumSearchInput) {
+                forumSearchInput.addEventListener('input', renderForums);
+            }
+
+            // Delegate live upvote & thread open clicks
+            if (forumListEl) {
+                forumListEl.addEventListener('click', async function (e) {
+                    const voteBtn = e.target.closest('.forum-vote-btn');
+                    if (voteBtn) {
+                        const id = voteBtn.getAttribute('data-vote-id');
+                        const target = forumThreads.find(function (t) { return t.id === id; });
+                        if (!target || target.voted || !supabaseClient) return;
+
+                        target.voted = true;
+                        target.votes += 1;
+                        votedThreadIds.add(id);
+                        saveVotedThreadIds(votedThreadIds);
+                        renderForums();
+
+                        try {
+                            const rpcRes = await supabaseClient.rpc('upvote_thread', { target_thread_id: id });
+                            if (rpcRes.error) {
+                                throw rpcRes.error;
+                            }
+                        } catch (err) {
+                            target.voted = false;
+                            target.votes -= 1;
+                            votedThreadIds.delete(id);
+                            saveVotedThreadIds(votedThreadIds);
+                            renderForums();
+                        }
+                        return;
+                    }
+
+                    const openTrigger = e.target.closest('.forum-open-trigger');
+                    if (openTrigger) {
+                        openThreadModal(openTrigger.getAttribute('data-thread-id'));
+                    }
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 6. Forum Thread Reader & Live Reply Modal
+            // -----------------------------------------------------------------
+            const threadModal = document.getElementById('thread-modal');
+            const closeThreadModalBtn = document.getElementById('close-thread-modal');
+            const modalThreadCat = document.getElementById('modal-thread-cat');
+            const modalThreadTitle = document.getElementById('modal-thread-title');
+            const modalThreadAuthor = document.getElementById('modal-thread-author');
+            const modalThreadBody = document.getElementById('modal-thread-body');
+            const modalReplyCount = document.getElementById('modal-reply-count');
+            const modalRepliesList = document.getElementById('modal-replies-list');
+            const replyForm = document.getElementById('reply-form');
+            const replyStatusEl = document.getElementById('reply-status');
+            const replySubmitBtn = document.getElementById('reply-submit-btn');
+
+            function renderThreadReplies(thread) {
+                if (!modalRepliesList || !modalReplyCount) return;
+                modalReplyCount.textContent = String(thread.replies.length);
+
+                if (thread.replies.length === 0) {
+                    modalRepliesList.innerHTML =
+                        '<p class="text-sm text-stone-500 italic bg-paper-50 rounded-xl p-4 border border-paper-200">No replies yet — be the first neighbor to chime in below.</p>';
+                    return;
+                }
+
+                modalRepliesList.innerHTML = thread.replies.map(function (r) {
+                    const countyNote = r.county ? ' &bull; ' + escapeHTML(r.county) : '';
+                    const badgeHtml = renderVerifiedBadge(r.is_verified, r.leader_title);
+                    return (
+                        '<div class="rounded-xl bg-paper-50 border border-paper-200 p-4 space-y-1.5">' +
+                        '  <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">' +
+                        '    <div class="flex flex-wrap items-center gap-2">' +
+                        '      <span><strong class="text-stone-800">' + escapeHTML(r.author) + '</strong>' + countyNote + '</span>' +
+                               badgeHtml +
+                        '    </div>' +
+                        '    <span class="shrink-0">' + escapeHTML(r.timestamp) + '</span>' +
+                        '  </div>' +
+                        '  <p class="text-sm text-stone-700 leading-relaxed whitespace-pre-line">' + escapeHTML(r.body) + '</p>' +
+                        '</div>'
+                    );
+                }).join('');
+            }
+
+            function openThreadModal(threadId) {
+                const thread = forumThreads.find(function (t) { return t.id === threadId; });
+                if (!thread || !threadModal) return;
+
+                activeThreadId = thread.id;
+                hideInlineStatus(replyStatusEl);
+                syncSavedPasskeyUI();
+
+                if (modalThreadCat) modalThreadCat.textContent = thread.category;
+                if (modalThreadTitle) modalThreadTitle.textContent = thread.title;
+                if (modalThreadAuthor) {
+                    const badgeHtml = renderVerifiedBadge(thread.is_verified, thread.leader_title);
+                    modalThreadAuthor.innerHTML =
+                        '<span>Posted by <strong class="text-stone-800">' + escapeHTML(thread.author) + '</strong></span>' +
+                        badgeHtml +
+                        '<span>&bull; ' + escapeHTML(thread.county) + ' &bull; ' + escapeHTML(thread.timestamp) + '</span>';
+                }
+                if (modalThreadBody) modalThreadBody.textContent = thread.body;
+
+                renderThreadReplies(thread);
+                threadModal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            function closeThreadModal() {
+                if (!threadModal) return;
+                threadModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+                hideInlineStatus(replyStatusEl);
+                activeThreadId = null;
+            }
+
+            if (closeThreadModalBtn) {
+                closeThreadModalBtn.addEventListener('click', closeThreadModal);
+            }
+            if (threadModal) {
+                threadModal.addEventListener('click', function (e) {
+                    if (e.target === threadModal) closeThreadModal();
+                });
+            }
+
+            if (replyForm) {
+                replyForm.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    if (!activeThreadId || !supabaseClient) return;
+
+                    // Silently ignore automated bots filling the hidden honeypot
+                    const hpEl = document.getElementById('reply-hp');
+                    if (hpEl && hpEl.value.trim() !== '') {
+                        replyForm.reset();
+                        syncSavedPasskeyUI();
+                        return;
+                    }
+
+                    const thread = forumThreads.find(function (t) { return t.id === activeThreadId; });
+                    if (!thread) return;
+
+                    const countyEl = document.getElementById('reply-county');
+                    const bodyEl = document.getElementById('reply-body');
+
+                    const authorVal = replyAuthorEl ? replyAuthorEl.value.trim() : '';
+                    const countyVal = countyEl ? countyEl.value.trim() : '';
+                    const bodyVal = bodyEl ? bodyEl.value.trim() : '';
+                    const passkeyVal = replyPasskeyEl ? replyPasskeyEl.value.trim() : '';
+                    const shouldRemember = Boolean(replyRememberEl && replyRememberEl.checked);
+
+                    if ((!passkeyVal && authorVal.length < 2) || bodyVal.length < 2) {
+                        showInlineStatus(replyStatusEl, 'Please enter your name/shop (or a valid leader passkey) and a short reply.', true);
+                        return;
+                    }
+
+                    hideInlineStatus(replyStatusEl);
+                    if (replySubmitBtn) {
+                        replySubmitBtn.disabled = true;
+                        replySubmitBtn.textContent = 'Posting...';
+                    }
+
+                    try {
+                        const rpcRes = await supabaseClient.rpc('submit_forum_reply', {
+                            p_thread_id: thread.id,
+                            p_author: authorVal,
+                            p_county: countyVal,
+                            p_body: bodyVal,
+                            p_passkey: passkeyVal || null
+                        });
+
+                        if (rpcRes.error) {
+                            throw rpcRes.error;
+                        }
+
+                        const saved = Array.isArray(rpcRes.data) ? rpcRes.data[0] : rpcRes.data;
+                        if (!saved) {
+                            throw new Error('Empty response from server.');
+                        }
+
+                        if (passkeyVal && shouldRemember) {
+                            saveLeaderPasskey(passkeyVal);
+                        } else if (!shouldRemember) {
+                            saveLeaderPasskey('');
+                        }
+
+                        thread.replies.push({
+                            id: saved.id,
+                            author: saved.author,
+                            county: saved.county || '',
+                            body: saved.body,
+                            is_verified: Boolean(saved.is_verified),
+                            leader_title: saved.leader_title || '',
+                            created_at: saved.created_at,
+                            timestamp: 'Just now'
+                        });
+
+                        replyForm.reset();
+                        syncSavedPasskeyUI();
+                        renderThreadReplies(thread);
+                        renderForums();
+                        showInlineStatus(
+                            replyStatusEl,
+                            saved.is_verified ? 'Verified leadership reply posted!' : 'Reply posted to the live discussion!',
+                            false
+                        );
+                    } catch (err) {
+                        const msg = err && err.message ? String(err.message) : '';
+                        if (msg.indexOf('Invalid or inactive leader passkey') !== -1) {
+                            showInlineStatus(replyStatusEl, 'That leader passkey was not recognized or is inactive. Double-check your code or leave it blank to post as a guest.', true);
+                        } else {
+                            showInlineStatus(replyStatusEl, 'Could not post reply right now. Please check your text and try again.', true);
+                        }
+                    } finally {
+                        if (replySubmitBtn) {
+                            replySubmitBtn.disabled = false;
+                            replySubmitBtn.textContent = 'Post Reply';
+                        }
+                    }
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 7. Start a New Discussion Modal (Saves Live to Supabase)
+            // -----------------------------------------------------------------
+            const newThreadModal = document.getElementById('new-thread-modal');
+            const openNewThreadBtn = document.getElementById('open-new-thread-btn');
+            const closeNewThreadBtn = document.getElementById('close-new-thread-modal');
+            const cancelNewThreadBtn = document.getElementById('cancel-new-thread');
+            const newThreadForm = document.getElementById('new-thread-form');
+            const newThreadStatusEl = document.getElementById('new-thread-status');
+            const newThreadSubmitBtn = document.getElementById('new-thread-submit-btn');
+
+            function openNewThreadModal() {
+                if (!newThreadModal) return;
+                hideInlineStatus(newThreadStatusEl);
+                syncSavedPasskeyUI();
+                newThreadModal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            function closeNewThreadModal() {
+                if (!newThreadModal) return;
+                newThreadModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+                hideInlineStatus(newThreadStatusEl);
+            }
+
+            if (openNewThreadBtn) openNewThreadBtn.addEventListener('click', openNewThreadModal);
+            if (closeNewThreadBtn) closeNewThreadBtn.addEventListener('click', closeNewThreadModal);
+            if (cancelNewThreadBtn) cancelNewThreadBtn.addEventListener('click', closeNewThreadModal);
+            if (newThreadModal) {
+                newThreadModal.addEventListener('click', function (e) {
+                    if (e.target === newThreadModal) closeNewThreadModal();
+                });
+            }
+
+            if (newThreadForm) {
+                newThreadForm.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    if (!supabaseClient) return;
+
+                    // Silently ignore automated bots filling the hidden honeypot
+                    const hpEl = document.getElementById('new-thread-hp');
+                    if (hpEl && hpEl.value.trim() !== '') {
+                        newThreadForm.reset();
+                        syncSavedPasskeyUI();
+                        closeNewThreadModal();
+                        return;
+                    }
+
+                    const countyEl = document.getElementById('new-thread-county');
+                    const catEl = document.getElementById('new-thread-cat');
+                    const titleEl = document.getElementById('new-thread-title');
+                    const bodyEl = document.getElementById('new-thread-body');
+
+                    const authorVal = newThreadAuthorEl ? newThreadAuthorEl.value.trim() : '';
+                    const countyVal = countyEl ? countyEl.value : 'Ross County';
+                    const catVal = catEl ? catEl.value : 'Shop Talk';
+                    const titleVal = titleEl ? titleEl.value.trim() : '';
+                    const bodyVal = bodyEl ? bodyEl.value.trim() : '';
+                    const passkeyVal = newThreadPasskeyEl ? newThreadPasskeyEl.value.trim() : '';
+                    const shouldRemember = Boolean(newThreadRememberEl && newThreadRememberEl.checked);
+
+                    if ((!passkeyVal && authorVal.length < 2) || titleVal.length < 3 || bodyVal.length < 5) {
+                        showInlineStatus(newThreadStatusEl, 'Please fill in your name/shop (or a valid leader passkey), a clear title, and a few words of detail.', true);
+                        return;
+                    }
+
+                    hideInlineStatus(newThreadStatusEl);
+                    if (newThreadSubmitBtn) {
+                        newThreadSubmitBtn.disabled = true;
+                        newThreadSubmitBtn.textContent = 'Publishing...';
+                    }
+
+                    try {
+                        const rpcRes = await supabaseClient.rpc('submit_forum_thread', {
+                            p_category: catVal,
+                            p_title: titleVal,
+                            p_author: authorVal,
+                            p_county: countyVal,
+                            p_body: bodyVal,
+                            p_passkey: passkeyVal || null
+                        });
+
+                        if (rpcRes.error) {
+                            throw rpcRes.error;
+                        }
+
+                        const saved = Array.isArray(rpcRes.data) ? rpcRes.data[0] : rpcRes.data;
+                        if (!saved) {
+                            throw new Error('Empty response from server.');
+                        }
+
+                        if (passkeyVal && shouldRemember) {
+                            saveLeaderPasskey(passkeyVal);
+                        } else if (!shouldRemember) {
+                            saveLeaderPasskey('');
+                        }
+
+                        votedThreadIds.add(saved.id);
+                        saveVotedThreadIds(votedThreadIds);
+
+                        forumThreads.unshift({
+                            id: saved.id,
+                            category: saved.category,
+                            title: saved.title,
+                            author: saved.author,
+                            county: saved.county,
+                            body: saved.body,
+                            votes: typeof saved.votes === 'number' ? saved.votes : 1,
+                            voted: true,
+                            is_verified: Boolean(saved.is_verified),
+                            leader_title: saved.leader_title || '',
+                            created_at: saved.created_at,
+                            timestamp: 'Just now',
+                            replies: []
+                        });
+
+                        newThreadForm.reset();
+                        syncSavedPasskeyUI();
+                        closeNewThreadModal();
+                        renderForums();
+                    } catch (err) {
+                        const msg = err && err.message ? String(err.message) : '';
+                        if (msg.indexOf('Invalid or inactive leader passkey') !== -1) {
+                            showInlineStatus(newThreadStatusEl, 'That leader passkey was not recognized or is inactive. Double-check your code or leave it blank to post as a guest.', true);
+                        } else {
+                            showInlineStatus(newThreadStatusEl, 'Could not publish discussion right now. Please try again in a moment.', true);
+                        }
+                    } finally {
+                        if (newThreadSubmitBtn) {
+                            newThreadSubmitBtn.disabled = false;
+                            newThreadSubmitBtn.textContent = 'Publish Thread';
+                        }
+                    }
+                });
+            }
+
+            // Close active modals on Escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeThreadModal();
+                    closeNewThreadModal();
+                }
+            });
+
+            // -----------------------------------------------------------------
+            // 8. Five-County Interactive Corridor Switcher
+            // -----------------------------------------------------------------
+            const countySnapshots = {
+                ross: {
+                    title: 'Ross County',
+                    highways: 'US-23 • US-35 • US-50',
+                    desc: 'Central anchor of the corridor with deep automotive Tier-1/Tier-2 roots, machine shops, fabrication floors, and direct east-west and north-south freight highways.',
+                    focus: 'Key Strengths: Precision machining, heavy trucking & automotive suppliers, regional staging.'
+                },
+                pike: {
+                    title: 'Pike County',
+                    highways: 'US-23 • SR-32',
+                    desc: 'Home to ISO 9001 injection molding capacity, multi-dock industrial warehouse space, and ongoing industrial redevelopment anchored along the US-23 corridor.',
+                    focus: 'Key Strengths: Injection molding, kitting & multi-dock warehousing, industrial site growth.'
+                },
+                pickaway: {
+                    title: 'Pickaway County',
+                    highways: 'US-23 • US-22 • Rickenbacker Access',
+                    desc: 'Northern gateway linking rural manufacturing floors to central Ohio freight, Rickenbacker air cargo, and Anduril’s Arsenal-1 autonomous systems campus.',
+                    focus: 'Key Strengths: Autonomous & defense systems, air/rail freight access, high-volume distribution.'
+                },
+                fayette: {
+                    title: 'Fayette County',
+                    highways: 'I-71 • US-35 • US-62',
+                    desc: 'Strategic industrial crossroads centered on Washington Court House, combining established metalworking shops with GE Aerospace’s planned $350M propulsion facility.',
+                    focus: 'Key Strengths: Aerospace propulsion growth, I-71 & US-35 logistics, metal fabrication.'
+                },
+                fairfield: {
+                    title: 'Fairfield County',
+                    highways: 'US-33 • SR-37',
+                    desc: 'Eastern industrial hub around Lancaster uniting specialty manufacturing heritage, precision toolmaking, and strong Southeast Ohio technical workforce pipelines.',
+                    focus: 'Key Strengths: Specialty manufacturing, precision tooling, US-33 industrial corridors.'
+                }
+            };
+
+            const countyTabBtns = document.querySelectorAll('.county-tab-btn');
+            const countyTitleEl = document.getElementById('county-snap-title');
+            const countyHighwaysEl = document.getElementById('county-snap-highways');
+            const countyDescEl = document.getElementById('county-snap-desc');
+            const countyFocusEl = document.getElementById('county-snap-focus');
+
+            countyTabBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const key = btn.getAttribute('data-county');
+                    const data = countySnapshots[key];
+                    if (!data) return;
+
+                    countyTabBtns.forEach(function (b) {
+                        const isSelected = b.getAttribute('data-county') === key;
+                        b.classList.toggle('bg-pine-800', isSelected);
+                        b.classList.toggle('text-white', isSelected);
+                        b.classList.toggle('bg-paper-100', !isSelected);
+                        b.classList.toggle('text-stone-700', !isSelected);
+                    });
+
+                    if (countyTitleEl) countyTitleEl.textContent = data.title;
+                    if (countyHighwaysEl) countyHighwaysEl.textContent = data.highways;
+                    if (countyDescEl) countyDescEl.textContent = data.desc;
+                    if (countyFocusEl) countyFocusEl.textContent = data.focus;
+                });
+            });
+
+            // -----------------------------------------------------------------
+            // 9. Direct Email Copy Button
+            // -----------------------------------------------------------------
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            const copyEmailLabel = document.getElementById('copy-email-label');
+
+            if (copyEmailBtn && copyEmailLabel) {
+                copyEmailBtn.addEventListener('click', function () {
+                    const email = 'inquiries@megandgreg.us';
+                    const markCopied = function () {
+                        copyEmailLabel.textContent = 'Copied!';
+                        window.setTimeout(function () {
+                            copyEmailLabel.textContent = 'Copy';
+                        }, 2000);
+                    };
+
+                    try {
+                        const temp = document.createElement('input');
+                        temp.value = email;
+                        document.body.appendChild(temp);
+                        temp.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(temp);
+                        markCopied();
+                    } catch (err) {
+                        copyEmailLabel.textContent = email;
+                    }
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 10. Initial Live Forum Load
+            // -----------------------------------------------------------------
+            syncSavedPasskeyUI();
+            loadForums();
+
+            // -----------------------------------------------------------------
+            // 11. Formspree AJAX SDK Initialization (mjyrpqqn & xyejbqle)
+            // -----------------------------------------------------------------
+            window.formspree = window.formspree || function () {
+                (window.formspree.q = window.formspree.q || []).push(arguments);
+            };
+            window.formspree('initForm', {
+                formElement: '#newsletter-form',
+                formId: 'mjyrpqqn'
+            });
+            window.formspree('initForm', {
+                formElement: '#hub-submission-form',
+                formId: 'xyejbqle'
+            });
+        })();
+    </script>
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>
