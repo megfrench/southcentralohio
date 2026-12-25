@@ -122,6 +122,7 @@
                         <span>Shop Forums</span>
                         <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded-md bg-pine-100 text-pine-800">Free</span>
                     </a>
+                    <a href="#corridor-map" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:text-pine-800 hover:bg-paper-100 transition-colors">Corridor Map</a>
                     <a href="#hub" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:text-pine-800 hover:bg-paper-100 transition-colors">Regional Hub</a>
                     <a href="#submit" class="ml-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-pine-800 hover:bg-pine-700 text-white shadow-sm transition-colors">
                         Post / Submit Tip
@@ -145,6 +146,7 @@
             <a href="#dispatch" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-stone-800 hover:bg-paper-100">Manufacturing Dispatch</a>
             <a href="/archives/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-stone-800 hover:bg-paper-100">Dispatch Archives</a>
             <a href="#forums" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-stone-800 hover:bg-paper-100">Free Shop-Floor Forums</a>
+            <a href="#corridor-map" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-stone-800 hover:bg-paper-100">Put Yourself on the Map</a>
             <a href="#hub" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-stone-800 hover:bg-paper-100">Regional Hub &amp; Events</a>
             <a href="#submit" class="mobile-nav-link block px-4 py-3 mt-2 rounded-xl text-center text-base font-semibold bg-pine-800 text-white">Post / Submit Tip</a>
         </div>
@@ -428,8 +430,224 @@
         </section>
 
         <!-- =====================================================================
-             SECTION 3: REGIONAL HUB — COUNTIES, EVENTS & RESOURCES
+             SECTION 3: CORRIDOR SHOP MAP & REGIONAL HUB
              ===================================================================== -->
+        <section id="corridor-map" class="scroll-mt-24 pt-2">
+            <div class="bg-white rounded-3xl border border-paper-200 shadow-sm overflow-hidden">
+                <!-- Corridor Map Header -->
+                <div class="bg-pine-900 text-paper-50 px-6 sm:px-8 py-6 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+                    <svg class="absolute right-0 top-0 h-full w-72 opacity-10 pointer-events-none" viewBox="0 0 240 120" fill="none" aria-hidden="true">
+                        <path d="M10 100 L90 25 L165 75 L230 15" stroke="#FAF9F6" stroke-width="2" />
+                        <circle cx="90" cy="25" r="5" fill="#FAF9F6" />
+                        <circle cx="165" cy="75" r="5" fill="#FAF9F6" />
+                        <circle cx="230" cy="15" r="5" fill="#FAF9F6" />
+                    </svg>
+                    <div class="relative">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <p class="text-xs font-bold uppercase tracking-widest text-emerald-300">South Central Corridor Directory</p>
+                            <span class="px-2 py-0.5 rounded-md bg-pine-800 border border-pine-700 text-paper-100 text-[11px] font-semibold">5-County Live Index</span>
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">
+                            Put Yourself on the Map!
+                        </h2>
+                        <p class="text-sm text-paper-200/90 mt-1 max-w-2xl">
+                            Explore machine shops, molders, and industrial partners across the US-23 &amp; US-35 corridor. Add your facility for free and get prompted to verify shop leadership for the forums.
+                        </p>
+                    </div>
+                    <button id="open-map-modal-btn" type="button" class="relative open-map-modal-trigger inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-rust-600 hover:bg-rust-700 text-white shadow-sm transition-colors shrink-0">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                        </svg>
+                        <span>Pin Your Shop</span>
+                    </button>
+                </div>
+
+                <!-- Map + Directory Split Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Left 7 Columns: Interactive Five-County Corridor SVG Map -->
+                    <div class="lg:col-span-7 p-5 sm:p-7 bg-paper-50 border-b lg:border-b-0 lg:border-r border-paper-200 flex flex-col justify-between gap-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-stone-700">Interactive Five-County Map</span>
+                            <span class="text-xs text-stone-500">Click any county or pin to inspect</span>
+                        </div>
+
+                        <div class="relative rounded-2xl bg-white border border-paper-200 p-2 sm:p-4 shadow-inner overflow-hidden">
+                            <svg id="corridor-svg-map" viewBox="0 0 640 440" class="w-full h-auto block select-none" role="img" aria-label="Interactive map of Fayette, Pickaway, Fairfield, Ross, and Pike counties in South Central Ohio">
+                                <defs>
+                                    <pattern id="corridor-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                                        <circle cx="2" cy="2" r="1" fill="#E8E3D8" />
+                                    </pattern>
+                                </defs>
+                                <rect width="640" height="440" rx="14" fill="#FCFBF8" />
+                                <rect width="640" height="440" rx="14" fill="url(#corridor-grid)" />
+
+                                <!-- Five Interlocking Corridor County Polygons -->
+                                <g id="map-counties-layer">
+                                    <!-- Fayette County (NW) -->
+                                    <path
+                                        data-map-county="Fayette County"
+                                        data-county-key="fayette"
+                                        d="M 55 92 L 205 74 L 222 195 L 154 214 L 72 196 Z"
+                                        fill="#F6F3EC"
+                                        stroke="#1B4332"
+                                        stroke-width="2"
+                                        stroke-linejoin="round"
+                                        class="map-county-shape cursor-pointer transition-colors duration-200 hover:fill-[#D7E9DF]"
+                                    />
+                                    <!-- Pickaway County (North-Center) -->
+                                    <path
+                                        data-map-county="Pickaway County"
+                                        data-county-key="pickaway"
+                                        d="M 205 74 L 382 60 L 392 186 L 222 195 Z"
+                                        fill="#F6F3EC"
+                                        stroke="#1B4332"
+                                        stroke-width="2"
+                                        stroke-linejoin="round"
+                                        class="map-county-shape cursor-pointer transition-colors duration-200 hover:fill-[#D7E9DF]"
+                                    />
+                                    <!-- Fairfield County (NE) -->
+                                    <path
+                                        data-map-county="Fairfield County"
+                                        data-county-key="fairfield"
+                                        d="M 382 60 L 560 48 L 584 182 L 456 206 L 392 186 Z"
+                                        fill="#F6F3EC"
+                                        stroke="#1B4332"
+                                        stroke-width="2"
+                                        stroke-linejoin="round"
+                                        class="map-county-shape cursor-pointer transition-colors duration-200 hover:fill-[#D7E9DF]"
+                                    />
+                                    <!-- Ross County (Central Hub) -->
+                                    <path
+                                        data-map-county="Ross County"
+                                        data-county-key="ross"
+                                        d="M 154 214 L 222 195 L 392 186 L 456 206 L 434 316 L 210 318 L 166 290 Z"
+                                        fill="#EFF6F2"
+                                        stroke="#1B4332"
+                                        stroke-width="2.2"
+                                        stroke-linejoin="round"
+                                        class="map-county-shape cursor-pointer transition-colors duration-200 hover:fill-[#D7E9DF]"
+                                    />
+                                    <!-- Pike County (South) -->
+                                    <path
+                                        data-map-county="Pike County"
+                                        data-county-key="pike"
+                                        d="M 210 318 L 434 316 L 414 412 L 224 415 L 194 364 Z"
+                                        fill="#F6F3EC"
+                                        stroke="#1B4332"
+                                        stroke-width="2"
+                                        stroke-linejoin="round"
+                                        class="map-county-shape cursor-pointer transition-colors duration-200 hover:fill-[#D7E9DF]"
+                                    />
+                                </g>
+
+                                <!-- Major Industrial Freight Corridors (US-23, US-35, US-50, US-33, SR-32, I-71) -->
+                                <g class="pointer-events-none" opacity="0.55">
+                                    <!-- US-23 North-South Spine -->
+                                    <path d="M 306 24 L 302 128 L 306 254 L 314 366 L 308 430" stroke="#B5442A" stroke-width="2.6" stroke-dasharray="6 4" fill="none" />
+                                    <!-- US-35 NW-SE Corridor -->
+                                    <path d="M 42 106 L 146 154 L 306 254 L 486 308" stroke="#B5442A" stroke-width="2.4" stroke-dasharray="6 4" fill="none" />
+                                    <!-- US-50 East-West -->
+                                    <path d="M 106 292 L 306 254 L 490 250" stroke="#78716C" stroke-width="1.5" stroke-dasharray="4 4" fill="none" />
+                                    <!-- US-33 through Fairfield -->
+                                    <path d="M 424 24 L 494 128 L 594 214" stroke="#78716C" stroke-width="1.7" stroke-dasharray="4 4" fill="none" />
+                                    <!-- SR-32 through Pike -->
+                                    <path d="M 148 386 L 314 378 L 478 372" stroke="#78716C" stroke-width="1.5" stroke-dasharray="4 4" fill="none" />
+                                    <!-- I-71 West Edge -->
+                                    <path d="M 102 22 L 54 212" stroke="#78716C" stroke-width="1.6" stroke-dasharray="4 4" fill="none" />
+                                </g>
+
+                                <!-- Highway Route Pills -->
+                                <g class="pointer-events-none" font-family="Inter, sans-serif" font-size="9" font-weight="700">
+                                    <rect x="285" y="28" width="40" height="17" rx="5" fill="#B5442A" />
+                                    <text x="305" y="40" text-anchor="middle" fill="#FFFFFF">US-23</text>
+
+                                    <rect x="448" y="288" width="40" height="17" rx="5" fill="#B5442A" />
+                                    <text x="468" y="300" text-anchor="middle" fill="#FFFFFF">US-35</text>
+
+                                    <rect x="546" y="190" width="40" height="17" rx="5" fill="#44403C" />
+                                    <text x="566" y="202" text-anchor="middle" fill="#FFFFFF">US-33</text>
+
+                                    <rect x="54" y="32" width="32" height="17" rx="5" fill="#44403C" />
+                                    <text x="70" y="44" text-anchor="middle" fill="#FFFFFF">I-71</text>
+
+                                    <rect x="424" y="362" width="38" height="17" rx="5" fill="#44403C" />
+                                    <text x="443" y="374" text-anchor="middle" fill="#FFFFFF">SR-32</text>
+                                </g>
+
+                                <!-- County Names & Anchor Cities -->
+                                <g class="pointer-events-none" font-family="Inter, sans-serif">
+                                    <text x="140" y="128" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.2" fill="#1B4332">FAYETTE</text>
+                                    <text x="140" y="143" text-anchor="middle" font-size="9.5" fill="#57534E">Washington C.H.</text>
+
+                                    <text x="300" y="114" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.2" fill="#1B4332">PICKAWAY</text>
+                                    <text x="300" y="129" text-anchor="middle" font-size="9.5" fill="#57534E">Circleville &bull; Arsenal-1</text>
+
+                                    <text x="484" y="114" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.2" fill="#1B4332">FAIRFIELD</text>
+                                    <text x="484" y="129" text-anchor="middle" font-size="9.5" fill="#57534E">Lancaster</text>
+
+                                    <text x="306" y="246" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.4" fill="#132F23">ROSS</text>
+                                    <text x="306" y="261" text-anchor="middle" font-size="9.5" fill="#57534E">Chillicothe</text>
+
+                                    <text x="314" y="352" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.2" fill="#1B4332">PIKE</text>
+                                    <text x="314" y="366" text-anchor="middle" font-size="9.5" fill="#57534E">Waverly &bull; Piketon</text>
+                                </g>
+
+                                <!-- Dynamic Shop Pins Layer (Populated by JavaScript) -->
+                                <g id="map-pins-layer"></g>
+                            </svg>
+                        </div>
+
+                        <!-- Map Legend & Active Selection Bar -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-stone-600">
+                            <div class="flex flex-wrap items-center gap-4">
+                                <span class="inline-flex items-center gap-1.5 font-medium">
+                                    <span class="inline-block w-3 h-3 rounded-full bg-pine-800 ring-2 ring-pine-200"></span>
+                                    Verified Leadership Shop
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 font-medium">
+                                    <span class="inline-block w-3 h-3 rounded-full bg-rust-600 ring-2 ring-rust-100"></span>
+                                    Pending / New Listing
+                                </span>
+                            </div>
+                            <span id="map-pin-count" class="font-semibold text-pine-800">3 Shops Pinned</span>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 Columns: Filterable Directory Roster & Selected Pin Spotlight -->
+                    <div class="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-between gap-5 bg-white">
+                        <div class="space-y-4">
+                            <!-- County Filter Pills -->
+                            <div class="flex flex-wrap gap-1.5" id="map-filter-pills" role="group" aria-label="Filter corridor map by county">
+                                <button type="button" data-map-filter="all" class="map-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-pine-800 text-white transition-colors">All 5 Counties</button>
+                                <button type="button" data-map-filter="Ross County" class="map-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper-100 text-stone-700 hover:bg-paper-200 transition-colors">Ross</button>
+                                <button type="button" data-map-filter="Pike County" class="map-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper-100 text-stone-700 hover:bg-paper-200 transition-colors">Pike</button>
+                                <button type="button" data-map-filter="Pickaway County" class="map-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper-100 text-stone-700 hover:bg-paper-200 transition-colors">Pickaway</button>
+                                <button type="button" data-map-filter="Fayette County" class="map-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper-100 text-stone-700 hover:bg-paper-200 transition-colors">Fayette</button>
+                                <button type="button" data-map-filter="Fairfield County" class="map-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper-100 text-stone-700 hover:bg-paper-200 transition-colors">Fairfield</button>
+                            </div>
+
+                            <!-- Pinned Shops List -->
+                            <div id="corridor-directory-list" class="space-y-3 max-h-[360px] overflow-y-auto pr-1">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Bottom Funnel Nudge -->
+                        <div class="rounded-2xl bg-pine-50 border border-pine-100 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-0.5">
+                                <p class="text-xs font-bold uppercase tracking-wider text-pine-800">Own or Manage a Local Shop?</p>
+                                <p class="text-xs text-pine-900/80">Pin your facility &amp; claim your Verified Leadership forum passkey.</p>
+                            </div>
+                            <button type="button" class="open-map-modal-trigger px-3.5 py-2 rounded-xl text-xs font-semibold bg-pine-800 hover:bg-pine-700 text-white transition-colors shrink-0">
+                                Put Yourself on the Map &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="hub" class="scroll-mt-24 space-y-8">
             <div class="pb-4 border-b-2 border-stone-900 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div>
@@ -507,10 +725,17 @@
                             </ul>
                         </div>
 
-                        <div class="bg-white rounded-2xl border border-paper-200 p-5 space-y-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-rust-600">Shared Capacity</span>
-                            <h4 class="font-bold text-stone-900">Local Shop Directory</h4>
-                            <p class="text-sm text-stone-600 leading-relaxed">Building a free, vetted index of regional molding presses, CNC spindles, fabrication bays, and open warehouse docks.</p>
+                        <div class="bg-white rounded-2xl border border-paper-200 p-5 flex flex-col justify-between space-y-3">
+                            <div class="space-y-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-rust-600">Shared Capacity</span>
+                                <h4 class="font-bold text-stone-900">Put Yourself on the Map</h4>
+                                <p class="text-sm text-stone-600 leading-relaxed">Join our free five-county index of molding presses, CNC spindles, fabrication bays, and warehouse docks—and verify your shop leadership.</p>
+                            </div>
+                            <div class="pt-2 border-t border-paper-200">
+                                <button type="button" class="open-map-modal-trigger text-xs font-semibold text-pine-800 hover:text-rust-600 underline underline-offset-2 transition-colors">
+                                    Pin Your Facility &amp; Request Passkey &rarr;
+                                </button>
+                            </div>
                         </div>
 
                         <div class="bg-white rounded-2xl border border-paper-200 p-5 space-y-2">
@@ -722,6 +947,7 @@
                             <li><a href="#dispatch" class="hover:text-pine-800 transition-colors">Dispatch</a></li>
                             <li><a href="/archives/" class="hover:text-pine-800 transition-colors">Archives</a></li>
                             <li><a href="#forums" class="hover:text-pine-800 transition-colors">Shop Forums</a></li>
+                            <li><a href="#corridor-map" class="hover:text-pine-800 transition-colors">Corridor Map</a></li>
                             <li><a href="#hub" class="hover:text-pine-800 transition-colors">Regional Hub</a></li>
                         </ul>
                     </div>
@@ -925,6 +1151,171 @@
                     <button id="new-thread-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-rust-600 hover:bg-rust-700 disabled:opacity-60 text-white transition-colors">Publish Thread</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 3: PUT YOURSELF ON THE MAP -> VERIFY LEADERSHIP PASSKEY FUNNEL
+         ===================================================================== -->
+    <div id="map-signup-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto flex items-start justify-center" role="dialog" aria-modal="true" aria-labelledby="map-modal-title">
+        <div class="bg-white rounded-3xl border border-paper-200 max-w-xl w-full my-8 shadow-2xl overflow-hidden">
+            <div class="bg-pine-900 text-paper-50 px-6 py-4 flex items-center justify-between gap-4">
+                <div>
+                    <p id="map-modal-step-badge" class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">Step 1 of 2 &bull; Corridor Map Listing</p>
+                    <h3 id="map-modal-title" class="font-serif text-xl font-bold text-white mt-0.5">Put Your Shop on the Map!</h3>
+                </div>
+                <button id="close-map-modal" type="button" aria-label="Close corridor map form" class="p-2 rounded-xl text-paper-200 hover:text-white hover:bg-pine-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- STEP 1: Facility Details & Email Capture -->
+            <form id="map-signup-form" action="https://formspree.io/f/xzegyzez" method="POST" class="p-6 sm:p-7 space-y-4">
+                <div id="map-form-status" class="hidden rounded-xl p-3 text-xs font-medium" role="alert" aria-live="polite"></div>
+
+                <!-- Anti-Spam Honeypot -->
+                <div class="hidden" aria-hidden="true">
+                    <label for="map-hp">Leave blank</label>
+                    <input id="map-hp" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="map-shop-name" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Shop / Company Name</label>
+                        <input id="map-shop-name" name="shop_name" type="text" required minlength="2" maxlength="120" placeholder="e.g., Scioto Precision CNC" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="map-county" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">County</label>
+                        <select id="map-county" name="county" required class="w-full rounded-xl border border-paper-300 bg-white px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                            <option value="Ross County">Ross County</option>
+                            <option value="Pike County">Pike County</option>
+                            <option value="Pickaway County">Pickaway County</option>
+                            <option value="Fayette County">Fayette County</option>
+                            <option value="Fairfield County">Fairfield County</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="map-city" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">City / Town</label>
+                        <input id="map-city" name="city" type="text" required maxlength="80" placeholder="e.g., Chillicothe, Piketon" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="map-capability" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Primary Capability</label>
+                        <select id="map-capability" name="capability" required class="w-full rounded-xl border border-paper-300 bg-white px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                            <option value="CNC Machining">CNC Machining</option>
+                            <option value="Injection Molding">Injection Molding</option>
+                            <option value="Metal Fab & Welding">Metal Fab &amp; Welding</option>
+                            <option value="Warehousing & Kitting">Warehousing &amp; Kitting</option>
+                            <option value="Tool & Die">Tool &amp; Die</option>
+                            <option value="Aerospace & Defense">Aerospace &amp; Defense</option>
+                            <option value="Supply Chain & Sourcing">Supply Chain &amp; Sourcing</option>
+                            <option value="Industrial Manufacturing">Industrial Manufacturing</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="map-summary" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Floor Capabilities / Open Capacity</label>
+                    <textarea id="map-summary" name="capabilities_summary" rows="2" required minlength="5" maxlength="300" placeholder="e.g., ISO 9001 facility, 5-axis CNC & assembly bays, open Q1 press hours..." class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none"></textarea>
+                </div>
+
+                <!-- Work Email & Leadership Contact Info -->
+                <div class="pt-3 border-t border-paper-200 space-y-3">
+                    <p class="text-xs font-bold uppercase tracking-wider text-pine-800">Your Contact Info (Private &mdash; Not Published on Map)</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="map-contact-name" class="block text-xs font-semibold text-stone-700 mb-1">Your Name</label>
+                            <input id="map-contact-name" name="contact_name" type="text" required minlength="2" maxlength="100" placeholder="Jordan Miller" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="map-contact-title" class="block text-xs font-semibold text-stone-700 mb-1">Title / Role</label>
+                            <input id="map-contact-title" name="contact_title" type="text" required minlength="2" maxlength="100" placeholder="e.g., Plant Manager, VP Ops" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="map-contact-email" class="block text-xs font-semibold text-stone-700 mb-1">Work Email</label>
+                        <input id="map-contact-email" name="email" type="email" required placeholder="you@yourshop.com" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                        <p class="text-[11px] text-stone-500 mt-1">Used to verify your shop domain and email your private Forum Leader Passkey.</p>
+                    </div>
+                </div>
+
+                <!-- Verify Leadership Opt-In Box -->
+                <div class="rounded-2xl bg-pine-50 border border-pine-200 p-4 space-y-2.5">
+                    <label class="flex items-start gap-3 cursor-pointer select-none">
+                        <input id="map-request-verify" name="request_leadership_verification" type="checkbox" checked class="mt-0.5 rounded border-pine-300 text-pine-800 focus:ring-pine-700">
+                        <span class="text-xs text-pine-950 leading-relaxed">
+                            <strong class="block text-pine-900">Request a Verified Leadership Forum Passkey</strong>
+                            Get the green <strong>&#10003; Verified Leadership</strong> seal on your map pin and every Shop-Floor Forum post &amp; reply.
+                        </span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer select-none pt-1 border-t border-pine-200/70">
+                        <input id="map-newsletter-optin" name="friday_brief_optin" type="checkbox" checked class="rounded border-pine-300 text-pine-800 focus:ring-pine-700">
+                        <span class="text-xs text-pine-900/85">Include me in <strong>The Friday Shop Floor Brief</strong> (weekly local news &amp; grants).</span>
+                    </label>
+                </div>
+
+                <div class="pt-1 flex items-center justify-end gap-3">
+                    <button id="cancel-map-modal" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-600 hover:bg-paper-100 transition-colors">Cancel</button>
+                    <button id="map-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-rust-600 hover:bg-rust-700 disabled:opacity-60 text-white transition-colors">
+                        Pin My Shop &amp; Continue &rarr;
+                    </button>
+                </div>
+            </form>
+
+            <!-- STEP 2: Verify Shop Leadership Prompt & Passkey Activation -->
+            <div id="map-step-2" class="hidden p-6 sm:p-7 space-y-5">
+                <div class="rounded-2xl bg-pine-50 border border-pine-200 p-4 flex items-start gap-3">
+                    <span class="shrink-0 w-8 h-8 rounded-full bg-pine-800 text-white flex items-center justify-center text-sm font-bold">&#10003;</span>
+                    <div class="space-y-1 text-sm">
+                        <p class="font-bold text-pine-900">
+                            <span id="map-confirm-shop">Your shop</span> is previewed on the corridor map!
+                        </p>
+                        <p id="map-confirm-detail" class="text-xs text-pine-900/85 leading-relaxed">
+                            We received your facility listing and queued your Verified Leadership review.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Leadership Verification Next-Step Card -->
+                <div class="rounded-2xl border border-paper-200 bg-paper-50 p-5 space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center gap-1 rounded-full bg-pine-50 border border-pine-200 px-2.5 py-0.5 text-[11px] font-semibold text-pine-800">
+                            &#10003; Verified Leadership
+                        </span>
+                        <span class="text-xs font-semibold text-stone-600">How Your Forum Passkey Works</span>
+                    </div>
+                    <p id="map-verify-instructions" class="text-sm text-stone-700 leading-relaxed">
+                        Our Ross County editorial desk confirms work emails within 24 hours and sends your private <strong>Leader Passkey</strong> straight to your inbox. Drop it once into any forum post or reply to auto-stamp your name, title, and verified badge.
+                    </p>
+
+                    <!-- Quick-Activate Box If Leader Already Received a Passkey -->
+                    <div class="pt-3 border-t border-paper-200 space-y-2">
+                        <label for="map-quick-passkey" class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+                            Already Have a Leader Passkey? Activate It Now
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input id="map-quick-passkey" type="password" autocomplete="off" placeholder="Enter your private passkey" class="flex-1 rounded-xl border border-paper-300 bg-white px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                            <button id="map-activate-key-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-pine-800 hover:bg-pine-700 text-white transition-colors shrink-0">
+                                Save &amp; Open Forums
+                            </button>
+                        </div>
+                        <p id="map-quick-key-feedback" class="hidden text-xs font-medium text-pine-800"></p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+                    <button id="map-view-pin-btn" type="button" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-700 bg-paper-100 hover:bg-paper-200 transition-colors">
+                        View My Pin on Map
+                    </button>
+                    <button id="map-go-forums-btn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold bg-rust-600 hover:bg-rust-700 text-white transition-colors">
+                        Jump to Shop-Floor Forums &rarr;
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1760,6 +2151,7 @@
                 if (e.key === 'Escape') {
                     closeThreadModal();
                     closeNewThreadModal();
+                    closeMapSignupModal();
                 }
             });
 
@@ -1805,26 +2197,481 @@
             const countyDescEl = document.getElementById('county-snap-desc');
             const countyFocusEl = document.getElementById('county-snap-focus');
 
+            function selectCountySnapshot(key) {
+                const data = countySnapshots[key];
+                if (!data) return;
+
+                countyTabBtns.forEach(function (b) {
+                    const isSelected = b.getAttribute('data-county') === key;
+                    b.classList.toggle('bg-pine-800', isSelected);
+                    b.classList.toggle('text-white', isSelected);
+                    b.classList.toggle('bg-paper-100', !isSelected);
+                    b.classList.toggle('text-stone-700', !isSelected);
+                });
+
+                if (countyTitleEl) countyTitleEl.textContent = data.title;
+                if (countyHighwaysEl) countyHighwaysEl.textContent = data.highways;
+                if (countyDescEl) countyDescEl.textContent = data.desc;
+                if (countyFocusEl) countyFocusEl.textContent = data.focus;
+            }
+
             countyTabBtns.forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    const key = btn.getAttribute('data-county');
-                    const data = countySnapshots[key];
-                    if (!data) return;
-
-                    countyTabBtns.forEach(function (b) {
-                        const isSelected = b.getAttribute('data-county') === key;
-                        b.classList.toggle('bg-pine-800', isSelected);
-                        b.classList.toggle('text-white', isSelected);
-                        b.classList.toggle('bg-paper-100', !isSelected);
-                        b.classList.toggle('text-stone-700', !isSelected);
-                    });
-
-                    if (countyTitleEl) countyTitleEl.textContent = data.title;
-                    if (countyHighwaysEl) countyHighwaysEl.textContent = data.highways;
-                    if (countyDescEl) countyDescEl.textContent = data.desc;
-                    if (countyFocusEl) countyFocusEl.textContent = data.focus;
+                    selectCountySnapshot(btn.getAttribute('data-county'));
                 });
             });
+
+            // -----------------------------------------------------------------
+            // 8B. Interactive Corridor Map Directory & Verify Leadership Funnel
+            // -----------------------------------------------------------------
+            const COUNTY_ANCHOR_COORDS = {
+                'Fayette County': { x: 140, y: 162, key: 'fayette' },
+                'Pickaway County': { x: 300, y: 152, key: 'pickaway' },
+                'Fairfield County': { x: 484, y: 152, key: 'fairfield' },
+                'Ross County': { x: 306, y: 278, key: 'ross' },
+                'Pike County': { x: 314, y: 386, key: 'pike' }
+            };
+
+            const FOUNDING_CORRIDOR_SHOPS = [
+                {
+                    id: 'founding-synergy',
+                    name: 'Synergy Manufacturing LLC',
+                    county: 'Pike County',
+                    city: 'Piketon',
+                    capability: 'Injection Molding',
+                    summary: 'ISO 9001 injection molding (125–400T presses), kitting, and multi-dock industrial warehouse space along US-23.',
+                    leaderName: 'Traci Starr & Rob Miles',
+                    leaderTitle: 'CEO & Vice President • WOSB',
+                    is_verified: true,
+                    pending: false,
+                    x: 314,
+                    y: 388
+                },
+                {
+                    id: 'founding-ysk',
+                    name: 'YSK Corp.',
+                    county: 'Ross County',
+                    city: 'Chillicothe (SR-159)',
+                    capability: 'Industrial Manufacturing',
+                    summary: 'High-precision manufacturing operations anchored on the northern edge of Chillicothe with active regional supply-chain partnerships.',
+                    leaderName: 'Ana Alcorn',
+                    leaderTitle: 'Supply Chain Manager',
+                    is_verified: true,
+                    pending: false,
+                    x: 356,
+                    y: 222
+                },
+                {
+                    id: 'founding-meg-greg',
+                    name: 'Meg & Greg Group LLC',
+                    county: 'Ross County',
+                    city: 'Chillicothe',
+                    capability: 'Supply Chain & Sourcing',
+                    summary: 'Multi-shop RFQ coordination, regional kitting partnerships, and publisher of SouthCentralOhio.com.',
+                    leaderName: 'Megan French',
+                    leaderTitle: 'CEO • WOSB',
+                    is_verified: true,
+                    pending: false,
+                    x: 254,
+                    y: 274
+                }
+            ];
+
+            let corridorShops = FOUNDING_CORRIDOR_SHOPS.slice();
+            let activeMapCounty = 'all';
+            let selectedShopId = FOUNDING_CORRIDOR_SHOPS[0].id;
+
+            const mapPinsLayer = document.getElementById('map-pins-layer');
+            const mapDirectoryListEl = document.getElementById('corridor-directory-list');
+            const mapPinCountEl = document.getElementById('map-pin-count');
+            const mapFilterBtns = document.querySelectorAll('.map-filter-btn');
+            const mapCountyShapes = document.querySelectorAll('.map-county-shape');
+
+            /**
+             * Computes clean non-overlapping SVG pin coordinates for new shops inside a county.
+             */
+            function computePinPosition(countyName, existingCountInCounty) {
+                const anchor = COUNTY_ANCHOR_COORDS[countyName] || COUNTY_ANCHOR_COORDS['Ross County'];
+                const offsets = [
+                    { dx: 0, dy: 0 },
+                    { dx: -44, dy: -16 },
+                    { dx: 44, dy: -12 },
+                    { dx: -32, dy: 20 },
+                    { dx: 36, dy: 18 }
+                ];
+                const slot = offsets[existingCountInCounty % offsets.length];
+                return { x: anchor.x + slot.dx, y: anchor.y + slot.dy };
+            }
+
+            /**
+             * Renders SVG pins on the five-county map and updates county polygon highlights.
+             */
+            function renderCorridorMap() {
+                // Highlight selected county shape on the SVG
+                mapCountyShapes.forEach(function (shape) {
+                    const shapeCounty = shape.getAttribute('data-map-county');
+                    const isSelected = activeMapCounty !== 'all' && shapeCounty === activeMapCounty;
+                    const isRossDefault = activeMapCounty === 'all' && shapeCounty === 'Ross County';
+                    shape.setAttribute('fill', isSelected ? '#D7E9DF' : (isRossDefault ? '#EFF6F2' : '#F6F3EC'));
+                    shape.setAttribute('stroke-width', isSelected ? '3' : (isRossDefault ? '2.2' : '2'));
+                });
+
+                const filtered = corridorShops.filter(function (shop) {
+                    return activeMapCounty === 'all' || shop.county === activeMapCounty;
+                });
+
+                if (mapPinCountEl) {
+                    const count = filtered.length;
+                    mapPinCountEl.textContent = count === 1 ? '1 Shop Pinned' : count + ' Shops Pinned';
+                }
+
+                // Render interactive SVG pins
+                if (mapPinsLayer) {
+                    mapPinsLayer.innerHTML = filtered.map(function (shop) {
+                        const isSelected = shop.id === selectedShopId;
+                        const fillHex = shop.is_verified ? '#1B4332' : '#B5442A';
+                        const haloHex = shop.is_verified ? '#B7D9C6' : '#F9E2DC';
+                        const pinRadius = isSelected ? 11 : 8.5;
+                        const shortLabel = shop.name.length > 22 ? shop.name.slice(0, 20) + '…' : shop.name;
+
+                        return (
+                            '<g class="corridor-map-pin cursor-pointer" data-shop-id="' + escapeHTML(shop.id) + '" transform="translate(' + shop.x + ',' + shop.y + ')" role="button" tabindex="0" aria-label="' + escapeHTML(shop.name) + ' in ' + escapeHTML(shop.county) + '">' +
+                            (isSelected ? '  <circle cx="0" cy="0" r="18" fill="' + haloHex + '" opacity="0.8" />' : '') +
+                            '  <circle cx="0" cy="0" r="' + pinRadius + '" fill="' + fillHex + '" stroke="#FFFFFF" stroke-width="2.5" />' +
+                            (shop.is_verified
+                                ? '  <path d="M-3.5 0.2 L-1 2.7 L3.8 -2.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />'
+                                : '  <circle cx="0" cy="0" r="2.6" fill="#FFFFFF" />') +
+                            (isSelected
+                                ? '  <g transform="translate(0, -22)">' +
+                                  '    <rect x="-74" y="-14" width="148" height="22" rx="6" fill="#132F23" />' +
+                                  '    <text x="0" y="0" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#FCFBF8">' + escapeHTML(shortLabel) + '</text>' +
+                                  '  </g>'
+                                : '') +
+                            '</g>'
+                        );
+                    }).join('');
+                }
+
+                // Render directory roster cards
+                if (mapDirectoryListEl) {
+                    if (filtered.length === 0) {
+                        mapDirectoryListEl.innerHTML =
+                            '<div class="rounded-2xl border border-dashed border-paper-300 bg-paper-50 p-6 text-center space-y-2">' +
+                            '  <p class="font-serif text-lg font-bold text-stone-900">Be the first shop pinned in ' + escapeHTML(activeMapCounty) + '!</p>' +
+                            '  <p class="text-xs text-stone-600">Add your facility to put ' + escapeHTML(activeMapCounty) + ' on the corridor map and claim your Verified Leadership forum passkey.</p>' +
+                            '  <button type="button" data-prefill-county="' + escapeHTML(activeMapCounty) + '" class="open-map-modal-trigger mt-1 inline-flex px-4 py-2 rounded-xl text-xs font-semibold bg-rust-600 hover:bg-rust-700 text-white transition-colors">Pin Your Shop Here &rarr;</button>' +
+                            '</div>';
+                        return;
+                    }
+
+                    mapDirectoryListEl.innerHTML = filtered.map(function (shop) {
+                        const isSelected = shop.id === selectedShopId;
+                        const cardBorder = isSelected
+                            ? 'border-pine-700 bg-pine-50/40 shadow-sm'
+                            : 'border-paper-200 bg-paper-50/60 hover:border-paper-300';
+                        const badgeHtml = shop.is_verified
+                            ? renderVerifiedBadge(true, '')
+                            : '<span class="inline-flex items-center rounded-full bg-rust-50 border border-rust-100 px-2 py-0.5 text-[11px] font-semibold text-rust-700">Pending Verification</span>';
+
+                        return (
+                            '<div data-select-shop="' + escapeHTML(shop.id) + '" class="corridor-shop-card cursor-pointer rounded-2xl border p-4 transition-all space-y-2 ' + cardBorder + '">' +
+                            '  <div class="flex flex-wrap items-start justify-between gap-2">' +
+                            '    <div>' +
+                            '      <h3 class="font-serif text-lg font-bold text-stone-900 leading-snug">' + escapeHTML(shop.name) + '</h3>' +
+                            '      <p class="text-xs text-stone-500">' + escapeHTML(shop.city) + ' &bull; ' + escapeHTML(shop.county) + '</p>' +
+                            '    </div>' +
+                            '    <span class="px-2 py-0.5 rounded-md bg-white border border-paper-200 text-[11px] font-semibold text-stone-700">' + escapeHTML(shop.capability) + '</span>' +
+                            '  </div>' +
+                            '  <p class="text-xs text-stone-600 leading-relaxed">' + escapeHTML(shop.summary) + '</p>' +
+                            '  <div class="pt-2 border-t border-paper-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">' +
+                            '    <div class="flex flex-wrap items-center gap-1.5">' +
+                                   badgeHtml +
+                            '      <span class="text-stone-600 font-medium">' + escapeHTML(shop.leaderName) + '</span>' +
+                            '    </div>' +
+                            '    <span class="text-[11px] text-stone-500">' + escapeHTML(shop.leaderTitle) + '</span>' +
+                            '  </div>' +
+                            '</div>'
+                        );
+                    }).join('');
+                }
+            }
+
+            function setMapCountyFilter(countyName) {
+                activeMapCounty = countyName || 'all';
+                mapFilterBtns.forEach(function (btn) {
+                    const isSelected = btn.getAttribute('data-map-filter') === activeMapCounty;
+                    btn.classList.toggle('bg-pine-800', isSelected);
+                    btn.classList.toggle('text-white', isSelected);
+                    btn.classList.toggle('bg-paper-100', !isSelected);
+                    btn.classList.toggle('text-stone-700', !isSelected);
+                });
+
+                // Keep the selected pin synced to the filtered county
+                const visible = corridorShops.filter(function (s) {
+                    return activeMapCounty === 'all' || s.county === activeMapCounty;
+                });
+                if (visible.length > 0 && !visible.some(function (s) { return s.id === selectedShopId; })) {
+                    selectedShopId = visible[0].id;
+                }
+
+                // Also sync the County Snapshot box below when a specific county is chosen
+                if (COUNTY_ANCHOR_COORDS[activeMapCounty]) {
+                    selectCountySnapshot(COUNTY_ANCHOR_COORDS[activeMapCounty].key);
+                }
+
+                renderCorridorMap();
+            }
+
+            // Filter button clicks
+            mapFilterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    setMapCountyFilter(btn.getAttribute('data-map-filter'));
+                });
+            });
+
+            // SVG county polygon clicks
+            mapCountyShapes.forEach(function (shape) {
+                shape.addEventListener('click', function () {
+                    const county = shape.getAttribute('data-map-county');
+                    setMapCountyFilter(activeMapCounty === county ? 'all' : county);
+                });
+            });
+
+            // SVG pin clicks
+            if (mapPinsLayer) {
+                mapPinsLayer.addEventListener('click', function (e) {
+                    const pin = e.target.closest('.corridor-map-pin');
+                    if (!pin) return;
+                    selectedShopId = pin.getAttribute('data-shop-id');
+                    renderCorridorMap();
+                });
+            }
+
+            // Directory card clicks (plus empty-county CTA delegation)
+            if (mapDirectoryListEl) {
+                mapDirectoryListEl.addEventListener('click', function (e) {
+                    const trigger = e.target.closest('.open-map-modal-trigger');
+                    if (trigger) {
+                        openMapSignupModal(trigger.getAttribute('data-prefill-county'));
+                        return;
+                    }
+                    const card = e.target.closest('.corridor-shop-card');
+                    if (card) {
+                        selectedShopId = card.getAttribute('data-select-shop');
+                        renderCorridorMap();
+                    }
+                });
+            }
+
+            // Two-Step "Put Yourself on the Map!" -> "Verify Leadership" Modal Controls
+            const mapSignupModal = document.getElementById('map-signup-modal');
+            const closeMapModalBtn = document.getElementById('close-map-modal');
+            const cancelMapModalBtn = document.getElementById('cancel-map-modal');
+            const mapModalStepBadge = document.getElementById('map-modal-step-badge');
+            const mapModalTitle = document.getElementById('map-modal-title');
+            const mapSignupForm = document.getElementById('map-signup-form');
+            const mapFormStatusEl = document.getElementById('map-form-status');
+            const mapSubmitBtn = document.getElementById('map-submit-btn');
+            const mapCountySelect = document.getElementById('map-county');
+            const mapStep2El = document.getElementById('map-step-2');
+            const mapConfirmShopEl = document.getElementById('map-confirm-shop');
+            const mapConfirmDetailEl = document.getElementById('map-confirm-detail');
+            const mapVerifyInstructionsEl = document.getElementById('map-verify-instructions');
+            const mapQuickPasskeyEl = document.getElementById('map-quick-passkey');
+            const mapActivateKeyBtn = document.getElementById('map-activate-key-btn');
+            const mapQuickKeyFeedbackEl = document.getElementById('map-quick-key-feedback');
+            const mapViewPinBtn = document.getElementById('map-view-pin-btn');
+            const mapGoForumsBtn = document.getElementById('map-go-forums-btn');
+
+            function showMapModalStep(stepNumber) {
+                const isStep2 = stepNumber === 2;
+                if (mapSignupForm) mapSignupForm.classList.toggle('hidden', isStep2);
+                if (mapStep2El) mapStep2El.classList.toggle('hidden', !isStep2);
+                if (mapModalStepBadge) {
+                    mapModalStepBadge.textContent = isStep2
+                        ? 'Step 2 of 2 • Verify Shop Leadership'
+                        : 'Step 1 of 2 • Corridor Map Listing';
+                }
+                if (mapModalTitle) {
+                    mapModalTitle.textContent = isStep2
+                        ? 'Verify Leadership for the Forums'
+                        : 'Put Your Shop on the Map!';
+                }
+            }
+
+            function openMapSignupModal(prefillCounty) {
+                if (!mapSignupModal) return;
+                hideInlineStatus(mapFormStatusEl);
+                if (mapQuickKeyFeedbackEl) mapQuickKeyFeedbackEl.classList.add('hidden');
+                showMapModalStep(1);
+                if (prefillCounty && mapCountySelect && COUNTY_ANCHOR_COORDS[prefillCounty]) {
+                    mapCountySelect.value = prefillCounty;
+                } else if (activeMapCounty !== 'all' && mapCountySelect && COUNTY_ANCHOR_COORDS[activeMapCounty]) {
+                    mapCountySelect.value = activeMapCounty;
+                }
+                mapSignupModal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            function closeMapSignupModal() {
+                if (!mapSignupModal) return;
+                mapSignupModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+
+            document.querySelectorAll('.open-map-modal-trigger').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    openMapSignupModal(btn.getAttribute('data-prefill-county'));
+                });
+            });
+
+            if (closeMapModalBtn) closeMapModalBtn.addEventListener('click', closeMapSignupModal);
+            if (cancelMapModalBtn) cancelMapModalBtn.addEventListener('click', closeMapSignupModal);
+            if (mapSignupModal) {
+                mapSignupModal.addEventListener('click', function (e) {
+                    if (e.target === mapSignupModal) closeMapSignupModal();
+                });
+            }
+
+            if (mapSignupForm) {
+                mapSignupForm.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+
+                    const hpEl = document.getElementById('map-hp');
+                    if (hpEl && hpEl.value.trim() !== '') {
+                        mapSignupForm.reset();
+                        closeMapSignupModal();
+                        return;
+                    }
+
+                    const shopName = (document.getElementById('map-shop-name').value || '').trim();
+                    const county = document.getElementById('map-county').value || 'Ross County';
+                    const city = (document.getElementById('map-city').value || '').trim();
+                    const capability = document.getElementById('map-capability').value || 'Industrial Manufacturing';
+                    const summary = (document.getElementById('map-summary').value || '').trim();
+                    const contactName = (document.getElementById('map-contact-name').value || '').trim();
+                    const contactTitle = (document.getElementById('map-contact-title').value || '').trim();
+                    const email = (document.getElementById('map-contact-email').value || '').trim();
+                    const requestVerify = Boolean(document.getElementById('map-request-verify').checked);
+                    const newsletterOptIn = Boolean(document.getElementById('map-newsletter-optin').checked);
+
+                    if (shopName.length < 2 || city.length < 2 || summary.length < 5 || !email) {
+                        showInlineStatus(mapFormStatusEl, 'Please complete your shop name, city, capabilities, and work email.', true);
+                        return;
+                    }
+
+                    hideInlineStatus(mapFormStatusEl);
+                    if (mapSubmitBtn) {
+                        mapSubmitBtn.disabled = true;
+                        mapSubmitBtn.textContent = 'Submitting...';
+                    }
+
+                    try {
+                        const payload = new FormData();
+                        payload.append('_subject', 'Corridor Map & Leadership Verification — ' + shopName);
+                        payload.append('submission_type', requestVerify ? 'Corridor Map Listing + Leader Passkey Request' : 'Corridor Map Listing');
+                        payload.append('shop_name', shopName);
+                        payload.append('county', county);
+                        payload.append('city', city);
+                        payload.append('capability', capability);
+                        payload.append('details', summary);
+                        payload.append('name', contactName);
+                        payload.append('title', contactTitle);
+                        payload.append('email', email);
+                        payload.append('request_leadership_verification', requestVerify ? 'Yes — Issue Forum Passkey' : 'No');
+                        payload.append('friday_brief_optin', newsletterOptIn ? 'Yes' : 'No');
+
+                        const res = await fetch('https://formspree.io/f/xzegyzez', {
+                            method: 'POST',
+                            headers: { 'Accept': 'application/json' },
+                            body: payload
+                        });
+
+                        if (!res.ok) {
+                            throw new Error('Form submission error');
+                        }
+
+                        // Immediately preview their pin on the live map in this session
+                        const existingInCounty = corridorShops.filter(function (s) { return s.county === county; }).length;
+                        const coords = computePinPosition(county, existingInCounty);
+                        const newPin = {
+                            id: 'submitted-' + Date.now(),
+                            name: shopName,
+                            county: county,
+                            city: city,
+                            capability: capability,
+                            summary: summary,
+                            leaderName: contactName,
+                            leaderTitle: contactTitle,
+                            is_verified: false,
+                            pending: true,
+                            x: coords.x,
+                            y: coords.y
+                        };
+                        corridorShops.unshift(newPin);
+                        selectedShopId = newPin.id;
+                        setMapCountyFilter(county);
+
+                        if (mapConfirmShopEl) mapConfirmShopEl.textContent = shopName;
+                        if (mapConfirmDetailEl) {
+                            mapConfirmDetailEl.textContent = requestVerify
+                                ? 'We captured your listing in ' + county + ' and queued a Verified Leadership passkey review for ' + email + '.'
+                                : 'We received your ' + county + ' listing and will publish it permanently after a quick editorial check.';
+                        }
+                        if (mapVerifyInstructionsEl) {
+                            mapVerifyInstructionsEl.innerHTML = requestVerify
+                                ? 'Our Ross County editorial desk confirms work emails within 24 hours and sends your private <strong>Leader Passkey</strong> straight to <strong>' + escapeHTML(email) + '</strong>. Enter it once in the Shop-Floor Forums to auto-stamp your name, title, and verified badge.'
+                                : 'Want the green <strong>&#10003; Verified Leadership</strong> seal on your map pin and forum posts? Reply to our confirmation email at <strong>' + escapeHTML(email) + '</strong> and we will issue your private Leader Passkey.';
+                        }
+
+                        mapSignupForm.reset();
+                        showMapModalStep(2);
+                    } catch (err) {
+                        showInlineStatus(mapFormStatusEl, 'Could not submit right now. Please try again or email inquiries@megandgreg.us directly.', true);
+                    } finally {
+                        if (mapSubmitBtn) {
+                            mapSubmitBtn.disabled = false;
+                            mapSubmitBtn.textContent = 'Pin My Shop & Continue →';
+                        }
+                    }
+                });
+            }
+
+            if (mapActivateKeyBtn && mapQuickPasskeyEl) {
+                mapActivateKeyBtn.addEventListener('click', function () {
+                    const keyVal = mapQuickPasskeyEl.value.trim();
+                    if (!keyVal) {
+                        if (mapQuickKeyFeedbackEl) {
+                            mapQuickKeyFeedbackEl.textContent = 'Enter a passkey above first, or click "Jump to Shop-Floor Forums" to post as a guest while you wait.';
+                            mapQuickKeyFeedbackEl.classList.remove('hidden');
+                        }
+                        return;
+                    }
+                    saveLeaderPasskey(keyVal);
+                    syncSavedPasskeyUI();
+                    mapQuickPasskeyEl.value = '';
+                    closeMapSignupModal();
+                    const forumsEl = document.getElementById('forums');
+                    if (forumsEl) forumsEl.scrollIntoView({ behavior: 'smooth' });
+                    window.setTimeout(openNewThreadModal, 450);
+                });
+            }
+
+            if (mapViewPinBtn) {
+                mapViewPinBtn.addEventListener('click', function () {
+                    closeMapSignupModal();
+                    const mapEl = document.getElementById('corridor-map');
+                    if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+
+            if (mapGoForumsBtn) {
+                mapGoForumsBtn.addEventListener('click', function () {
+                    closeMapSignupModal();
+                    const forumsEl = document.getElementById('forums');
+                    if (forumsEl) forumsEl.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
 
             // -----------------------------------------------------------------
             // 9. Direct Email Copy Button
@@ -1857,9 +2704,10 @@
             }
 
             // -----------------------------------------------------------------
-            // 10. Initial Live Forum Load
+            // 10. Initial Live Forum Load & Corridor Map Render
             // -----------------------------------------------------------------
             syncSavedPasskeyUI();
+            renderCorridorMap();
             loadForums();
 
             // -----------------------------------------------------------------
