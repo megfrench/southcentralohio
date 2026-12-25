@@ -36,6 +36,7 @@
                         pine: {
                             50: '#EFF6F2',
                             100: '#D7E9DF',
+                            200: '#B7D9C6',
                             700: '#24523E',
                             800: '#1B4332',
                             900: '#132F23',
@@ -700,7 +701,7 @@
                     <div class="pt-1 flex items-center gap-3">
                         <a href="https://meganfrench.tech" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center rounded-xl bg-white border border-paper-200 p-1.5 shadow-sm hover:border-pine-700 transition-colors" aria-label="Meg and Greg Group LLC website">
                             <img
-                                src="/Assets/meg-greg-group.png"
+                                src="/assets/meg-and-greg-logo.png"
                                 alt="Meg and Greg Group LLC logo"
                                 class="h-11 w-auto object-contain"
                                 loading="lazy"
@@ -770,7 +771,7 @@
                 <div class="space-y-2 border-b border-paper-200 pb-5">
                     <h3 id="modal-thread-title" class="font-serif text-2xl font-bold text-stone-900 leading-snug"></h3>
                     <p id="modal-thread-author" class="text-xs text-stone-500"></p>
-                    <p id="modal-thread-body" class="text-sm sm:text-base text-stone-700 leading-relaxed pt-2"></p>
+                    <p id="modal-thread-body" class="text-sm sm:text-base text-stone-700 leading-relaxed pt-2 whitespace-pre-line"></p>
                 </div>
 
                 <!-- Replies List -->
@@ -784,22 +785,30 @@
                 <!-- Add Reply Form -->
                 <form id="reply-form" class="pt-4 border-t border-paper-200 space-y-3">
                     <p class="text-xs font-bold uppercase tracking-wider text-pine-800">Join the Conversation</p>
+                    <div id="reply-status" class="hidden rounded-xl p-3 text-xs font-medium" role="status" aria-live="polite"></div>
+
+                    <!-- Anti-Spam Honeypot (Hidden From Human Visitors) -->
+                    <div class="hidden" aria-hidden="true">
+                        <label for="reply-hp">Leave this field blank</label>
+                        <input id="reply-hp" type="text" tabindex="-1" autocomplete="off">
+                    </div>
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label for="reply-author" class="sr-only">Your Name or Shop</label>
-                            <input id="reply-author" type="text" required placeholder="Your Name / Shop" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                            <input id="reply-author" type="text" required minlength="2" maxlength="100" placeholder="Your Name / Shop" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
                         </div>
                         <div>
                             <label for="reply-county" class="sr-only">County</label>
-                            <input id="reply-county" type="text" placeholder="County (e.g., Ross County)" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                            <input id="reply-county" type="text" maxlength="60" placeholder="County (e.g., Ross County)" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
                         </div>
                     </div>
                     <div>
                         <label for="reply-body" class="sr-only">Your Reply</label>
-                        <textarea id="reply-body" rows="3" required placeholder="Share a note, lead, or follow-up question..." class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none"></textarea>
+                        <textarea id="reply-body" rows="3" required minlength="2" maxlength="2500" placeholder="Share a note, lead, or follow-up question..." class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none"></textarea>
                     </div>
                     <div class="flex justify-end">
-                        <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-pine-800 hover:bg-pine-700 text-white transition-colors">
+                        <button id="reply-submit-btn" type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-pine-800 hover:bg-pine-700 disabled:opacity-60 text-white transition-colors">
                             Post Reply
                         </button>
                     </div>
@@ -823,10 +832,18 @@
             </div>
 
             <form id="new-thread-form" class="p-6 sm:p-7 space-y-4">
+                <div id="new-thread-status" class="hidden rounded-xl p-3 text-xs font-medium" role="alert" aria-live="polite"></div>
+
+                <!-- Anti-Spam Honeypot (Hidden From Human Visitors) -->
+                <div class="hidden" aria-hidden="true">
+                    <label for="new-thread-hp">Leave this field blank</label>
+                    <input id="new-thread-hp" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="new-thread-author" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Your Name / Shop</label>
-                        <input id="new-thread-author" type="text" required placeholder="e.g., Jordan — Chillicothe Tool" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                        <input id="new-thread-author" type="text" required minlength="2" maxlength="100" placeholder="e.g., Jordan — Chillicothe Tool" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
                     </div>
                     <div>
                         <label for="new-thread-county" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">County</label>
@@ -853,25 +870,26 @@
 
                 <div>
                     <label for="new-thread-title" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Thread Title</label>
-                    <input id="new-thread-title" type="text" required placeholder="e.g., Looking for local powder coating lead times near Chillicothe" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
+                    <input id="new-thread-title" type="text" required minlength="3" maxlength="200" placeholder="e.g., Looking for local powder coating lead times near Chillicothe" class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none">
                 </div>
 
                 <div>
                     <label for="new-thread-body" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Details</label>
-                    <textarea id="new-thread-body" rows="4" required placeholder="Give enough detail so neighboring shops can jump in with real answers..." class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none"></textarea>
+                    <textarea id="new-thread-body" rows="4" required minlength="5" maxlength="4000" placeholder="Give enough detail so neighboring shops can jump in with real answers..." class="w-full rounded-xl border border-paper-300 px-3.5 py-2.5 text-sm focus:border-pine-700 focus:outline-none"></textarea>
                 </div>
 
                 <div class="pt-2 flex items-center justify-end gap-3">
                     <button id="cancel-new-thread" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-600 hover:bg-paper-100 transition-colors">Cancel</button>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-rust-600 hover:bg-rust-700 text-white transition-colors">Publish Thread</button>
+                    <button id="new-thread-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-rust-600 hover:bg-rust-700 disabled:opacity-60 text-white transition-colors">Publish Thread</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- =====================================================================
-         APPLICATION LOGIC (JEKYLL FILTERS, FORUMS, HUB & FORMS)
+         APPLICATION LOGIC (JEKYLL FILTERS, LIVE SUPABASE FORUMS, HUB & FORMS)
          ===================================================================== -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         (function () {
             'use strict';
@@ -881,7 +899,7 @@
             // -----------------------------------------------------------------
             function escapeHTML(str) {
                 const div = document.createElement('div');
-                div.textContent = str;
+                div.textContent = str == null ? '' : String(str);
                 return div.innerHTML;
             }
 
@@ -968,47 +986,96 @@
             });
 
             // -----------------------------------------------------------------
-            // 5. Free Shop-Floor Forums (Starter Threads, Search, Replies & New Topics)
+            // 5. Live Multi-User Shop-Floor Forums (Powered by Supabase)
             // -----------------------------------------------------------------
-            let forumThreads = [
-                {
-                    id: 'thread-1',
-                    category: 'Open Capacity',
-                    title: 'Open 125–400 ton ISO 9001 injection molding hours available in Pike County (Q1)',
-                    author: 'Megan — Ross County',
-                    county: 'Pike County',
-                    timestamp: 'Dec 2026',
-                    votes: 1,
-                    voted: false,
-                    body: 'Sharing an open capacity note for a vetted ISO 9001 molding partner in Pike County heading into Q1: open press time across 125 to 400 ton injection molding machines, plus spare multi-dock warehouse staging space. Drop a reply if you are quoting commercial, reshoring, or kitting assemblies and want an intro.',
-                    replies: []
-                },
-                {
-                    id: 'thread-2',
-                    category: 'Shop Talk',
-                    title: 'GE Aerospace coming to Washington C.H. — what are local shops hearing?',
-                    author: 'Megan — Ross County',
-                    county: 'Fayette County',
-                    timestamp: 'Dec 2026',
-                    votes: 1,
-                    voted: false,
-                    body: 'With GE Aerospace announcing a $350M manufacturing facility in Washington Court House for advanced aircraft and uncrewed propulsion assembly, I am curious how nearby machine shops, fabricators, and molders along US-35 and US-23 are preparing. Are folks looking at quality certifications, tooling capacity, or local Tier-2/Tier-3 opportunities yet?',
-                    replies: []
-                },
-                {
-                    id: 'thread-3',
-                    category: 'Shop Talk',
-                    title: 'Anduril AI Grand Prix at Arsenal-1 — anyone follow the finals in Pickaway County?',
-                    author: 'Megan — Ross County',
-                    county: 'Pickaway County',
-                    timestamp: 'Dec 2026',
-                    votes: 1,
-                    voted: false,
-                    body: "Anduril just wrapped its inaugural AI Grand Prix right up the road at Arsenal-1 in Pickaway County, with autonomous drones racing on code alone and teams flying in from all over. Between Arsenal-1 and Ohio's broader unmanned systems push, are any shops in our five-county corridor starting to see drone or autonomous-systems RFQ activity yet?",
-                    replies: []
-                }
-            ];
+            const SUPABASE_URL = 'https://paofbkzsuipwdphryqrh.supabase.co';
+            const SUPABASE_KEY = 'sb_publishable_s8bqIKOcQTuKPOFlKs1vCA_IjGdBCq5';
 
+            let supabaseClient = null;
+            try {
+                if (window.supabase && typeof window.supabase.createClient === 'function') {
+                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+                        auth: {
+                            persistSession: false,
+                            autoRefreshToken: false,
+                            detectSessionInUrl: false
+                        }
+                    });
+                }
+            } catch (err) {
+                supabaseClient = null;
+            }
+
+            const VOTED_STORAGE_KEY = 'sco_voted_thread_ids_v1';
+
+            function loadVotedThreadIds() {
+                try {
+                    const raw = window.localStorage ? window.localStorage.getItem(VOTED_STORAGE_KEY) : null;
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    return new Set(Array.isArray(parsed) ? parsed : []);
+                } catch (err) {
+                    return new Set();
+                }
+            }
+
+            function saveVotedThreadIds(idSet) {
+                try {
+                    if (window.localStorage) {
+                        window.localStorage.setItem(VOTED_STORAGE_KEY, JSON.stringify(Array.from(idSet)));
+                    }
+                } catch (err) {
+                    // Ignore storage restrictions in sandboxed or private browsers
+                }
+            }
+
+            function formatForumTime(isoString) {
+                if (!isoString) return 'Just now';
+                const date = new Date(isoString);
+                if (Number.isNaN(date.getTime())) return 'Recent';
+
+                const diffSec = Math.floor((Date.now() - date.getTime()) / 1000);
+                if (diffSec < 60) return 'Just now';
+                if (diffSec < 3600) return Math.floor(diffSec / 60) + 'm ago';
+                if (diffSec < 86400) return Math.floor(diffSec / 3600) + 'h ago';
+                if (diffSec < 604800) return Math.floor(diffSec / 86400) + 'd ago';
+
+                return date.toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+            }
+
+            function showInlineStatus(el, message, isError) {
+                if (!el) return;
+                el.textContent = message;
+                el.classList.remove(
+                    'hidden',
+                    'bg-pine-50',
+                    'text-pine-900',
+                    'border',
+                    'border-pine-200',
+                    'bg-rust-50',
+                    'text-rust-700',
+                    'border-rust-100'
+                );
+                if (isError) {
+                    el.classList.add('bg-rust-50', 'text-rust-700', 'border', 'border-rust-100');
+                } else {
+                    el.classList.add('bg-pine-50', 'text-pine-900', 'border', 'border-pine-200');
+                }
+            }
+
+            function hideInlineStatus(el) {
+                if (!el) return;
+                el.classList.add('hidden');
+                el.textContent = '';
+            }
+
+            const votedThreadIds = loadVotedThreadIds();
+            let forumThreads = [];
+            let forumsLoading = true;
+            let forumsError = null;
             let activeForumCategory = 'all';
             let activeThreadId = null;
 
@@ -1016,8 +1083,98 @@
             const forumSearchInput = document.getElementById('forum-search');
             const forumCatBtns = document.querySelectorAll('.forum-cat-btn');
 
+            /**
+             * Fetches live threads and nested replies from Supabase (Ohio us-east-2).
+             */
+            async function loadForums() {
+                forumsLoading = true;
+                forumsError = null;
+                renderForums();
+
+                if (!supabaseClient) {
+                    forumsLoading = false;
+                    forumsError = 'Unable to connect to the forum service right now. Please refresh to try again.';
+                    renderForums();
+                    return;
+                }
+
+                try {
+                    const response = await supabaseClient
+                        .from('forum_threads')
+                        .select('id, category, title, author, county, body, votes, created_at, forum_replies ( id, thread_id, author, county, body, created_at )')
+                        .order('created_at', { ascending: false });
+
+                    if (response.error) {
+                        throw response.error;
+                    }
+
+                    const rows = Array.isArray(response.data) ? response.data : [];
+                    forumThreads = rows.map(function (row) {
+                        const rawReplies = Array.isArray(row.forum_replies) ? row.forum_replies : [];
+                        const sortedReplies = rawReplies
+                            .slice()
+                            .sort(function (a, b) {
+                                return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+                            })
+                            .map(function (r) {
+                                return {
+                                    id: r.id,
+                                    author: r.author,
+                                    county: r.county || '',
+                                    body: r.body,
+                                    created_at: r.created_at,
+                                    timestamp: formatForumTime(r.created_at)
+                                };
+                            });
+
+                        return {
+                            id: row.id,
+                            category: row.category,
+                            title: row.title,
+                            author: row.author,
+                            county: row.county,
+                            body: row.body,
+                            votes: typeof row.votes === 'number' ? row.votes : 1,
+                            voted: votedThreadIds.has(row.id),
+                            created_at: row.created_at,
+                            timestamp: formatForumTime(row.created_at),
+                            replies: sortedReplies
+                        };
+                    });
+
+                    forumsLoading = false;
+                    renderForums();
+                } catch (err) {
+                    forumsLoading = false;
+                    forumsError = 'Could not load shop-floor discussions right now. Check your connection and try again.';
+                    renderForums();
+                }
+            }
+
             function renderForums() {
                 if (!forumListEl) return;
+
+                if (forumsLoading) {
+                    forumListEl.innerHTML =
+                        '<div class="p-10 text-center space-y-2">' +
+                        '  <p class="text-sm font-semibold text-stone-600">Loading live shop-floor discussions...</p>' +
+                        '</div>';
+                    return;
+                }
+
+                if (forumsError) {
+                    forumListEl.innerHTML =
+                        '<div class="p-10 text-center space-y-3">' +
+                        '  <p class="font-serif text-lg font-bold text-stone-800">' + escapeHTML(forumsError) + '</p>' +
+                        '  <button type="button" id="retry-forums-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-pine-800 hover:bg-pine-700 text-white transition-colors">Retry Connection</button>' +
+                        '</div>';
+                    const retryBtn = document.getElementById('retry-forums-btn');
+                    if (retryBtn) {
+                        retryBtn.addEventListener('click', loadForums);
+                    }
+                    return;
+                }
+
                 const query = forumSearchInput ? forumSearchInput.value.trim().toLowerCase() : '';
 
                 const filtered = forumThreads.filter(function (thread) {
@@ -1043,12 +1200,13 @@
                     const replyCount = thread.replies.length;
                     const replyLabel = replyCount === 1 ? '1 reply' : replyCount + ' replies';
                     const voteBtnStyle = thread.voted
-                        ? 'bg-pine-800 text-white border-pine-800'
+                        ? 'bg-pine-800 text-white border-pine-800 cursor-default'
                         : 'bg-paper-50 text-stone-700 border-paper-300 hover:border-pine-700 hover:text-pine-800';
+                    const voteTitle = thread.voted ? 'Upvoted' : 'Upvote this discussion';
 
                     return (
                         '<div class="px-6 sm:px-8 py-5 hover:bg-paper-50/75 transition-colors flex items-start gap-4">' +
-                        '  <button type="button" data-vote-id="' + escapeHTML(thread.id) + '" aria-label="Upvote thread" class="forum-vote-btn shrink-0 w-12 py-2 rounded-xl border text-center transition-colors ' + voteBtnStyle + '">' +
+                        '  <button type="button" data-vote-id="' + escapeHTML(thread.id) + '" title="' + voteTitle + '" aria-label="' + voteTitle + '" class="forum-vote-btn shrink-0 w-12 py-2 rounded-xl border text-center transition-colors ' + voteBtnStyle + '">' +
                         '    <span class="block text-xs leading-none">&#9650;</span>' +
                         '    <span class="block text-xs font-bold mt-1">' + thread.votes + '</span>' +
                         '  </button>' +
@@ -1093,16 +1251,31 @@
                 forumSearchInput.addEventListener('input', renderForums);
             }
 
-            // Delegate upvote & thread open clicks
+            // Delegate live upvote & thread open clicks
             if (forumListEl) {
-                forumListEl.addEventListener('click', function (e) {
+                forumListEl.addEventListener('click', async function (e) {
                     const voteBtn = e.target.closest('.forum-vote-btn');
                     if (voteBtn) {
                         const id = voteBtn.getAttribute('data-vote-id');
                         const target = forumThreads.find(function (t) { return t.id === id; });
-                        if (target) {
-                            target.voted = !target.voted;
-                            target.votes += target.voted ? 1 : -1;
+                        if (!target || target.voted || !supabaseClient) return;
+
+                        target.voted = true;
+                        target.votes += 1;
+                        votedThreadIds.add(id);
+                        saveVotedThreadIds(votedThreadIds);
+                        renderForums();
+
+                        try {
+                            const rpcRes = await supabaseClient.rpc('upvote_thread', { target_thread_id: id });
+                            if (rpcRes.error) {
+                                throw rpcRes.error;
+                            }
+                        } catch (err) {
+                            target.voted = false;
+                            target.votes -= 1;
+                            votedThreadIds.delete(id);
+                            saveVotedThreadIds(votedThreadIds);
                             renderForums();
                         }
                         return;
@@ -1116,7 +1289,7 @@
             }
 
             // -----------------------------------------------------------------
-            // 6. Forum Thread Reader & Reply Modal
+            // 6. Forum Thread Reader & Live Reply Modal
             // -----------------------------------------------------------------
             const threadModal = document.getElementById('thread-modal');
             const closeThreadModalBtn = document.getElementById('close-thread-modal');
@@ -1127,6 +1300,8 @@
             const modalReplyCount = document.getElementById('modal-reply-count');
             const modalRepliesList = document.getElementById('modal-replies-list');
             const replyForm = document.getElementById('reply-form');
+            const replyStatusEl = document.getElementById('reply-status');
+            const replySubmitBtn = document.getElementById('reply-submit-btn');
 
             function renderThreadReplies(thread) {
                 if (!modalRepliesList || !modalReplyCount) return;
@@ -1146,7 +1321,7 @@
                         '    <span><strong class="text-stone-800">' + escapeHTML(r.author) + '</strong>' + countyNote + '</span>' +
                         '    <span>' + escapeHTML(r.timestamp) + '</span>' +
                         '  </div>' +
-                        '  <p class="text-sm text-stone-700 leading-relaxed">' + escapeHTML(r.body) + '</p>' +
+                        '  <p class="text-sm text-stone-700 leading-relaxed whitespace-pre-line">' + escapeHTML(r.body) + '</p>' +
                         '</div>'
                     );
                 }).join('');
@@ -1157,6 +1332,7 @@
                 if (!thread || !threadModal) return;
 
                 activeThreadId = thread.id;
+                hideInlineStatus(replyStatusEl);
                 if (modalThreadCat) modalThreadCat.textContent = thread.category;
                 if (modalThreadTitle) modalThreadTitle.textContent = thread.title;
                 if (modalThreadAuthor) {
@@ -1173,6 +1349,7 @@
                 if (!threadModal) return;
                 threadModal.classList.add('hidden');
                 document.body.classList.remove('overflow-hidden');
+                hideInlineStatus(replyStatusEl);
                 activeThreadId = null;
             }
 
@@ -1186,9 +1363,17 @@
             }
 
             if (replyForm) {
-                replyForm.addEventListener('submit', function (e) {
+                replyForm.addEventListener('submit', async function (e) {
                     e.preventDefault();
-                    if (!activeThreadId) return;
+                    if (!activeThreadId || !supabaseClient) return;
+
+                    // Silently ignore automated bots filling the hidden honeypot
+                    const hpEl = document.getElementById('reply-hp');
+                    if (hpEl && hpEl.value.trim() !== '') {
+                        replyForm.reset();
+                        return;
+                    }
+
                     const thread = forumThreads.find(function (t) { return t.id === activeThreadId; });
                     if (!thread) return;
 
@@ -1200,32 +1385,72 @@
                     const countyVal = countyEl ? countyEl.value.trim() : '';
                     const bodyVal = bodyEl ? bodyEl.value.trim() : '';
 
-                    if (!authorVal || !bodyVal) return;
+                    if (authorVal.length < 2 || bodyVal.length < 2) {
+                        showInlineStatus(replyStatusEl, 'Please include your name/shop and a short reply.', true);
+                        return;
+                    }
 
-                    thread.replies.push({
-                        author: authorVal,
-                        county: countyVal,
-                        timestamp: 'Just now',
-                        body: bodyVal
-                    });
+                    hideInlineStatus(replyStatusEl);
+                    if (replySubmitBtn) {
+                        replySubmitBtn.disabled = true;
+                        replySubmitBtn.textContent = 'Posting...';
+                    }
 
-                    replyForm.reset();
-                    renderThreadReplies(thread);
-                    renderForums();
+                    try {
+                        const insertRes = await supabaseClient
+                            .from('forum_replies')
+                            .insert([{
+                                thread_id: thread.id,
+                                author: authorVal,
+                                county: countyVal || null,
+                                body: bodyVal
+                            }])
+                            .select('id, thread_id, author, county, body, created_at')
+                            .single();
+
+                        if (insertRes.error) {
+                            throw insertRes.error;
+                        }
+
+                        const saved = insertRes.data;
+                        thread.replies.push({
+                            id: saved.id,
+                            author: saved.author,
+                            county: saved.county || '',
+                            body: saved.body,
+                            created_at: saved.created_at,
+                            timestamp: 'Just now'
+                        });
+
+                        replyForm.reset();
+                        renderThreadReplies(thread);
+                        renderForums();
+                        showInlineStatus(replyStatusEl, 'Reply posted to the live discussion!', false);
+                    } catch (err) {
+                        showInlineStatus(replyStatusEl, 'Could not post reply right now. Please check your text length and try again.', true);
+                    } finally {
+                        if (replySubmitBtn) {
+                            replySubmitBtn.disabled = false;
+                            replySubmitBtn.textContent = 'Post Reply';
+                        }
+                    }
                 });
             }
 
             // -----------------------------------------------------------------
-            // 7. Start a New Discussion Modal
+            // 7. Start a New Discussion Modal (Saves Live to Supabase)
             // -----------------------------------------------------------------
             const newThreadModal = document.getElementById('new-thread-modal');
             const openNewThreadBtn = document.getElementById('open-new-thread-btn');
             const closeNewThreadBtn = document.getElementById('close-new-thread-modal');
             const cancelNewThreadBtn = document.getElementById('cancel-new-thread');
             const newThreadForm = document.getElementById('new-thread-form');
+            const newThreadStatusEl = document.getElementById('new-thread-status');
+            const newThreadSubmitBtn = document.getElementById('new-thread-submit-btn');
 
             function openNewThreadModal() {
                 if (!newThreadModal) return;
+                hideInlineStatus(newThreadStatusEl);
                 newThreadModal.classList.remove('hidden');
                 document.body.classList.add('overflow-hidden');
             }
@@ -1234,6 +1459,7 @@
                 if (!newThreadModal) return;
                 newThreadModal.classList.add('hidden');
                 document.body.classList.remove('overflow-hidden');
+                hideInlineStatus(newThreadStatusEl);
             }
 
             if (openNewThreadBtn) openNewThreadBtn.addEventListener('click', openNewThreadModal);
@@ -1246,8 +1472,18 @@
             }
 
             if (newThreadForm) {
-                newThreadForm.addEventListener('submit', function (e) {
+                newThreadForm.addEventListener('submit', async function (e) {
                     e.preventDefault();
+                    if (!supabaseClient) return;
+
+                    // Silently ignore automated bots filling the hidden honeypot
+                    const hpEl = document.getElementById('new-thread-hp');
+                    if (hpEl && hpEl.value.trim() !== '') {
+                        newThreadForm.reset();
+                        closeNewThreadModal();
+                        return;
+                    }
+
                     const authorEl = document.getElementById('new-thread-author');
                     const countyEl = document.getElementById('new-thread-county');
                     const catEl = document.getElementById('new-thread-cat');
@@ -1260,24 +1496,63 @@
                     const titleVal = titleEl ? titleEl.value.trim() : '';
                     const bodyVal = bodyEl ? bodyEl.value.trim() : '';
 
-                    if (!authorVal || !titleVal || !bodyVal) return;
+                    if (authorVal.length < 2 || titleVal.length < 3 || bodyVal.length < 5) {
+                        showInlineStatus(newThreadStatusEl, 'Please fill in your name/shop, a clear title, and a few words of detail.', true);
+                        return;
+                    }
 
-                    forumThreads.unshift({
-                        id: 'thread-' + Date.now(),
-                        category: catVal,
-                        title: titleVal,
-                        author: authorVal,
-                        county: countyVal,
-                        timestamp: 'Just now',
-                        votes: 1,
-                        voted: true,
-                        body: bodyVal,
-                        replies: []
-                    });
+                    hideInlineStatus(newThreadStatusEl);
+                    if (newThreadSubmitBtn) {
+                        newThreadSubmitBtn.disabled = true;
+                        newThreadSubmitBtn.textContent = 'Publishing...';
+                    }
 
-                    newThreadForm.reset();
-                    closeNewThreadModal();
-                    renderForums();
+                    try {
+                        const insertRes = await supabaseClient
+                            .from('forum_threads')
+                            .insert([{
+                                category: catVal,
+                                title: titleVal,
+                                author: authorVal,
+                                county: countyVal,
+                                body: bodyVal
+                            }])
+                            .select('id, category, title, author, county, body, votes, created_at')
+                            .single();
+
+                        if (insertRes.error) {
+                            throw insertRes.error;
+                        }
+
+                        const saved = insertRes.data;
+                        votedThreadIds.add(saved.id);
+                        saveVotedThreadIds(votedThreadIds);
+
+                        forumThreads.unshift({
+                            id: saved.id,
+                            category: saved.category,
+                            title: saved.title,
+                            author: saved.author,
+                            county: saved.county,
+                            body: saved.body,
+                            votes: typeof saved.votes === 'number' ? saved.votes : 1,
+                            voted: true,
+                            created_at: saved.created_at,
+                            timestamp: 'Just now',
+                            replies: []
+                        });
+
+                        newThreadForm.reset();
+                        closeNewThreadModal();
+                        renderForums();
+                    } catch (err) {
+                        showInlineStatus(newThreadStatusEl, 'Could not publish discussion right now. Please try again in a moment.', true);
+                    } finally {
+                        if (newThreadSubmitBtn) {
+                            newThreadSubmitBtn.disabled = false;
+                            newThreadSubmitBtn.textContent = 'Publish Thread';
+                        }
+                    }
                 });
             }
 
@@ -1290,9 +1565,9 @@
             });
 
             // -----------------------------------------------------------------
-            // 8. Five-County Corridor Quick Switcher
+            // 8. Five-County Interactive Corridor Switcher
             // -----------------------------------------------------------------
-            const countyData = {
+            const countySnapshots = {
                 ross: {
                     title: 'Ross County',
                     highways: 'US-23 • US-35 • US-50',
@@ -1301,85 +1576,97 @@
                 },
                 pike: {
                     title: 'Pike County',
-                    highways: 'US-23 • SR-32 • SR-104',
-                    desc: 'Home to ISO 9001 injection molding presses, multi-dock industrial floor space, and legacy technical trades talent along the southern US-23 corridor.',
-                    focus: 'Key Strengths: Plastic injection molding (125–400T), warehouse consolidation, kitting bays.'
+                    highways: 'US-23 • SR-32',
+                    desc: 'Home to ISO 9001 injection molding capacity, multi-dock industrial warehouse space, and ongoing industrial redevelopment anchored along the US-23 corridor.',
+                    focus: 'Key Strengths: Injection molding, kitting & multi-dock warehousing, industrial site growth.'
                 },
                 pickaway: {
                     title: 'Pickaway County',
                     highways: 'US-23 • US-22 • Rickenbacker Access',
-                    desc: 'Northern gateway bridging rural South Central Ohio with Columbus metro freight, Rickenbacker air cargo, and emerging autonomous-systems production.',
-                    focus: 'Key Strengths: Next-gen defense/autonomous manufacturing, distribution, rapid freight reach.'
+                    desc: 'Northern gateway linking rural manufacturing floors to central Ohio freight, Rickenbacker air cargo, and Anduril’s Arsenal-1 autonomous systems campus.',
+                    focus: 'Key Strengths: Autonomous & defense systems, air/rail freight access, high-volume distribution.'
                 },
                 fayette: {
                     title: 'Fayette County',
-                    highways: 'I-71 • US-35 • US-22',
-                    desc: 'Rapidly expanding industrial hub anchored by direct I-71 interstate access and major aerospace and battery-corridor investments around Washington Court House.',
-                    focus: 'Key Strengths: Aerospace propulsion assembly, EV/industrial supply chain, interstate logistics.'
+                    highways: 'I-71 • US-35 • US-62',
+                    desc: 'Strategic industrial crossroads centered on Washington Court House, combining established metalworking shops with GE Aerospace’s planned $350M propulsion facility.',
+                    focus: 'Key Strengths: Aerospace propulsion growth, I-71 & US-35 logistics, metal fabrication.'
                 },
                 fairfield: {
                     title: 'Fairfield County',
-                    highways: 'US-33 • SR-37 • SR-188',
-                    desc: 'Skilled industrial manufacturing base spanning Lancaster and the US-33 corridor, combining specialty glass, precision tooling, and custom metalworking.',
-                    focus: 'Key Strengths: Precision tooling, metal fabrication, engineered industrial components.'
+                    highways: 'US-33 • SR-37',
+                    desc: 'Eastern industrial hub around Lancaster uniting specialty manufacturing heritage, precision toolmaking, and strong Southeast Ohio technical workforce pipelines.',
+                    focus: 'Key Strengths: Specialty manufacturing, precision tooling, US-33 industrial corridors.'
                 }
             };
 
-            const countyTabs = document.querySelectorAll('.county-tab-btn');
-            const snapTitle = document.getElementById('county-snap-title');
-            const snapHighways = document.getElementById('county-snap-highways');
-            const snapDesc = document.getElementById('county-snap-desc');
-            const snapFocus = document.getElementById('county-snap-focus');
+            const countyTabBtns = document.querySelectorAll('.county-tab-btn');
+            const countyTitleEl = document.getElementById('county-snap-title');
+            const countyHighwaysEl = document.getElementById('county-snap-highways');
+            const countyDescEl = document.getElementById('county-snap-desc');
+            const countyFocusEl = document.getElementById('county-snap-focus');
 
-            countyTabs.forEach(function (tab) {
-                tab.addEventListener('click', function () {
-                    const key = tab.getAttribute('data-county');
-                    const info = countyData[key];
-                    if (!info) return;
+            countyTabBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const key = btn.getAttribute('data-county');
+                    const data = countySnapshots[key];
+                    if (!data) return;
 
-                    countyTabs.forEach(function (t) {
-                        const isSelected = t.getAttribute('data-county') === key;
-                        t.classList.toggle('bg-pine-800', isSelected);
-                        t.classList.toggle('text-white', isSelected);
-                        t.classList.toggle('bg-paper-100', !isSelected);
-                        t.classList.toggle('text-stone-700', !isSelected);
+                    countyTabBtns.forEach(function (b) {
+                        const isSelected = b.getAttribute('data-county') === key;
+                        b.classList.toggle('bg-pine-800', isSelected);
+                        b.classList.toggle('text-white', isSelected);
+                        b.classList.toggle('bg-paper-100', !isSelected);
+                        b.classList.toggle('text-stone-700', !isSelected);
                     });
 
-                    if (snapTitle) snapTitle.textContent = info.title;
-                    if (snapHighways) snapHighways.textContent = info.highways;
-                    if (snapDesc) snapDesc.textContent = info.desc;
-                    if (snapFocus) snapFocus.textContent = info.focus;
+                    if (countyTitleEl) countyTitleEl.textContent = data.title;
+                    if (countyHighwaysEl) countyHighwaysEl.textContent = data.highways;
+                    if (countyDescEl) countyDescEl.textContent = data.desc;
+                    if (countyFocusEl) countyFocusEl.textContent = data.focus;
                 });
             });
 
             // -----------------------------------------------------------------
-            // 9. One-Click Email Copy Button
+            // 9. Direct Email Copy Button
             // -----------------------------------------------------------------
             const copyEmailBtn = document.getElementById('copy-email-btn');
             const copyEmailLabel = document.getElementById('copy-email-label');
 
             if (copyEmailBtn && copyEmailLabel) {
                 copyEmailBtn.addEventListener('click', function () {
-                    const emailAddress = 'inquiries@megandgreg.us';
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(emailAddress).then(function () {
-                            copyEmailLabel.textContent = 'Copied!';
-                            setTimeout(function () {
-                                copyEmailLabel.textContent = 'Copy';
-                            }, 2000);
-                        }).catch(function () {
-                            copyEmailLabel.textContent = emailAddress;
+                    const email = 'inquiries@megandgreg.us';
+                    const markCopied = function () {
+                        copyEmailLabel.textContent = 'Copied!';
+                        window.setTimeout(function () {
+                            copyEmailLabel.textContent = 'Copy';
+                        }, 2000);
+                    };
+
+                    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                        navigator.clipboard.writeText(email).then(markCopied).catch(function () {
+                            copyEmailLabel.textContent = email;
                         });
                     } else {
-                        copyEmailLabel.textContent = emailAddress;
+                        try {
+                            const temp = document.createElement('input');
+                            temp.value = email;
+                            document.body.appendChild(temp);
+                            temp.select();
+                            document.execCommand('copy');
+                            document.body.removeChild(temp);
+                            markCopied();
+                        } catch (err) {
+                            copyEmailLabel.textContent = email;
+                        }
                     }
                 });
             }
 
             // -----------------------------------------------------------------
-            // 10. Initial Forum Render
+            // 10. Initial Live Forum Load
             // -----------------------------------------------------------------
-            renderForums();
+            loadForums();
 
             // -----------------------------------------------------------------
             // 11. Formspree AJAX SDK Initialization (mjyrpqqn & xyejbqle)
